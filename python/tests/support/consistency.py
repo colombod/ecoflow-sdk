@@ -64,14 +64,19 @@ class Comparison:
 def compare(mqtt: Any, rest: Any) -> Comparison:  # noqa: ANN401
     """Compare the stable fields of two statuses of the same type.
 
-    A field that is 0 on either side is not compared (an MQTT chunk may not
-    have carried it yet); ``Comparison.ok`` still requires at least one field
-    to be populated on both sides, which is what catches all-zero parsing.
+    A field that is 0 or unknown (``None``) on either side is not compared (an
+    MQTT chunk may not have carried it yet); ``Comparison.ok`` still requires at
+    least one field to be populated on both sides, which is what catches
+    all-zero parsing.
     """
     result = Comparison()
     for check in CHECKS[type(rest)]:
-        a = float(getattr(mqtt, check.name))
-        b = float(getattr(rest, check.name))
+        raw_a = getattr(mqtt, check.name)
+        raw_b = getattr(rest, check.name)
+        if raw_a is None or raw_b is None:
+            continue
+        a = float(raw_a)
+        b = float(raw_b)
         if a == 0 or b == 0:
             continue
         result.compared.append(check.name)

@@ -31,6 +31,31 @@ def normalize_stream_payload(data: dict[str, Any]) -> dict[str, Any]:
     return canonical
 
 
+def _reading(value: object) -> float | None:
+    """A numeric reading, or None when absent or not a number."""
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    return float(value)
+
+
+def select_batt_soc(bms: object, pack: object, cms: object) -> float | None:
+    """Pick the unit's battery SOC; ``None`` when it is not known.
+
+    Mirrors ``EcoflowModel.Soc.select`` (lean/EcoflowModel/Soc.lean): the first
+    positive of bmsBattSoc, pack ``soc``, cmsBattSoc; otherwise 0 when the unit
+    itself reported 0 (bmsBattSoc or pack ``soc``); otherwise unknown. A
+    cmsBattSoc of 0 is never trusted: it is the CMS aggregate, 0 on cascade
+    slaves (QUIRK).
+    """
+    readings = [_reading(bms), _reading(pack), _reading(cms)]
+    for value in readings:
+        if value is not None and value > 0:
+            return value
+    if readings[0] == 0 or readings[1] == 0:
+        return 0.0
+    return None
+
+
 @dataclass
 class StreamUltraStatus:
     """Status snapshot for EcoFlow STREAM Ultra and STREAM AC Pro home energy systems.
@@ -49,8 +74,14 @@ class StreamUltraStatus:
     online: bool = False
 
     # Battery state of charge
-    batt_soc: float = 0.0
-    """Battery SOC 0–100 %. From bmsBattSoc (primary) with cmsBattSoc as fallback."""
+    batt_soc: float | None = None
+    """Battery SOC 0–100 %, or ``None`` while unknown.
+
+    Selected from bmsBattSoc, then the pack push's ``soc``, then cmsBattSoc;
+    the first positive value wins. 0 is reported only when bmsBattSoc or the
+    pack ``soc`` say 0 — never from cmsBattSoc, which is 0 on cascade slaves,
+    and never because no reading has arrived yet (the pack push lands ~20 s
+    after connect). Lean: ``EcoflowModel.Soc.select``."""
     soc_precise: float = 0.0
     """Precise floating-point battery SOC (0–100 %). From f32ShowSoc.
     This is what the EcoFlow app displays. batt_soc is the integer version."""
@@ -207,10 +238,9 @@ class StreamUltraStatus:
         aggregate ``cmsBattSoc``, which is 0 on cascade slaves — so a slave's
         real SOC is only visible through the pack push.
         """
-        bms_soc = float(data.get("bmsBattSoc", 0))
-        pack_soc = float(data.get("soc", 0))
-        cms_soc = float(data.get("cmsBattSoc", 0))
-        batt_soc = bms_soc or pack_soc or cms_soc
+        batt_soc = select_batt_soc(
+            data.get("bmsBattSoc"), data.get("soc"), data.get("cmsBattSoc")
+        )
 
         data = normalize_stream_payload(data)
 

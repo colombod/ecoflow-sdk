@@ -22,7 +22,7 @@ def _payload(bms: int | None, pack: int | None, cms: int | None) -> dict[str, An
     return {k: v for k, v in keys.items() if v is not None}
 
 
-def _batt_soc(bms: int | None, pack: int | None, cms: int | None) -> float:
+def _batt_soc(bms: int | None, pack: int | None, cms: int | None) -> float | None:
     return StreamUltraStatus.from_quota_payload(
         "BK1", _payload(bms, pack, cms)
     ).batt_soc
@@ -71,11 +71,6 @@ def test_cms_is_last_resort(bms: int | None, pack: int | None, x: int) -> None:
     assert _batt_soc(bms, pack, x) == x
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="C4 (unfixed): batt_soc is 0.0 when no SOC is known yet, and permanently "
-    "for a REST-only cascade slave (cmsBattSoc 0); the model returns 'unknown'.",
-)
 @pytest.mark.parametrize(
     ("bms", "pack", "cms"),
     [(None, None, None), (None, None, 0)],

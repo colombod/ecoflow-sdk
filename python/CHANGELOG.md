@@ -9,6 +9,16 @@ This project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (breaking)
+- `StreamUltraStatus.batt_soc` is now `float | None`: `None` while the SOC is
+  unknown, instead of a fake `0.0`. Before the first battery-pack push (about
+  20 s after connecting) every STREAM unit reported 0 %, and a cascade slave
+  read over REST only (where `cmsBattSoc` is the aggregate, 0 on slaves)
+  reported 0 % permanently. 0 is now reported only when `bmsBattSoc` or the
+  pack `soc` say 0. Selection is `select_batt_soc()`, which implements the
+  proved Lean model `EcoflowModel.Soc.select`. Callers formatting the value
+  must handle `None`.
+
 ### Fixed
 - Smart Plug: an MQTT push no longer resets the fields it does not carry. The
   plug never pushes `switchSta`, `current`, `brightness` or `maxWatts`, so the

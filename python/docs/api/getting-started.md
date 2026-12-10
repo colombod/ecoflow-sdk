@@ -93,7 +93,9 @@ async def main() -> None:
         # --- Read STREAM Ultra status ---
         for stream in client.stream_units:
             status = await stream.refresh()
-            print(f"{stream.sn}: {status.batt_soc:.1f}% battery, "
+            # batt_soc is None until a SOC is known (see StreamUltraStatus).
+            soc = "unknown" if status.batt_soc is None else f"{status.batt_soc:.1f}%"
+            print(f"{stream.sn}: {soc} battery, "
                   f"grid {status.grid_power_watts:.0f}W, "
                   f"PV {status.pv_power_watts:.0f}W, "
                   f"load {status.load_power_watts:.0f}W")
@@ -249,7 +251,8 @@ async def main() -> None:
         await asyncio.sleep(15)   # wait for MQTT data
 
         s = stream.status
-        print(f"Battery: {s.batt_soc:.0f}%  Grid: {s.grid_power_watts:.0f}W")
+        soc = "unknown" if s.batt_soc is None else f"{s.batt_soc:.0f}%"
+        print(f"Battery: {soc}  Grid: {s.grid_power_watts:.0f}W")
         print(f"Relay2: {s.relay2_on}  Relay3: {s.relay3_on}")
 
         await stream.set_relay2(on=True)     # enable AC output socket 2

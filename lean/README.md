@@ -88,7 +88,7 @@ Status values:
 | `select_slave_uses_pack` (cascade slave `cmsBattSoc = 0`) | same | `::test_cascade_slave_uses_pack` | proved |
 | `select_cms_fallback` | same | `::test_cms_is_last_resort` | proved |
 | `select_no_invention`, `select_range`, `python_agrees_when_known` | same | `::test_soc_matches_model_when_known` | proved |
-| `select_zero_only_from_unit`, `select_unknown`, `select_rest_only_slave_unknown` (missing SOC is unknown, not 0 %) | same | `::test_soc_unknown_is_not_zero` (2 cases) | **desired, code differs**: review C4; the code reports `batt_soc = 0.0` |
+| `select_zero_only_from_unit`, `select_unknown`, `select_rest_only_slave_unknown` (missing SOC is unknown, not 0 %) | same | `::test_soc_unknown_is_not_zero` (2 cases) | **proved; code matches** (C4 fixed: `batt_soc` is `None` when unknown) |
 | `Merge.merge_untouched` + `select_slave_uses_pack` (REST refresh keeps the pack SOC) | `devices/stream_ultra.py:29-38` | `::test_cascade_slave_soc_survives_refresh` | proved |
 
 ### MQTT normalisation (`Normalize.lean`)
@@ -158,6 +158,6 @@ objects and non-objects, the plug view traces, and merges.
 
 ## Known differences between the model and the code
 
-- **C4: SOC unknown reported as 0 %.** This is still unfixed and covered by a strict xfail.
+- **C4: SOC unknown reported as 0 %.** Fixed: `select_batt_soc` in `models/stream_ultra.py` implements `select`, and `batt_soc` is `None` while unknown.
 - **Receipt-time key collision.** This was found while writing `Merge.lean` and is not in the review. `TelemetryState` records receipt times under dotted strings such as `"a.b"`, so it cannot tell a flat key `"a.b"` from the nested path `a → b`. When a later push sets `a` to a scalar or to a dict, `forget("a")` removes the receipt time of the flat key `"a.b"`, but its value is kept (`telemetry.py:47-50`). A collision also overwrites one receipt time with another. The STREAM parser does produce flat keys `energyStrategyOperateMode.*` (`models/stream_ultra.py:22-25`). So a STREAM push that carries a non-dict `energyStrategyOperateMode`, such as `null`, would drop those receipt times. No recording contains such a push. Keying the times by key tuples would fix it.
 - **Legacy heartbeat brightness is unscaled.** This is not modelled. `from_mqtt_payload` passes `brightness` through as-is (`models/plug.py:72`), while REST maps 0–1023 to 0–100 %. No recording contains a heartbeat push, so it is unclear whether the heartbeat value is already a percentage.
