@@ -7,7 +7,7 @@ import functools
 import itertools
 import logging
 from collections.abc import AsyncGenerator, Callable
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from ecoflow.telemetry import TelemetryState
@@ -52,7 +52,6 @@ class BaseDevice:
         self._callbacks: list[Callable[[Any], None]] = []
         # Internal sinks feeding events() / wait_for_update() queues.
         self._sinks: list[Callable[[Any], None]] = []
-        self._last_updated: datetime | None = None
         self._telemetry = TelemetryState()
 
     @property
@@ -133,7 +132,7 @@ class BaseDevice:
             await updates.aclose()
 
     def _handle_message(self, sn: str, data: dict[str, Any]) -> None:
-        """Route an incoming MQTT payload to the device and record its receipt time.
+        """Route an incoming MQTT payload to the device.
 
         Every message is delivered. An earlier version dropped messages whose
         local receipt time was older than the previous one, but receipt times
@@ -142,7 +141,6 @@ class BaseDevice:
         step lasted. Messages arrive in order on one MQTT session, so arrival
         order is the only ordering this layer needs.
         """
-        self._last_updated = datetime.now(tz=UTC)
         self._on_message(sn, data)
 
     def _on_message(self, sn: str, data: dict[str, Any]) -> None:

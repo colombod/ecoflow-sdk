@@ -57,7 +57,8 @@ async def test_get_device_returns_device() -> None:
         )
     )
     async with RestTransport(CREDS, region="EU") as client:
-        device = await client.get_device(sn)
+        with pytest.warns(DeprecationWarning):
+            device = await client.get_device(sn)
     assert device["sn"] == sn
 
 
@@ -69,7 +70,8 @@ async def test_get_device_raises_device_not_found_when_empty() -> None:
     )
     async with RestTransport(CREDS, region="EU") as client:
         with pytest.raises(EcoFlowDeviceNotFoundError):
-            await client.get_device(sn)
+            with pytest.warns(DeprecationWarning):
+                await client.get_device(sn)
 
 
 @respx.mock
@@ -102,7 +104,8 @@ async def test_put_sends_json_content_type() -> None:
         return_value=Response(200, json={"code": "0", "data": {}})
     )
     async with RestTransport(CREDS, region="EU") as client:
-        await client.set_quota("EB12345", {"maxChargeSoc": 90})
+        with pytest.warns(DeprecationWarning):
+            await client.set_quota("EB12345", {"maxChargeSoc": 90})
     assert route.calls.last.request.headers["content-type"] == "application/json"
 
 
@@ -113,7 +116,8 @@ async def test_set_quota_puts_payload() -> None:
         return_value=Response(200, json={"code": "0", "data": {}})
     )
     async with RestTransport(CREDS, region="EU") as client:
-        result = await client.set_quota(sn, {"maxChargeSoc": 90})
+        with pytest.warns(DeprecationWarning):
+            result = await client.set_quota(sn, {"maxChargeSoc": 90})
     assert result == {}
 
 
@@ -176,7 +180,8 @@ async def test_set_quota_sends_put() -> None:
         return_value=Response(200, json={"code": "0", "data": {}})
     )
     async with RestTransport(CREDS, region="EU") as client:
-        await client.set_quota("SN99999", {"switch": 1})
+        with pytest.warns(DeprecationWarning):
+            await client.set_quota("SN99999", {"switch": 1})
     assert route.called
 
 
@@ -244,7 +249,8 @@ async def test_set_quota_signs_flattened_body() -> None:
         return_value=Response(200, json={"code": "0", "data": {}})
     )
     async with RestTransport(CREDS, region="EU") as client:
-        await client.set_quota("SN99999", {"switch": 1})
+        with pytest.warns(DeprecationWarning):
+            await client.set_quota("SN99999", {"switch": 1})
     assert _sign_ok(route.calls.last.request, "params.switch=1&sn=SN99999")
 
 

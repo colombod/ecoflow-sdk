@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import warnings
 from types import TracebackType
 from typing import Any, cast
 
@@ -108,6 +109,17 @@ class RestTransport:
         return cast(list[dict[str, Any]], data.get("deviceList", []))
 
     async def get_device(self, sn: str) -> dict[str, Any]:
+        """Fetch one device's info. Deprecated: the SDK never calls it.
+
+        The endpoint has never been exercised against the live API
+        (docs/validation-status.md). Use ``list_devices()`` instead.
+        """
+        warnings.warn(
+            "RestTransport.get_device() is deprecated and will be removed: the "
+            "endpoint is unvalidated and unused by the SDK; use list_devices()",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         data = await self._get(ENDPOINT_DEVICE_INFO.format(sn=sn))
         if not data:
             raise EcoFlowDeviceNotFoundError(sn)
@@ -117,6 +129,17 @@ class RestTransport:
         return await self._get(ENDPOINT_QUOTA_ALL, params={"sn": sn})
 
     async def set_quota(self, sn: str, params: dict[str, Any]) -> dict[str, Any]:
+        """Set device properties over REST. Deprecated: the SDK never calls it.
+
+        Every device command goes over MQTT; this REST ``PUT`` has never been
+        exercised against the live API (docs/validation-status.md).
+        """
+        warnings.warn(
+            "RestTransport.set_quota() is deprecated and will be removed: the "
+            "endpoint is unvalidated and every SDK command uses MQTT",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         return await self._put(ENDPOINT_QUOTA_SET, {"sn": sn, "params": params})
 
     async def get_mqtt_credentials(self) -> dict[str, Any]:

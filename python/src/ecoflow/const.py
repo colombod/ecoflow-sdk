@@ -6,7 +6,9 @@ from enum import StrEnum
 ECOFLOW_REST_HOST_EU = "https://api-e.ecoflow.com"
 ECOFLOW_REST_HOST_US = "https://api.ecoflow.com"
 
-# MQTT broker
+# MQTT. The Developer API broker host/port come from the certification
+# response; ECOFLOW_MQTT_HOST/PORT are the app (private, Wave 3) broker, which
+# is the same for EU and US accounts.
 ECOFLOW_MQTT_HOST = "mqtt.ecoflow.com"
 ECOFLOW_MQTT_PORT_TLS = 8883
 ECOFLOW_MQTT_KEEPALIVE = 60
@@ -23,14 +25,10 @@ ENDPOINT_CERT = "/iot-open/sign/certification"
 # MQTT topic patterns — official Developer API (accessKey/secretKey)
 # Confirmed by live testing: 36 events in 25 s on /open/ vs 0 on /app/device/property/
 TOPIC_OPEN_QUOTA = "/open/{user_id}/{sn}/quota"
-TOPIC_OPEN_STATUS = "/open/{user_id}/{sn}/status"
 TOPIC_OPEN_SET = "/open/{user_id}/{sn}/set"  # publish commands TO device
-TOPIC_OPEN_SET_REPLY = "/open/{user_id}/{sn}/set_reply"  # device command ACK
 
-# Legacy topic — undocumented email/password API; kept for backward compat only
+# App (private, email/password) API topics — used by Wave3Connection.
 TOPIC_DEVICE_PROPERTY = "/app/device/property/{sn}"
-
-# Command topics (unchanged)
 TOPIC_DEVICE_SET = "/app/{user_id}/{sn}/thing/property/set"
 TOPIC_DEVICE_GET = "/app/{user_id}/{sn}/thing/property/get"
 

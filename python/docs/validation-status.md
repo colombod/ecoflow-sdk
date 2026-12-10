@@ -29,8 +29,8 @@ The committed recordings `live-20260927` (60 s) and `live-20260928` (600 s) were
 | 135 fail-fast at first connect | ✅ 135 seen live 2026-05-31 and 2026-09-27; fail-fast unit-tested and enforced by the twin | account-level, EU | [ADR 0003](decisions/0003-fail-fast-on-first-connect-135.md) |
 | Wave 3 on the Developer API → `1006` | ✅ live 2026-05-30 · 🎞 | Wave 3 `AC71…`, EU | [ADR 0001](decisions/0001-two-separate-api-paths.md) |
 | US region (`api.ecoflow.com`) | 📚 | none | no check has run against the US region |
-| `RestTransport.get_device()` | ❌ | none | not called by the SDK; endpoint never exercised |
-| `RestTransport.set_quota()` (REST `PUT` commands) | ❌ | none | not called; every command goes over MQTT |
+| `RestTransport.get_device()` | ❌ | none | deprecated; not called by the SDK; endpoint never exercised |
+| `RestTransport.set_quota()` (REST `PUT` commands) | ❌ | none | deprecated; not called; every command goes over MQTT |
 | `/set_reply` command acknowledgements | ❌ | none | not consumed, so a command the device ignores still looks like success |
 
 ## Developer API: reads

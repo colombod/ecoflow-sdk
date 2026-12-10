@@ -24,7 +24,21 @@ This project uses [semantic versioning](https://semver.org/).
   an NTP correction). The old receipt-time guard dropped every message until
   the clock caught up.
 
+### Deprecated
+- `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
+  `DeprecationWarning` and will be removed in a later release. The SDK never
+  calls them, neither endpoint has been exercised against the live API, and
+  every device command goes over MQTT.
+
 ### Removed
+- `ecoflow.const.TOPIC_OPEN_STATUS` and `TOPIC_OPEN_SET_REPLY`: unused by the
+  SDK and not part of the documented API (the topics are still described in
+  `docs/api/mqtt-guide.md`). `Wave3Connection` now uses the
+  `ECOFLOW_MQTT_HOST`/`ECOFLOW_MQTT_PORT_TLS`/`ECOFLOW_MQTT_KEEPALIVE` and
+  `TOPIC_DEVICE_PROPERTY`/`TOPIC_DEVICE_GET` constants instead of repeating
+  the same literals; the values are unchanged.
+- The private, never-read attributes `BaseDevice._last_updated` and
+  `EcoFlowClient._region`.
 - The five root investigation scripts `wave3_check_device.py`, `wave3_diag.py`,
   `wave3_live_test.py`, `wave3_raw_mqtt.py` and `wave3_wildcard.py`. They were
   not part of the package. `wave3_diag.py` and `wave3_wildcard.py` used random
