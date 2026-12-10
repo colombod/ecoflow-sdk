@@ -2,7 +2,7 @@
 # STREAM SOC selection with fallback (review §4.2)
 
 Desired behaviour of the battery-SOC choice in
-`StreamUltraStatus.from_quota_payload` (`python/src/ecoflow/models/stream_ultra.py:206-209`):
+`StreamUltraStatus.from_quota_payload` (`python/src/ecoflow/models/stream_ultra.py:208-211`):
 
 ```python
 bms_soc = float(data.get("bmsBattSoc", 0))
@@ -48,7 +48,7 @@ def select (bms pack cms : Option Rat) : Option Rat :=
       | none => if bms = some 0 ∨ pack = some 0 then some 0 else none
 
 /-- The value the current Python code computes: missing keys read as 0 and
-`or` skips zeros (`stream_ultra.py:206-209`). -/
+`or` skips zeros (`stream_ultra.py:208-211`). -/
 def pythonSelect (bms pack cms : Option Rat) : Rat :=
   let b := bms.getD 0
   let p := pack.getD 0
