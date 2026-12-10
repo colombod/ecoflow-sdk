@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.Conjectures",
+  "declarations": [
+    {
+      "name": "EcoflowModel.Conjectures.Sample",
+      "kind": "inductive",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.battPower",
+      "kind": "definition",
+      "type": "EcoflowModel.Conjectures.Sample → Int",
+      "typeHash": "8583268efb917f4106bd99b6d89f4a797177b80cbbbe7fb5c16a8d66602f00a2",
+      "valueHash": "d1dca88e8d763dcdc9873f6305176abb4dfc56ae13550d8c44c59065a1f9dbe3"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.casesOn",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Conjectures.Sample → Sort u} → (t : EcoflowModel.Conjectures.Sample) → ((code : Nat) → (battPower : Int) → motive { code := code, battPower := battPower }) → motive t",
+      "typeHash": "fb03bbb0d346e694fdd101e5b1828ec3ebc298508eaea94dffab643d7f10807e",
+      "valueHash": "b897c1b6b915f78dcc01f06f067855256da6fa6f6bed3b44bf037eec77047f2e"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.code",
+      "kind": "definition",
+      "type": "EcoflowModel.Conjectures.Sample → Nat",
+      "typeHash": "4df2376ed1b10b15fe947b400e84163a4bd42f8062be902bbe250e8e0f54b344",
+      "valueHash": "7d87d6e31dae600aa9fd307bef0fa9b2403a46880a9b1c90673c5b90f082fcda"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.ctorIdx",
+      "kind": "definition",
+      "type": "EcoflowModel.Conjectures.Sample → Nat",
+      "typeHash": "f956e28eede3c6047e9e685bd919ae6191e3ad3455a35cca0df1b6f864bcc2b0",
+      "valueHash": "68f3ffa879651529b57f08ee69f8929cfa4ee25337b09b31a7238d0d96c0c106"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.mk",
+      "kind": "constructor",
+      "type": "Nat → Int → EcoflowModel.Conjectures.Sample",
+      "typeHash": "cbb360eb38162c1fa96f8ea26a257e51ad0e4c68686677dc9699bf643863eaa5",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.mk.inj",
+      "kind": "theorem",
+      "type": "∀ {code : Nat} {battPower : Int} {code_1 : Nat} {battPower_1 : Int}, { code := code, battPower := battPower } = { code := code_1, battPower := battPower_1 } → code = code_1 ∧ battPower = battPower_1",
+      "typeHash": "b020c53c9bd14a65c8e6a16e6959aa8a060a86c36a26085e55f0e397bbbd7fa5",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.mk.injEq",
+      "kind": "theorem",
+      "type": "∀ (code : Nat) (battPower : Int) (code_1 : Nat) (battPower_1 : Int), ({ code := code, battPower := battPower } = { code := code_1, battPower := battPower_1 }) = (code = code_1 ∧ battPower = battPower_1)",
+      "typeHash": "40b4cd04983e0a0ae21a21d6594d3662bc2d132e23f4930fcf3a68f8c3862a21",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.mk.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {code : Nat} → {battPower : Int} → {code' : Nat} → {battPower' : Int} → { code := code, battPower := battPower } = { code := code', battPower := battPower' } → (code = code' → battPower = battPower' → P) → P",
+      "typeHash": "aa5ea83ba9345b69f5d4c3d0617e46907a09d987ff30023e2060ab68da0e93c4",
+      "valueHash": "c2285da202fa6173ca9dfc4cd528129c67d8181f97591aca048fb6cf9336d3f1"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.mk.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (code : Nat) (battPower : Int), sizeOf { code := code, battPower := battPower } = 1 + sizeOf code + sizeOf battPower",
+      "typeHash": "94996aa167af4c5a092b28993a16466bbcae2930b69d13e6f5341800cb555df9",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {t t' : EcoflowModel.Conjectures.Sample} → t = t' → EcoflowModel.Conjectures.Sample.noConfusionType P t t'",
+      "typeHash": "39d82f90b8f9d1d3efda04da95377b60d2c2f9c09258c0a059e50141c97cb869",
+      "valueHash": "b69fc6c70aa851cc14816795faaefc89e376a3420cf8f4c1cb1feccdb2cf58b5"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.noConfusionType",
+      "kind": "definition",
+      "type": "Sort u → EcoflowModel.Conjectures.Sample → EcoflowModel.Conjectures.Sample → Sort u",
+      "typeHash": "f26660444ea582cee4347e45c0384754823ef7a6f85e37b39bd00e0dde1016bd",
+      "valueHash": "570a4e9a3edb3394f0939ab6c12301713085f5080643ca9c48b29f8d91f95e42"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.rec",
+      "kind": "recursor",
+      "type": "{motive : EcoflowModel.Conjectures.Sample → Sort u} → ((code : Nat) → (battPower : Int) → motive { code := code, battPower := battPower }) → (t : EcoflowModel.Conjectures.Sample) → motive t",
+      "typeHash": "b90db8f448c808957279bd0bb3443ccbaf68d9e106b301eefa67d57578e5fefa",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Conjectures.Sample.recOn",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Conjectures.Sample → Sort u} → (t : EcoflowModel.Conjectures.Sample) → ((code : Nat) → (battPower : Int) → motive { code := code, battPower := battPower }) → motive t",
+      "typeHash": "fb03bbb0d346e694fdd101e5b1828ec3ebc298508eaea94dffab643d7f10807e",
+      "valueHash": "b237b708ed969f03b487dd4825ca9f5fe082d6bf71183b5982a53b8b6764fd94"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.code2_means_charging",
+      "kind": "definition",
+      "type": "Int → List EcoflowModel.Conjectures.Sample → Prop",
+      "typeHash": "2dc143a4754a1f6227e73be64153e8eb9db6ee0fd98a2afc9b4767cc79166a29",
+      "valueHash": "dede225f86978f55001cf1c264e085a4562d5506feaa632e44d201f439b560e1"
+    },
+    {
+      "name": "EcoflowModel.Conjectures.today_resets_at_midnight",
+      "kind": "definition",
+      "type": "List (Nat × Bool × Nat) → Prop",
+      "typeHash": "7821c404c652f2b6a0d716201b02e70ae8b7dc4fc1eb252b656fb9136cf56839",
+      "valueHash": "47929e8f5a3dbac6d6d26f4e5f1a22f96e5bcd2816c9d44b694e5f1ad8722a0f"
+    }
+  ]
+}

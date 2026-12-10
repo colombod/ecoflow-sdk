@@ -94,3 +94,8 @@ ignore = []
 include = ["src", "tests", "scripts"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.40",
+]

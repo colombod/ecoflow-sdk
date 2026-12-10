@@ -1,0 +1,21 @@
+# Mutations for mutate.py: plausible bugs in normalize_quota_payload.
+
+mutation crash-equivalent: non-objects pass through instead of becoming {}
+-   | _ => .obj []
++   | j => j
+
+mutation param wins over params
+-   match kvs.lookup "params" with
+-   | some v => some v
+-   | none => kvs.lookup "param"
++   match kvs.lookup "param" with
++   | some v => some v
++   | none => kvs.lookup "params"
+
+mutation forget the separator after the prefix
+-     | some f, some i => renderScalar f ++ "_" ++ renderScalar i ++ "."
++     | some f, some i => renderScalar f ++ "_" ++ renderScalar i
+
+mutation keep envelope metadata
+-     | some (.obj m) => .obj (prefixKeys (prefixOf kvs) m)
++     | some (.obj m) => .obj (prefixKeys (prefixOf kvs) m ++ kvs)

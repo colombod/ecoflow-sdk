@@ -1,0 +1,13 @@
+# Mutations for mutate.py: plausible bugs in the SOC selection.
+
+mutation trust the CMS aggregate's zero (cascade-slave quirk ignored)
+-       | none => if bms = some 0 ∨ pack = some 0 then some 0 else none
++       | none => if bms = some 0 ∨ pack = some 0 ∨ cms = some 0 then some 0 else none
+
+mutation treat a missing key as 0 % (the C4 behaviour)
+-       | none => if bms = some 0 ∨ pack = some 0 then some 0 else none
++       | none => some 0
+
+mutation accept a zero reading as positive
+-   | some x => if 0 < x then some x else none
++   | some x => if 0 ≤ x then some x else none

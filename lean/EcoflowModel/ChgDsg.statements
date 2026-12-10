@@ -1,0 +1,252 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.ChgDsg",
+  "declarations": [
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState",
+      "kind": "inductive",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.casesOn",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → (t : EcoflowModel.ChgDsg.ChargeState) → motive EcoflowModel.ChgDsg.ChargeState.idle → motive EcoflowModel.ChgDsg.ChargeState.charging → motive EcoflowModel.ChgDsg.ChargeState.discharging → motive t",
+      "typeHash": "3a59d52831467fa1bd7710e238ae21a592a33b7e1b41607bad2999156a599dba",
+      "valueHash": "90049ef5cdeae2b789328750f3bec74d00ae41a8df3baf4b93e1179511310c5a"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.charging",
+      "kind": "constructor",
+      "type": "EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "e1006d3292e715b2000592ec5ae14cf1cf74567099da5bc2b0b568ebc916974d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.charging.elim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → (t : EcoflowModel.ChgDsg.ChargeState) → t.ctorIdx = 1 → motive EcoflowModel.ChgDsg.ChargeState.charging → motive t",
+      "typeHash": "8afc2dbc121e0a0a3abac8a446407066012975a0b377f5a59567b137bb417192",
+      "valueHash": "56499edc0e005c1d7afcbed25e340f3b406606d1a6c7b66840b175e5288dc3a7"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.charging.sizeOf_spec",
+      "kind": "theorem",
+      "type": "sizeOf EcoflowModel.ChgDsg.ChargeState.charging = 1",
+      "typeHash": "dbd4995980ea5b5d0da47c0361c8138fd1f60299e4137f9949d9a1e20482c7ec",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.ctorElim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → (ctorIdx : Nat) → (t : EcoflowModel.ChgDsg.ChargeState) → ctorIdx = t.ctorIdx → EcoflowModel.ChgDsg.ChargeState.ctorElimType ctorIdx → motive t",
+      "typeHash": "5354510929aad0de60b8a7e74312ca184dbe23b8b6c3f8dd93234686044bc3ed",
+      "valueHash": "9b12fcb36049197662ab7eaba03bc53f8d0c730401553494fdece080fe28f414"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.ctorElimType",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → Nat → Sort (max 1 u)",
+      "typeHash": "d0ecd98b1269b777676998bdb74aff38e9788ae04b0bb879dfc39f7fa698407a",
+      "valueHash": "58d1741ddf6fac14d754c4fe72c28fa57014405c9e46787581fbb36f8c09d6ee"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.ctorIdx",
+      "kind": "definition",
+      "type": "EcoflowModel.ChgDsg.ChargeState → Nat",
+      "typeHash": "842ed63dd565a5b5c6eef110e86d230fbe536090aaa9e65ae6f29cdce8cf7be7",
+      "valueHash": "021fe45c44bf8247584baca175c003c0c2c5974d798bc7109e8ee82d528a108d"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.discharging",
+      "kind": "constructor",
+      "type": "EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "e1006d3292e715b2000592ec5ae14cf1cf74567099da5bc2b0b568ebc916974d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.discharging.elim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → (t : EcoflowModel.ChgDsg.ChargeState) → t.ctorIdx = 2 → motive EcoflowModel.ChgDsg.ChargeState.discharging → motive t",
+      "typeHash": "ab2bcb0e625640d6cd14aaec8b7e19b9c9507863813a6903a3ff4c155cc5d44d",
+      "valueHash": "61a067e868b70fb45dad72e8afae70e0e6a8a00cce2bdcf6b9af01cfab15aed1"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.discharging.sizeOf_spec",
+      "kind": "theorem",
+      "type": "sizeOf EcoflowModel.ChgDsg.ChargeState.discharging = 1",
+      "typeHash": "c73e9ed762b2be98284ee80ee998aab93fd5593814cb0f70b39a6c31645ebc57",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.idle",
+      "kind": "constructor",
+      "type": "EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "e1006d3292e715b2000592ec5ae14cf1cf74567099da5bc2b0b568ebc916974d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.idle.elim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → (t : EcoflowModel.ChgDsg.ChargeState) → t.ctorIdx = 0 → motive EcoflowModel.ChgDsg.ChargeState.idle → motive t",
+      "typeHash": "271e9b94f3b60122b8c5b9c0b403c6937675a0cb509b373148b1f66bb5444137",
+      "valueHash": "1058302b7d98b84bd6cb35d1b50b9999ed738e005f31643d407a2b35a5d5654c"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.idle.sizeOf_spec",
+      "kind": "theorem",
+      "type": "sizeOf EcoflowModel.ChgDsg.ChargeState.idle = 1",
+      "typeHash": "d497aeae0227bb0296695d62c7d376177b88f0a8ac228210b226bb64540b6f8e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort v✝} → {x y : EcoflowModel.ChgDsg.ChargeState} → x = y → EcoflowModel.ChgDsg.ChargeState.noConfusionType P x y",
+      "typeHash": "cb1eec27c3810f4f7c7e51062d56a951e1d93998cf67470c5e6f476ecf6318bb",
+      "valueHash": "f8dc601c39788a0c6500f6e06e9a9a4f0eb9fa20d7e23d105d451409e351440e"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.noConfusionType",
+      "kind": "definition",
+      "type": "Sort v✝ → EcoflowModel.ChgDsg.ChargeState → EcoflowModel.ChgDsg.ChargeState → Sort v✝",
+      "typeHash": "3170a379fb2658b182d194b25b530e85dd4a1b36a8e733440c0e6909d131a0bf",
+      "valueHash": "aff8b76b698508166246b041dec995efe25798ad5cf6cdf4600d489993d62d3d"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.ofNat",
+      "kind": "definition",
+      "type": "Nat → EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "e61c4a5f8461a3cacfb85e51ea3c6c297cf6f4a7f23580514ed0ad58b0f13cf7",
+      "valueHash": "693de01f43fa851a58242ff62fdb500add479cbbdbf5da71c7c08204962b4cac"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.ofNat_ctorIdx",
+      "kind": "theorem",
+      "type": "∀ (x : EcoflowModel.ChgDsg.ChargeState), EcoflowModel.ChgDsg.ChargeState.ofNat x.ctorIdx = x",
+      "typeHash": "015a7ec4c300861243b769a26ca3b09b9fee783e4571d99ab6542a98fdc1968a",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.rec",
+      "kind": "recursor",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → motive EcoflowModel.ChgDsg.ChargeState.idle → motive EcoflowModel.ChgDsg.ChargeState.charging → motive EcoflowModel.ChgDsg.ChargeState.discharging → (t : EcoflowModel.ChgDsg.ChargeState) → motive t",
+      "typeHash": "39e5b069c862faa8a2bdd99717f270f683facaa85fb3a99c62d613f4d565afb0",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.ChargeState.recOn",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.ChgDsg.ChargeState → Sort u} → (t : EcoflowModel.ChgDsg.ChargeState) → motive EcoflowModel.ChgDsg.ChargeState.idle → motive EcoflowModel.ChgDsg.ChargeState.charging → motive EcoflowModel.ChgDsg.ChargeState.discharging → motive t",
+      "typeHash": "3a59d52831467fa1bd7710e238ae21a592a33b7e1b41607bad2999156a599dba",
+      "valueHash": "90049ef5cdeae2b789328750f3bec74d00ae41a8df3baf4b93e1179511310c5a"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.chargeCode",
+      "kind": "definition",
+      "type": "Option Nat → Nat",
+      "typeHash": "dbab9d4689087b8bf09314dc1f4f0dee4b2e0cb31a9b005409cb87268cacad18",
+      "valueHash": "4ca354a3208e2bf24430ed57b533628487c80c1700fc9a9f4180c76f8a9ea3d7"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.classify",
+      "kind": "definition",
+      "type": "Int → Int → EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "7e3c147a7445e16b31578774bbb10342b6c3b8c5d0f84ba58c3d96248110eb8a",
+      "valueHash": "be68a7445028409dc36713bd824e8a52a34669d5d4e76d9112b7a082b6781999"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.classify.eq_1",
+      "kind": "theorem",
+      "type": "∀ (θ p : Int), EcoflowModel.ChgDsg.classify θ p = if p > θ then EcoflowModel.ChgDsg.ChargeState.charging else if p < -θ then EcoflowModel.ChgDsg.ChargeState.discharging else EcoflowModel.ChgDsg.ChargeState.idle",
+      "typeHash": "e80d54df3863f527d2eeed087768ccc0b88ef9533aebdd0ee1e0072daf62229e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.classify_charging",
+      "kind": "theorem",
+      "type": "∀ (θ p : Int), p > θ → EcoflowModel.ChgDsg.classify θ p = EcoflowModel.ChgDsg.ChargeState.charging",
+      "typeHash": "254b72b880356dee9113cb2795a9e7882e8bd04903333d011f3de248964acc70",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.classify_discharging",
+      "kind": "theorem",
+      "type": "∀ (θ p : Int), 0 ≤ θ → p < -θ → EcoflowModel.ChgDsg.classify θ p = EcoflowModel.ChgDsg.ChargeState.discharging",
+      "typeHash": "a7765a3dc0808e940f72e1ea99583755dff9400eeab8dcf391ec9ff5cad2b750",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.classify_idle",
+      "kind": "theorem",
+      "type": "∀ (θ p : Int), p ≤ θ → -θ ≤ p → EcoflowModel.ChgDsg.classify θ p = EcoflowModel.ChgDsg.ChargeState.idle",
+      "typeHash": "c2255bf935a4e3a118b39bff584f73ac7936f6f7203ee66e709234fbe6701a72",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.classify_sign",
+      "kind": "theorem",
+      "type": "∀ (θ p : Int), 0 ≤ θ → (EcoflowModel.ChgDsg.classify θ p = EcoflowModel.ChgDsg.ChargeState.charging → p > 0) ∧ (EcoflowModel.ChgDsg.classify θ p = EcoflowModel.ChgDsg.ChargeState.discharging → p < 0)",
+      "typeHash": "ce47d5cb137f3fc18ca5c130dd5f3737e34e7882432b33e9e554b9db0b5aa292",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.instDecidableEqChargeState",
+      "kind": "definition",
+      "type": "DecidableEq EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "2500f9577fecc5a3a60a5c78c19aa5f7d656d185550c59770501b02c78e7a224",
+      "valueHash": "9a97bfcda70178ae27713b7c0fd30ecf7ec92f22f3996722c96b57ab7e227dd3"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.instReprChargeState",
+      "kind": "definition",
+      "type": "Repr EcoflowModel.ChgDsg.ChargeState",
+      "typeHash": "ebdb5615795efba65a96b34478feefa62741a732b7822e631a040cfc5fbe0c7d",
+      "valueHash": "932ece4dc2fe629cc1deb6da95ede49b12201a20312168e06c1e7cb1d5a6c7a8"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.instReprChargeState.repr",
+      "kind": "definition",
+      "type": "EcoflowModel.ChgDsg.ChargeState → Nat → Format",
+      "typeHash": "c629642051c10d7e510138d576780241afed898f931cb919a0883bbfd97a6344",
+      "valueHash": "d3a36655dcd89511b939d63ce2e458e37ed4c51ff570e1c2ee898c020d95e5ee"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.instReprChargeState.repr.match_1",
+      "kind": "definition",
+      "type": "(motive : EcoflowModel.ChgDsg.ChargeState → Sort u_1) → (x : EcoflowModel.ChgDsg.ChargeState) → (Unit → motive EcoflowModel.ChgDsg.ChargeState.idle) → (Unit → motive EcoflowModel.ChgDsg.ChargeState.charging) → (Unit → motive EcoflowModel.ChgDsg.ChargeState.discharging) → motive x",
+      "typeHash": "8ff1d215c1d8b4c30fe316b79b125db910f9eb65f7d10849bb9b460deab99fa1",
+      "valueHash": "508a3e5ea682edadb8f25b21daa3bbde3cced49cf92edaca161717b22537e883"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.isCharging",
+      "kind": "definition",
+      "type": "Nat → Bool",
+      "typeHash": "89502d8ebd7fc041b88f093889eb0e36c8ba08bf1e460c1d6bc76c796f2097c4",
+      "valueHash": "9498065e7afa456c2775849a74389ae10d102cd46e417e824f9e3fb334bc0e03"
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.isCharging.eq_1",
+      "kind": "theorem",
+      "type": "∀ (code : Nat), EcoflowModel.ChgDsg.isCharging code = (code == 2)",
+      "typeHash": "1bbf5c3a014ee5e9614a445f449837f05b5f7aebd6abf4fdf942b390d9fa3114",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.is_charging_iff",
+      "kind": "theorem",
+      "type": "∀ (code : Nat), EcoflowModel.ChgDsg.isCharging code = true ↔ code = 2",
+      "typeHash": "dc75419b9bbbf302acae0a34c2115bafad4bc96ba3fbfd7ffbbb14fec62c6adb",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.ChgDsg.missing_code_not_charging",
+      "kind": "theorem",
+      "type": "EcoflowModel.ChgDsg.isCharging (EcoflowModel.ChgDsg.chargeCode none) = false",
+      "typeHash": "6e00631e6b141c0194432b21b0dd9d9390d8fe6de9c9d06bcbaabb8412ee1209",
+      "valueHash": null
+    }
+  ]
+}

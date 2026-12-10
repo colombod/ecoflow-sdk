@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.Soc",
+  "declarations": [
+    {
+      "name": "EcoflowModel.Soc.grid",
+      "kind": "definition",
+      "type": "List (Option Rat)",
+      "typeHash": "617e14ab785c6d5b467f03c75752d7cba52e5217586514de69efd5aed997948f",
+      "valueHash": "d2327e4a115acd93cdd4abd874ca41dc335cc2c646f5e9d5009222d6738030f8"
+    },
+    {
+      "name": "EcoflowModel.Soc.positive",
+      "kind": "definition",
+      "type": "Option Rat → Option Rat",
+      "typeHash": "ec4ad1138538879815b8f178ed95acf21b2d18ae44ee9a0ecd92529970f407a7",
+      "valueHash": "0ccece264263bc9229d7d5ab87b714a94eaff4a99a6e7f20c59a9746beb197ca"
+    },
+    {
+      "name": "EcoflowModel.Soc.positive.eq_1",
+      "kind": "theorem",
+      "type": "∀ (x_1 : Rat), EcoflowModel.Soc.positive (some x_1) = if 0 < x_1 then some x_1 else none",
+      "typeHash": "a56bcbcbeb7aeb4f4eea62fbf1eff4c08096fd650e6f6036de9924ffda6fb9fa",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.positive.eq_2",
+      "kind": "theorem",
+      "type": "EcoflowModel.Soc.positive none = none",
+      "typeHash": "f36c392b552b415acfc630e4c44cfc4225acfcff45269f373aa1f32a2ea034ec",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.positive.match_1",
+      "kind": "definition",
+      "type": "(motive : Option Rat → Sort u_1) → (x : Option Rat) → ((x : Rat) → motive (some x)) → (Unit → motive none) → motive x",
+      "typeHash": "0a9583cadb183f0163f9d9fafa59dd66b934f3643da30bc53ea846e8eb7806ae",
+      "valueHash": "db86868561df76c1a38228a628e87f7ebf6a1b2c4c8041d8c2082a4ccae8211b"
+    },
+    {
+      "name": "EcoflowModel.Soc.positive.match_1.eq_1",
+      "kind": "theorem",
+      "type": "∀ (motive : Option Rat → Sort u_1) (x : Rat) (h_1 : (x : Rat) → motive (some x)) (h_2 : Unit → motive none), (match some x with | some x => h_1 x | none => h_2 ()) = h_1 x",
+      "typeHash": "4a814bf24ed75efa57dab6dd66b80a2fd2df4da02a23337389587aab7c497abb",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.positive.match_1.eq_2",
+      "kind": "theorem",
+      "type": "∀ (motive : Option Rat → Sort u_1) (h_1 : (x : Rat) → motive (some x)) (h_2 : Unit → motive none), (match none with | some x => h_1 x | none => h_2 ()) = h_2 ()",
+      "typeHash": "55921d566a519e00b2a200d6db3471f923bbdfd4abc7e46729571f8e0dd3805a",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.positive.match_1.splitter",
+      "kind": "definition",
+      "type": "(motive : Option Rat → Sort u_1) → (x : Option Rat) → ((x : Rat) → motive (some x)) → (Unit → motive none) → motive x",
+      "typeHash": "0a9583cadb183f0163f9d9fafa59dd66b934f3643da30bc53ea846e8eb7806ae",
+      "valueHash": "c5381a8195a7f617a111c9c2be34b45b8546c0a453353cc21316052dac0b055b"
+    },
+    {
+      "name": "EcoflowModel.Soc.positive_none",
+      "kind": "theorem",
+      "type": "∀ {o : Option Rat}, EcoflowModel.Soc.positive o = none → o = none ∨ ∃ x, o = some x ∧ ¬0 < x",
+      "typeHash": "106d86dd883794d1084a02a92d6889d1c8959343e5038fdb44898872341175b7",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.positive_of_pos",
+      "kind": "theorem",
+      "type": "∀ {x : Rat}, 0 < x → EcoflowModel.Soc.positive (some x) = some x",
+      "typeHash": "89be4ff0e2d2c7080c2388a8fac3e5905b7991be3a8c61425049a4b6138278f7",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.positive_some",
+      "kind": "theorem",
+      "type": "∀ {o : Option Rat} {x : Rat}, EcoflowModel.Soc.positive o = some x → o = some x ∧ 0 < x",
+      "typeHash": "fa08b07499b7267ba0baf8c5871fd8a6caf930ca173e098189708ee94fe467ca",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.pythonSelect",
+      "kind": "definition",
+      "type": "Option Rat → Option Rat → Option Rat → Rat",
+      "typeHash": "a3461926e46469bce4a7b6389cdd1c6871ab8d982f0a67bad28fe5cd313c4d62",
+      "valueHash": "e9501e49ebcaabf1071e425409345e14db66d8600955f137a5cf7e26ae5435a1"
+    },
+    {
+      "name": "EcoflowModel.Soc.python_agrees_when_known",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat) (x : Rat), (∀ (y : Rat), bms = some y → 0 ≤ y) → (∀ (y : Rat), pack = some y → 0 ≤ y) → (∀ (y : Rat), cms = some y → 0 ≤ y) → EcoflowModel.Soc.select bms pack cms = some x → EcoflowModel.Soc.pythonSelect bms pack cms = x",
+      "typeHash": "a713fd86a97d0310b01e4665e0e62861307294734f72ad0bce0e7c235342b58c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select",
+      "kind": "definition",
+      "type": "Option Rat → Option Rat → Option Rat → Option Rat",
+      "typeHash": "311d68ea3604f420b7cc9cdf20e4290e309889149b57193edf2be45404616bd7",
+      "valueHash": "7c62c3de0c54ad307522282d71ce26e5de3bf6a1ef1790257b5133b8e8a1706d"
+    },
+    {
+      "name": "EcoflowModel.Soc.select.eq_1",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat), EcoflowModel.Soc.select bms pack cms = match EcoflowModel.Soc.positive bms with | some x => some x | none => match EcoflowModel.Soc.positive pack with | some x => some x | none => match EcoflowModel.Soc.positive cms with | some x => some x | none => if bms = some 0 ∨ pack = some 0 then some 0 else none",
+      "typeHash": "709768e600745c16c22bdf543942dbf1712e07cdf0692d6d855d77ccef7dbba7",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_cms_fallback",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat) (x : Rat), EcoflowModel.Soc.positive bms = none → EcoflowModel.Soc.positive pack = none → cms = some x → 0 < x → EcoflowModel.Soc.select bms pack cms = some x",
+      "typeHash": "d6eaab08b65b75f592722a55e900129fc82ea98549f1a039805367d9616b3959",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_no_invention",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat) (x : Rat), EcoflowModel.Soc.select bms pack cms = some x → bms = some x ∨ pack = some x ∨ cms = some x",
+      "typeHash": "7e6d722292a440fa1e90ffdb3c8001e15f7f2bb28e69f2fc9548f16d5d2d3d8f",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_prefers_bms",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat) (x : Rat), bms = some x → 0 < x → EcoflowModel.Soc.select bms pack cms = some x",
+      "typeHash": "23b029f5449e3867f1640156df4d6834146ab1686db419be68fe450f3ccad82b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_range",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat) (x : Rat), (∀ (y : Rat), bms = some y → 0 ≤ y ∧ y ≤ 100) → (∀ (y : Rat), pack = some y → 0 ≤ y ∧ y ≤ 100) → (∀ (y : Rat), cms = some y → 0 ≤ y ∧ y ≤ 100) → EcoflowModel.Soc.select bms pack cms = some x → 0 ≤ x ∧ x ≤ 100",
+      "typeHash": "fca12a02feb92292835bf2eb6b83717d99040e91081b5b37a1874dd424324ae0",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_rest_only_slave_unknown",
+      "kind": "theorem",
+      "type": "EcoflowModel.Soc.select none none (some 0) = none",
+      "typeHash": "804339f13aa93d8732a93b1c8ba6369ad09dc854979bde64ee924e770c09fba3",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_slave_uses_pack",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat) (x : Rat), bms = none ∨ bms = some 0 → pack = some x → 0 < x → EcoflowModel.Soc.select bms pack cms = some x",
+      "typeHash": "dd0c4ffb8abac78c3f3fe308439bdf40450bfd2358738408645546373b997d50",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_unknown",
+      "kind": "theorem",
+      "type": "EcoflowModel.Soc.select none none none = none",
+      "typeHash": "5c034bc516222564257f5046a643cb018eec03c8b6f6f8bce11747577abfe412",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.select_zero_only_from_unit",
+      "kind": "theorem",
+      "type": "∀ (bms pack cms : Option Rat), EcoflowModel.Soc.select bms pack cms = some 0 → bms = some 0 ∨ pack = some 0",
+      "typeHash": "276aaf49069423721f20f4f7baa8e200876377209a4f45f92372906dd6b6ccff",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Soc.triples",
+      "kind": "definition",
+      "type": "List (Option Rat × Option Rat × Option Rat)",
+      "typeHash": "faeae56d1a4e4ce8547924e1aa20fbce5718cc5077fc0c8cc29a3c1c64a260c3",
+      "valueHash": "22f32b42d631fd0ccc62c5cf24599a2501301c01e4b97435d3ee98a1fd8a222f"
+    },
+    {
+      "name": "match_31",
+      "kind": "definition",
+      "type": "(motive : Option Rat × Option Rat × Option Rat → Sort u_1) → (x : Option Rat × Option Rat × Option Rat) → ((b p c : Option Rat) → motive (b, p, c)) → motive x",
+      "typeHash": "6e7d01b806e52ee9c13b6414ffa79864296bf12d75c0fe312129d59e3e64d6f3",
+      "valueHash": "cdaed7438529681be43a43358e52d63f3047b4f0efbc6dd6fdcc26652455505f"
+    }
+  ]
+}

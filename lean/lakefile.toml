@@ -1,0 +1,10 @@
+name = "ecoflowModel"
+defaultTargets = ["EcoflowModel", "export-vectors"]
+
+[[lean_lib]]
+name = "EcoflowModel"
+globs = ["EcoflowModel.+"]
+
+[[lean_exe]]
+name = "export-vectors"
+root = "EcoflowModel.Export"

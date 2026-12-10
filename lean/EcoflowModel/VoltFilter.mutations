@@ -1,0 +1,17 @@
+# Mutations for mutate.py: plausible bugs in the plug MQTT view.
+
+mutation drop the whole push when volt is 0
+-     push.filter fun x => x.1 != voltKey
++     []
+
+mutation seeding overwrites MQTT readings with REST ones
+-   put mqtt (rest.filter fun x => (mqtt.lookup x.1).isNone)
++   put mqtt rest
+
+mutation no seeding (the C1 behaviour)
+-   put mqtt (rest.filter fun x => (mqtt.lookup x.1).isNone)
++   mqtt
+
+mutation filter only the first zero
+-   if push.lookup voltKey = some 0 ∧ (mqtt.lookup voltKey).getD 0 ≠ 0 then
++   if push.lookup voltKey = some 0 ∧ mqtt.lookup voltKey = none then

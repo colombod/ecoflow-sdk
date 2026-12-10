@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.VoltFilter",
+  "declarations": [
+    {
+      "name": "EcoflowModel.VoltFilter.View",
+      "kind": "definition",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": "ae32048d4e08d754e9100210fbb2e7c990ae7d58a92149643c60aae2df1e4f9a"
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.accepts_real",
+      "kind": "theorem",
+      "type": "∀ (mqtt push : EcoflowModel.VoltFilter.View) (x : Int), List.lookup EcoflowModel.VoltFilter.voltKey push = some x → x ≠ 0 → List.lookup EcoflowModel.VoltFilter.voltKey (EcoflowModel.VoltFilter.onMessage mqtt push) = some x",
+      "typeHash": "ff78b7f3dafbf61cf507a3631b902e8f69c84f3aceb43e0848793a1081a6c0c0",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.filterVolt",
+      "kind": "definition",
+      "type": "EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View",
+      "typeHash": "d7125f6d4c10988e45710f32736fbdadfa8c960f7499a516d5635cf7b09d87b4",
+      "valueHash": "39eb9adf9c9686b37aa66f3ae272a59eb9cb54ac413c10e694af14209ed8ac0a"
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.keeps_known",
+      "kind": "theorem",
+      "type": "∀ (mqtt push : EcoflowModel.VoltFilter.View) (v : Int), List.lookup EcoflowModel.VoltFilter.voltKey mqtt = some v → v ≠ 0 → List.lookup EcoflowModel.VoltFilter.voltKey push = some 0 → List.lookup EcoflowModel.VoltFilter.voltKey (EcoflowModel.VoltFilter.onMessage mqtt push) = some v",
+      "typeHash": "d9cad99ea1dcd34d1cce714119fc19f1166823693949ef62521e7791e17358a1",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.lookup_filter_key",
+      "kind": "theorem",
+      "type": "∀ (p : String → Bool) (s : EcoflowModel.VoltFilter.View) (q : String), List.lookup q (List.filter (fun x => p x.fst) s) = if p q = true then List.lookup q s else none",
+      "typeHash": "50da43ebef10af192c133a3eadadc73be61340d6dbcf3c4d9dcc7fb98ef469bd",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.lookup_onMessage_some",
+      "kind": "theorem",
+      "type": "∀ (mqtt push : EcoflowModel.VoltFilter.View) (k : String) (v : Int), List.lookup k (EcoflowModel.VoltFilter.filterVolt mqtt push) = some v → List.lookup k (EcoflowModel.VoltFilter.onMessage mqtt push) = some v",
+      "typeHash": "1a158a529c906c27f7aede68d14a97c131054ad58e75b8376ab53aabcec7a5a8",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.lookup_onMessage_untouched",
+      "kind": "theorem",
+      "type": "∀ (mqtt push : EcoflowModel.VoltFilter.View) (k : String), List.lookup k (EcoflowModel.VoltFilter.filterVolt mqtt push) = none → List.lookup k (EcoflowModel.VoltFilter.onMessage mqtt push) = List.lookup k mqtt",
+      "typeHash": "c11bc61f07d8e67bd93ce585f70c650ce5bd677863bfea7c9b506770c6dd1aa6",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.lookup_put",
+      "kind": "theorem",
+      "type": "∀ (s d : EcoflowModel.VoltFilter.View) (q : String), List.lookup q (EcoflowModel.VoltFilter.put s d) = match List.lookup q d with | some v => some v | none => List.lookup q s",
+      "typeHash": "db2a3b178623b9020c1ad23a6d1757fc6c50e9cdcadfa7d005b21d5a3167866a",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.onMessage",
+      "kind": "definition",
+      "type": "EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View",
+      "typeHash": "d7125f6d4c10988e45710f32736fbdadfa8c960f7499a516d5635cf7b09d87b4",
+      "valueHash": "b230190502ec5ac11dbe4a9270e82e712cb85c33efb79217faee08e24d200854"
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.only_volt_dropped",
+      "kind": "theorem",
+      "type": "∀ (mqtt push : EcoflowModel.VoltFilter.View) (k : String) (w : Int), k ≠ EcoflowModel.VoltFilter.voltKey → List.lookup k push = some w → List.lookup k (EcoflowModel.VoltFilter.onMessage mqtt push) = some w",
+      "typeHash": "efeee5d49999805c391c14815f4ddaaadca7bce73e0de8d79edca67da1f6c07b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.put",
+      "kind": "definition",
+      "type": "EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View",
+      "typeHash": "f78bf1ab0cf3bd2ae65bd87e69ea7095b5f48aa38950ba1037fbe5e245e16aed",
+      "valueHash": "c5dad8610824976f897372fe58ad90ea0a429000f3e0c8af3cb094078f868e3b"
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.rest_field_survives_push",
+      "kind": "theorem",
+      "type": "∀ (mqtt rest push : EcoflowModel.VoltFilter.View) (k : String) (v : Int), List.lookup k mqtt = none → List.lookup k rest = some v → List.lookup k push = none → List.lookup k (EcoflowModel.VoltFilter.onMessage (EcoflowModel.VoltFilter.seed mqtt rest) push) = some v",
+      "typeHash": "627afbb522557b2e21735af2df4058c56c05b7b8531524c26a781bace0e8ba75",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.seed",
+      "kind": "definition",
+      "type": "EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View → EcoflowModel.VoltFilter.View",
+      "typeHash": "7b11ac57fc42530dd1bdc0361de0ce5b0542020e4ccd84a2973304f1a641b298",
+      "valueHash": "6d131895f8009430fc43a2a658130c403afd65796159e1a53a46c5b5aecc4c1a"
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.seed_adds_missing",
+      "kind": "theorem",
+      "type": "∀ (mqtt rest : EcoflowModel.VoltFilter.View) (k : String), List.lookup k mqtt = none → List.lookup k (EcoflowModel.VoltFilter.seed mqtt rest) = List.lookup k rest",
+      "typeHash": "9e9bd56aa64ab40e58703b5553f9599de04550b879d09c787ac3b8e504dabbf6",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.seed_keeps_mqtt",
+      "kind": "theorem",
+      "type": "∀ (mqtt rest : EcoflowModel.VoltFilter.View) (k : String) (v : Int), List.lookup k mqtt = some v → List.lookup k (EcoflowModel.VoltFilter.seed mqtt rest) = some v",
+      "typeHash": "5d77ab205e0b8a49425eec870bdaa09ae71b32f9687740d8e5d195be91f64ebf",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.seeded_first_zero_filtered",
+      "kind": "theorem",
+      "type": "∀ (mqtt rest push : EcoflowModel.VoltFilter.View) (v : Int), List.lookup EcoflowModel.VoltFilter.voltKey mqtt = none → List.lookup EcoflowModel.VoltFilter.voltKey rest = some v → v ≠ 0 → List.lookup EcoflowModel.VoltFilter.voltKey push = some 0 → List.lookup EcoflowModel.VoltFilter.voltKey (EcoflowModel.VoltFilter.onMessage (EcoflowModel.VoltFilter.seed mqtt rest) push) = some v",
+      "typeHash": "a84d103069e61a22dd37b178f9f6a4d7b916e492b69eef62dc5fb04570c2ec4d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.trace_safety",
+      "kind": "theorem",
+      "type": "∀ (pushes : List EcoflowModel.VoltFilter.View) (s : EcoflowModel.VoltFilter.View) (v : Int), List.lookup EcoflowModel.VoltFilter.voltKey s = some v → v ≠ 0 → ∃ v', List.lookup EcoflowModel.VoltFilter.voltKey (List.foldl EcoflowModel.VoltFilter.onMessage s pushes) = some v' ∧ v' ≠ 0",
+      "typeHash": "2a93e63a22c41b8495e8dc86c7e3af1e6a1b140a1de5788ea34b0242ffe7d384",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.unseeded_first_zero_visible",
+      "kind": "theorem",
+      "type": "List.lookup EcoflowModel.VoltFilter.voltKey (EcoflowModel.VoltFilter.onMessage [] [(EcoflowModel.VoltFilter.voltKey, 0)]) = some 0",
+      "typeHash": "7264e0b8bc626e988ffe03df088c2a230ca4dc7cef651915d61b788910a128b2",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.untouched_kept",
+      "kind": "theorem",
+      "type": "∀ (mqtt push : EcoflowModel.VoltFilter.View) (k : String), List.lookup k push = none → List.lookup k (EcoflowModel.VoltFilter.onMessage mqtt push) = List.lookup k mqtt",
+      "typeHash": "4ae4df50225b754f84df9ef0fdff03e348ab917d3346be3058416813b1a932e2",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.VoltFilter.voltKey",
+      "kind": "definition",
+      "type": "String",
+      "typeHash": "d8e89ab92b77a9fe086d57d3ced567ac47d2ae34eeea75097206a87c6be170c0",
+      "valueHash": "7726c7af9271ed078702f00f0cd57053e201ba0b702f997f0c3cd34555bb8ad5"
+    }
+  ]
+}

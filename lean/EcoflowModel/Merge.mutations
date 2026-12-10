@@ -1,0 +1,13 @@
+# Mutations for mutate.py: plausible bugs in the telemetry merge.
+
+mutation old leaves win over incoming ones
+-   d ++ s.filter fun x => (d.lookup x.1).isNone && !touches d x.1
++   s.filter (fun x => (d.lookup x.1).isNone && !touches d x.1) ++ d ++ s
+
+mutation a scalar does not replace a subtree (stale leaves survive)
+-   d.any fun x => ppre x.1 q || ppre q x.1
++   d.any fun x => ppre q x.1
+
+mutation shallow update: incoming leaves under a prefix wipe siblings
+-   d.any fun x => ppre x.1 q || ppre q x.1
++   d.any fun x => ppre x.1 q || ppre q x.1 || (x.1.take 1 == q.take 1 && x.1 != q)

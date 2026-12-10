@@ -1,0 +1,19 @@
+# Mutations for mutate.py: plausible unit-scaling bugs.
+
+mutation REST volts scaled like the heartbeat
+- def plugVolt : Layout → Int → Rat
+-   | .rest, raw => (raw : Rat)
++ def plugVolt : Layout → Int → Rat
++   | .rest, raw => (raw : Rat) / 10
+
+mutation REST current treated as centiamps
+-   | .rest, raw => (raw : Rat) / 1000
++   | .rest, raw => (raw : Rat) / 100
+
+mutation brightness truncates instead of rounding
+-   if raw > 0 then (raw * 200 + 1023) / 2046 else 0
++   if raw > 0 then (raw * 100) / 1023 else 0
+
+mutation brightness over 1023 scale
+-   if raw > 0 then (raw * 200 + 1023) / 2046 else 0
++   if raw > 0 then (raw * 200 + 1023) / 2000 else 0
