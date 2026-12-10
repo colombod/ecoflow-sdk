@@ -14,7 +14,7 @@ It was taken from the tolwi reference integration, which runs in production.
 
 ## Decision
 - `BaseDevice._publish()` adds `from/id/version/sn` to **every** public-API command.
-- STREAM's `_stream_cmd()` adds the routing fields.
+- STREAM's `_stream_cmd()` adds only the routing fields; the envelope is built in one place, `_publish()`, with one `id` sequence for every device.
 - Keys in the payload override the defaults, so a device-specific envelope is sent unchanged.
 
 ## Consequences
