@@ -81,7 +81,8 @@ class SmartPlugData:
         """Parse the REST /quota/all response (flat 2_1.* keys).
 
         QUIRK: REST quota/all response uses flat '2_1.*' key format.
-        Confirmed from live device BK11/HW52 series. 2026-05.
+        Confirmed on a live Smart Plug (HW52…), 2026-05; replayed from recordings
+        live-20260927 and live-20260928.
         QUIRK: 'volt' is already in Volts (no factor). Original MQTT assumption of
         0.1 factor does NOT apply here.
         QUIRK: 'temp' is already in °C (no /10). MQTT uses /10, REST does not.

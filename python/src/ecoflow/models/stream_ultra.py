@@ -196,8 +196,10 @@ class StreamUltraStatus:
         Wh = (mAh × mV) / 1_000_000. Requires vBat > 0.
         Source: tolwi/hassio-ecoflow-cloud research 2026-05-29.
 
-        PACK QUIRK (recorded live 2026-09-27): public-API MQTT pushes for STREAM
-        units are flat and carry no bmsBattSoc/vBat. The unit's battery pack
+        PACK QUIRK (recorded live 2026-09-27/28): public-API MQTT pushes for STREAM
+        units are flat and rarely carry bmsBattSoc/vBat: none appear in the 60 s
+        recording live-20260927, while in the 600 s live-20260928 each unit sends
+        bmsBattSoc 4-5 times and vBat 2-3 times. The unit's battery pack
         reports as its own push with ``soc`` and ``vol`` (mV) next to
         cycles/designCap/fullCap/remainCap. REST ``quota/all`` has only the CMS
         aggregate ``cmsBattSoc``, which is 0 on cascade slaves — so a slave's

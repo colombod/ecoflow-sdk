@@ -48,9 +48,9 @@ SN_PREFIX_TO_MODEL: dict[str, str] = {
     # Wave 3 (AC71): appears in device list with deviceName only (no productName).
     # REST /quota/all returns error 1006 ("device not allowed to get device info").
     # MQTT sends 0 events on the public API — Wave 3 uses the private EcoFlow API
-    # (email/password + Protobuf), which this library intentionally does not support.
-    # Device is discovered and routed to client.wave3_units; data fields will be
-    # unpopulated until EcoFlow exposes Wave 3 on the public Developer API.
+    # (email/password + Protobuf), supported separately by
+    # ecoflow.private.Wave3Connection. Through EcoFlowClient the device is discovered
+    # and routed to client.wave3_units, but its data fields stay unpopulated there.
     "AC71": "Wave 3",
 }
 
@@ -58,7 +58,9 @@ SN_PREFIX_TO_MODEL: dict[str, str] = {
 class DeviceModel(StrEnum):
     """EcoFlow productName strings as returned by the device list API."""
 
-    # Supported — full field mapping confirmed
+    # Known productName strings. Only STREAM Ultra / AC Pro, Smart Meter, Smart Plug
+    # and Wave 3 have been checked on hardware; DELTA / RIVER / PowerStream mappings
+    # come from the tolwi reference and are unverified here (docs/validation-status.md).
     DELTA_PRO = "DELTA Pro"
     DELTA_PRO_3 = "DELTA Pro 3"
     DELTA_2 = "DELTA 2"
