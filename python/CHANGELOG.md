@@ -45,6 +45,12 @@ This project uses [semantic versioning](https://semver.org/).
   share one receipt time, and replacing `a` deleted the time of the flat key
   while its value stayed. `field_received_at` keeps its shape (dotted
   strings); if both forms render as the same string it shows the later time.
+- Service twin: a STREAM strategy-mode command (`cfgEnergyStrategyOperateMode`)
+  now survives replay. The twin stored the effect as the flat REST key
+  `energyStrategyOperateMode.<mode>`, but recorded pushes carry the modes in a
+  nested `energyStrategyOperateMode` object, so the next recorded push reverted
+  `self_powered_mode` / `ai_schedule_mode`. Overrides now also apply to the
+  nested form.
 
 ### Added
 - `SmartMeterData.lifetime_import_export_energy_wh`: lifetime energy imported
