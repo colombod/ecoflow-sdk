@@ -154,6 +154,39 @@ async def test_us_region_uses_us_host() -> None:
     assert devices == []
 
 
+@pytest.mark.parametrize(
+    ("region", "host"),
+    [
+        ("EU", BASE),
+        ("eu", BASE),
+        ("Eu", BASE),
+        ("US", "https://api.ecoflow.com"),
+        ("us", "https://api.ecoflow.com"),
+    ],
+)
+@respx.mock
+async def test_region_is_case_insensitive(region: str, host: str) -> None:
+    """Regression: region="eu" silently selected the US host."""
+    route = respx.get(f"{host}/iot-open/sign/device/list").mock(
+        return_value=Response(200, json={"code": "0", "data": []})
+    )
+    async with RestTransport(CREDS, region=region) as client:
+        await client.list_devices()
+    assert route.called
+
+
+def test_client_region_is_case_insensitive() -> None:
+    """EcoFlowClient passes the region through to the REST host choice."""
+    from ecoflow.client import EcoFlowClient
+    from ecoflow.endpoints import Endpoints
+
+    client = EcoFlowClient(
+        access_key="k", secret_key="s", region="eu", endpoints=Endpoints()
+    )
+    rest = client._rest  # pyright: ignore[reportPrivateUsage]
+    assert str(rest._client.base_url).rstrip("/") == BASE  # pyright: ignore[reportPrivateUsage]
+
+
 @respx.mock
 async def test_api_error_code_raises_ecoflow_error() -> None:
     respx.get(f"{BASE}/iot-open/sign/device/list").mock(

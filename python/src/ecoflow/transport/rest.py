@@ -44,7 +44,9 @@ class RestTransport:
         endpoints: Endpoints | None = None,
     ) -> None:
         endpoints = endpoints or Endpoints()
-        region_host = ECOFLOW_REST_HOST_EU if region == "EU" else ECOFLOW_REST_HOST_US
+        # Case-insensitive: region="eu" used to select the US host silently.
+        is_eu = region.upper() == "EU"
+        region_host = ECOFLOW_REST_HOST_EU if is_eu else ECOFLOW_REST_HOST_US
         self._creds = credentials
         self._timeout = timeout
         self._client = httpx.AsyncClient(

@@ -26,6 +26,7 @@ This project uses [semantic versioning](https://semver.org/).
 - Command envelope ids are unique per process. STREAM commands drew their `id`
   from a second counter, so a STREAM command and a plug/battery command could
   carry the same id. All devices now share one sequence.
+- `region` is case-insensitive: `region="eu"` selected the US REST host.
 
 ### Deprecated
 - `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
