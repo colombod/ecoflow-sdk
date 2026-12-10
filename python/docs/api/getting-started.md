@@ -367,6 +367,17 @@ async with asyncio.timeout(60):
 over REST without opening MQTT. EcoFlow allows one MQTT session per account, so
 use this when another integration (e.g. Home Assistant) already holds it.
 
+If MQTT is enabled but cannot start, `connect()` does not raise. It logs a
+warning, continues REST-only and keeps the cause in `client.mqtt_error`:
+
+```python
+await client.connect()
+if client.mqtt_error is not None:
+    # e.g. EcoFlowConnectionError for error 135: another session holds the
+    # account (AGENTS.md Quirk 2) or the daily client-ID quota is spent.
+    print(f"No live updates or commands: {client.mqtt_error}")
+```
+
 ### Using `on_update` callbacks
 
 For synchronous callbacks (e.g. in frameworks that manage their own event loop):

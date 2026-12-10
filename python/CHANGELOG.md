@@ -53,6 +53,12 @@ This project uses [semantic versioning](https://semver.org/).
   nested form.
 
 ### Added
+- `EcoFlowClient.mqtt_error`: the exception that made the last `connect()`
+  fall back to REST-only, or `None`. `connect()` still does not raise, but it
+  used to log only a generic warning, which hid the first-connect error 135
+  diagnosis required by ADR 0003. It now also logs a WARNING that names the
+  cause (another MQTT session holds the account, AGENTS.md Quirk 2; otherwise
+  the daily client-ID quota, Quirk 1).
 - `SmartMeterData.lifetime_import_export_energy_wh`: lifetime energy imported
   plus exported (Wh), read from `gridConnectionDataRecord.todayActive`. In all
   311 recorded pushes `todayActive` equals `totalActiveEnergy +

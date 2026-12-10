@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from pathlib import Path
 
+import pytest
+
 from ecoflow.client import EcoFlowClient
+from ecoflow.exceptions import EcoFlowConnectionError
 from ecoflow_twin.recording import Recording
 from ecoflow_twin.server import (
     TWIN_ACCESS_KEY,
@@ -60,6 +64,38 @@ async def test_second_sdk_session_is_refused_like_ecoflow(tmp_path: Path) -> Non
         try:
             await second.connect()  # SDK logs and degrades to REST-only on 135
             assert first.mqtt_connected and not second.mqtt_connected
+        finally:
+            await second.disconnect()
+            await first.disconnect()
+
+
+async def test_first_connect_135_is_exposed_and_logged(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """ADR 0003: the first-connect 135 diagnosis reaches the caller.
+
+    connect() still degrades to REST-only instead of raising, but logs a
+    WARNING that names the cause (Quirk 2) and keeps the error in mqtt_error.
+    """
+    async with TwinServer(SYN, state_dir=tmp_path) as endpoints:
+        first, second = _client(endpoints), _client(endpoints)
+        await first.connect()
+        try:
+            with caplog.at_level(logging.WARNING, logger="ecoflow.client"):
+                await second.connect()
+            assert first.mqtt_error is None
+            assert not second.mqtt_connected
+            assert isinstance(second.mqtt_error, EcoFlowConnectionError)
+            assert "135" in str(second.mqtt_error)
+            warnings = [
+                r.getMessage()
+                for r in caplog.records
+                if r.name == "ecoflow.client" and r.levelno == logging.WARNING
+            ]
+            assert any(
+                "135" in m and "another MQTT session" in m and "Quirk 2" in m
+                for m in warnings
+            ), warnings
         finally:
             await second.disconnect()
             await first.disconnect()
