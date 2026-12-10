@@ -54,6 +54,13 @@ This project uses [semantic versioning](https://semver.org/).
   `ecoflow.private.auth.login` and `tests/e2e/test_private_read.py`.
 
 ### Changed
+- Unit-scaling factors live in one module, `ecoflow.units`, with a table of
+  every raw field, its raw unit and its conversion. The parsers use the named
+  constants instead of inline `/ 1000`, `/ 10`, `× 0.1`, ... Every result is
+  bit-for-bit unchanged (tests compare against the old expressions with `==`).
+  `ecoflow.models.WATTS_RAW_FACTOR` is kept and is the same object as
+  `ecoflow.units.PLUG_WATTS_FACTOR`; the private `_VOL/_CURR/_ENERGY_RAW_FACTOR`
+  in `ecoflow.models.plug` are gone.
 - Internal telemetry state now owns raw readings and receipt times together.
   STREAM/meter/plug parse candidate updates before committing; malformed data
   cannot poison future partial readings. Public model shapes are preserved.

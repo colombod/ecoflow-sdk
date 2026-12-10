@@ -28,6 +28,7 @@ src/ecoflow/
 ├── auth.py           — EcoFlowCredentials, HMAC-SHA256 signing (build_auth_headers)
 ├── const.py          — REST hosts, endpoints, SN→model map (SN_PREFIX_TO_MODEL), DeviceModel enum
 ├── exceptions.py     — 7 exception types (EcoFlowError hierarchy)
+├── units.py          — every raw→unit scaling factor, with a field table (one place)
 ├── transport/
 │   ├── rest.py       — RestTransport (httpx, signed REST calls)
 │   └── mqtt.py       — MqttTransport (aiomqtt, TLS, stable client IDs, fail-fast 135 handling)

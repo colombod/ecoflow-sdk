@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, cast
 
+from ecoflow.units import CENTI_PER_UNIT, DECI_PER_UNIT, MILLI_PER_UNIT
+
 
 @dataclass
 class BmsModule:
@@ -32,18 +34,18 @@ class BmsModule:
         return cls(
             module_sn=data.get("sn"),
             soc=float(data.get("soc", 0)),
-            voltage=float(data.get("vol", 0)) / 1000,
-            current=float(data.get("amp", 0)) / 1000,
-            temp=float(data.get("temp", 0)) / 10,
+            voltage=float(data.get("vol", 0)) / MILLI_PER_UNIT,
+            current=float(data.get("amp", 0)) / MILLI_PER_UNIT,
+            temp=float(data.get("temp", 0)) / DECI_PER_UNIT,
             cycles=int(data.get("cycles", 0)),
             design_cap=int(data.get("designCap", 0)),
             full_cap=int(data.get("fullCap", 0)),
             remain_cap=int(data.get("remainCap", 0)),
             health=int(data.get("soh", 0)),
-            min_cell_temp=float(data.get("minCellTemp", 0)) / 10,
-            max_cell_temp=float(data.get("maxCellTemp", 0)) / 10,
-            min_cell_vol=float(data.get("minCellVol", 0)) / 1000,
-            max_cell_vol=float(data.get("maxCellVol", 0)) / 1000,
+            min_cell_temp=float(data.get("minCellTemp", 0)) / DECI_PER_UNIT,
+            max_cell_temp=float(data.get("maxCellTemp", 0)) / DECI_PER_UNIT,
+            min_cell_vol=float(data.get("minCellVol", 0)) / MILLI_PER_UNIT,
+            max_cell_vol=float(data.get("maxCellVol", 0)) / MILLI_PER_UNIT,
         )
 
 
@@ -69,8 +71,8 @@ class ExpansionBatteryModule:
         return cls(
             slot_index=slot,
             soc=float(data.get("soc", 0)),
-            voltage=float(data.get("vol", 0)) / 1000,
-            temp=float(data.get("temp", 0)) / 10,
+            voltage=float(data.get("vol", 0)) / MILLI_PER_UNIT,
+            temp=float(data.get("temp", 0)) / DECI_PER_UNIT,
             cycles=int(data.get("cycles", 0)),
             full_cap=int(data.get("fullCap", 0)),
             remain_cap=int(data.get("remainCap", 0)),
@@ -90,8 +92,8 @@ class SolarInput:
         """Build a SolarInput from a raw MPPT sub-dict."""
         return cls(
             input_watts=float(mppt.get("inWatts", 0)),
-            voltage=float(mppt.get("inVol", 0)) / 10,
-            current=float(mppt.get("inAmp", 0)) / 100,
+            voltage=float(mppt.get("inVol", 0)) / DECI_PER_UNIT,
+            current=float(mppt.get("inAmp", 0)) / CENTI_PER_UNIT,
         )
 
 
@@ -196,7 +198,7 @@ class BatteryStatus:
             total_output_watts=float(pd.get("wattsOutSum", 0)),
             ac_output_enabled=bool(inv.get("cfgAcEnabled", 0)),
             dc_output_enabled=bool(inv.get("cfgDcChgCurrent", 0)),
-            inverter_temp=float(inv.get("invInTemp", 0)) / 10,
+            inverter_temp=float(inv.get("invInTemp", 0)) / DECI_PER_UNIT,
             bms_modules=bms_modules,
             expansion_modules=expansion_modules,
             solar_input=solar_input,

@@ -7,6 +7,8 @@ from datetime import UTC, datetime
 from enum import IntEnum
 from typing import Any
 
+from ecoflow.units import MILLI_PER_UNIT
+
 
 class Wave3Mode(IntEnum):
     """Operating mode for the Wave 3 portable AC."""
@@ -137,8 +139,9 @@ class Wave3Status:
             battery_power_watts=float(payload.get("pow_get_bms", 0.0)),
             ac_plugged_in=bool(payload.get("plug_in_info_ac_in_flag", 0)),
             ac_input_voltage=float(payload.get("plug_in_info_ac_in_vol", 0.0)),
-            battery_voltage=float(payload.get("bms_batt_vol", 0.0)) / 1000.0,
-            battery_current_amps=float(payload.get("bms_batt_amp", 0.0)) / 1000.0,
+            battery_voltage=float(payload.get("bms_batt_vol", 0.0)) / MILLI_PER_UNIT,
+            battery_current_amps=float(payload.get("bms_batt_amp", 0.0))
+            / MILLI_PER_UNIT,
             pv_power_watts=float(payload.get("pow_get_pv", 0.0)),
             self_consume_watts=float(payload.get("pow_get_self_consume", 0.0)),
             water_level=int(payload.get("condensate_water_level", 0)),

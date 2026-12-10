@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, cast
 
+from ecoflow.units import MAH_MV_PER_WH, MILLI_PER_UNIT
+
 
 def normalize_stream_payload(data: dict[str, Any]) -> dict[str, Any]:
     """Use one key layout for recorded flat REST and nested MQTT modes.
@@ -219,8 +221,10 @@ class StreamUltraStatus:
         full_mah = int(data.get("fullCap", 0))
         vbat_mv = int(data.get("vBat", 0)) or int(data.get("vol", 0))
 
-        remaining_cap_wh = (remain_mah * vbat_mv) / 1_000_000 if vbat_mv > 0 else 0.0
-        full_cap_wh = (full_mah * vbat_mv) / 1_000_000 if vbat_mv > 0 else 0.0
+        remaining_cap_wh = (
+            (remain_mah * vbat_mv) / MAH_MV_PER_WH if vbat_mv > 0 else 0.0
+        )
+        full_cap_wh = (full_mah * vbat_mv) / MAH_MV_PER_WH if vbat_mv > 0 else 0.0
 
         return cls(
             sn=sn,
@@ -249,7 +253,7 @@ class StreamUltraStatus:
             input_watts=float(data.get("inputWatts", 0)),
             output_watts=float(data.get("outputWatts", 0)),
             temp=float(data.get("temp", 0)),
-            battery_voltage=vbat_mv / 1000.0,  # mV → V (vBat, else pack vol)
+            battery_voltage=vbat_mv / MILLI_PER_UNIT,  # mV → V (vBat, else pack vol)
             cycles=int(data.get("cycles", 0)),
             remaining_cap_mah=remain_mah,
             full_cap_mah=full_mah,
@@ -266,8 +270,8 @@ class StreamUltraStatus:
             real_health=float(data.get("realSoh", 0)),
             min_cell_temp=int(data.get("minCellTemp", 0)),
             max_cell_temp=int(data.get("maxCellTemp", 0)),
-            min_cell_voltage=int(data.get("minCellVol", 0)) / 1000.0,
-            max_cell_voltage=int(data.get("maxCellVol", 0)) / 1000.0,
+            min_cell_voltage=int(data.get("minCellVol", 0)) / MILLI_PER_UNIT,
+            max_cell_voltage=int(data.get("maxCellVol", 0)) / MILLI_PER_UNIT,
             lifetime_charge_energy_wh=int(data.get("accuChgEnergy", 0)),
             lifetime_discharge_energy_wh=int(data.get("accuDsgEnergy", 0)),
             updated_at=datetime.now(tz=UTC),

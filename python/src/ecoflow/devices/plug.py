@@ -7,6 +7,7 @@ from typing import Any
 from ecoflow.devices.base import BaseDevice
 from ecoflow.models.plug import SmartPlugData
 from ecoflow.telemetry import TelemetryState
+from ecoflow.units import PLUG_BRIGHTNESS_RAW_MAX
 
 
 class SmartPlugDevice(BaseDevice):
@@ -99,7 +100,7 @@ class SmartPlugDevice(BaseDevice):
         Raises:
             ValueError: if brightness is not between 0 and 1023 inclusive.
         """
-        if not 0 <= brightness <= 1023:
+        if not 0 <= brightness <= PLUG_BRIGHTNESS_RAW_MAX:
             raise ValueError(f"brightness must be 0–1023, got {brightness}")
         await self._publish(
             {
