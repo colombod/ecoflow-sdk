@@ -1,0 +1,259 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.Merge",
+  "declarations": [
+    {
+      "name": "EcoflowModel.Merge.Compatible",
+      "kind": "definition",
+      "type": "{α β : Type} → List (EcoflowModel.Merge.Path × α) → List (EcoflowModel.Merge.Path × β) → Prop",
+      "typeHash": "eb95e81065f7566571dd630fde61380622ad532bbf27d1cd9160bdd6e4cc3c1d",
+      "valueHash": "3e183e9f760aae7d29b4124d1e86ff003993bd50c3c8f9a3125c033325513fcf"
+    },
+    {
+      "name": "EcoflowModel.Merge.Path",
+      "kind": "definition",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": "75ada606c662df50a77d0060d5dd6b96db5dcc44129e88416fc8b8f73c2d0654"
+    },
+    {
+      "name": "EcoflowModel.Merge.compatible_stamp",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (t : τ) (a b : List (EcoflowModel.Merge.Path × α)), EcoflowModel.Merge.Compatible a b → EcoflowModel.Merge.Compatible (EcoflowModel.Merge.stamp t a) (EcoflowModel.Merge.stamp t b)",
+      "typeHash": "66d9acc0f4d45e56fd8e8147c2b030247c36df303838f24fa5d2da5ccdf989ba",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.get",
+      "kind": "definition",
+      "type": "{α : Type} → List (EcoflowModel.Merge.Path × α) → EcoflowModel.Merge.Path → Option α",
+      "typeHash": "d72ca93980fe441777c41f462fb7b619c90c1e3fb950945c491a1ebfe157285e",
+      "valueHash": "de52a835496c6614d73ca8b51f893e7d60212f5b9bfa1ea98de02355f60c934c"
+    },
+    {
+      "name": "EcoflowModel.Merge.get.eq_1",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (t : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get t q = List.lookup q t",
+      "typeHash": "c2689f5faafce409a4bae16b4cb1c718c1a3a1a7621ae8b828e4386e62d9324d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.get_merge",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get (EcoflowModel.Merge.merge s d) q = match EcoflowModel.Merge.get d q with | some v => some v | none => if EcoflowModel.Merge.touches d q = true then none else EcoflowModel.Merge.get s q",
+      "typeHash": "13a107a6f8aeec24cb852be1aef3b3c848b7b7ac172365131e911bedd6034cf4",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.get_merge.match_1.eq_1",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (motive : Option α → Sort u_1) (v : α) (h_1 : (v : α) → motive (some v)) (h_2 : Unit → motive none), (match some v with | some v => h_1 v | none => h_2 ()) = h_1 v",
+      "typeHash": "a21328c859da371ce83b7981f2f3788b2dee73f294f406f5fff5581b6a463009",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.get_merge.match_1.eq_2",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (motive : Option α → Sort u_1) (h_1 : (v : α) → motive (some v)) (h_2 : Unit → motive none), (match none with | some v => h_1 v | none => h_2 ()) = h_2 ()",
+      "typeHash": "e78044f376a632b900c0d59b12d92981e3f3bf96f74a04409e84d3e3cb2b6ba1",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.get_merge.match_1.splitter",
+      "kind": "definition",
+      "type": "{α : Type} → (motive : Option α → Sort u_1) → (x : Option α) → ((v : α) → motive (some v)) → (Unit → motive none) → motive x",
+      "typeHash": "463abd4a9aa0724a9bcd552042a229fdd84cb6b4511d9a1983e67a9b93dc6d4a",
+      "valueHash": "85887668740f851e6051dc1fc4d6bb7f344734a98646d72f9d6ce26d16366a6a"
+    },
+    {
+      "name": "EcoflowModel.Merge.lookup_filter_key",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (p : EcoflowModel.Merge.Path → Bool) (s : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), List.lookup q (List.filter (fun x => p x.fst) s) = if p q = true then List.lookup q s else none",
+      "typeHash": "a5870e80aef32de00e3bc990214f8e7d534eac89267475df4894e5151194958a",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.lookup_stamp",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (t : τ) (d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), List.lookup q (EcoflowModel.Merge.stamp t d) = Option.map (fun x => (x, t)) (List.lookup q d)",
+      "typeHash": "cd2d7d075f786251bb973164287da7d6a45ee7ac25d73b7a2665dce2772bdcd4",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.mem_of_lookup",
+      "kind": "theorem",
+      "type": "∀ {α : Type} {l : List (EcoflowModel.Merge.Path × α)} {q : EcoflowModel.Merge.Path} {v : α}, List.lookup q l = some v → (q, v) ∈ l",
+      "typeHash": "c1c5141ff2d9892c80740800d308a9511585797132217544e0880815a45aab7e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge",
+      "kind": "definition",
+      "type": "{α : Type} → List (EcoflowModel.Merge.Path × α) → List (EcoflowModel.Merge.Path × α) → List (EcoflowModel.Merge.Path × α)",
+      "typeHash": "b21a99b2f88510fcc15ede353d055579e3d9de1663e076fe9c9253d831814b77",
+      "valueHash": "ccd10176eb9e39f671c5a64d6583f7ce0ab642b9e2c3cb01686208417e828df6"
+    },
+    {
+      "name": "EcoflowModel.Merge.merge.eq_1",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s d : List (EcoflowModel.Merge.Path × α)), EcoflowModel.Merge.merge s d = d ++ List.filter (fun x => (List.lookup x.fst d).isNone && !EcoflowModel.Merge.touches d x.fst) s",
+      "typeHash": "392b9b06dea1c52a52072b5191f17923a81e71d4626151e39f1a635728092bfa",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_assoc",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s a b : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.Compatible a b → EcoflowModel.Merge.get (EcoflowModel.Merge.merge (EcoflowModel.Merge.merge s a) b) q = EcoflowModel.Merge.get (EcoflowModel.Merge.merge s (EcoflowModel.Merge.merge a b)) q",
+      "typeHash": "68bdd6499460468215b36b62b0792a65a425d8dd0c1aa42e95f29516ef65a6fd",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_disjoint_comm",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s a b : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.Compatible a b → (∀ (x : EcoflowModel.Merge.Path × α), x ∈ a → ∀ (y : EcoflowModel.Merge.Path × α), y ∈ b → x.fst ≠ y.fst) → EcoflowModel.Merge.get (EcoflowModel.Merge.merge (EcoflowModel.Merge.merge s a) b) q = EcoflowModel.Merge.get (EcoflowModel.Merge.merge (EcoflowModel.Merge.merge s b) a) q",
+      "typeHash": "eb0df73c9292642a9316e94a51e64dfdd622752cfeb4d27834de7db4b67358fa",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_forgets_replaced",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get d q = none → EcoflowModel.Merge.touches d q = true → EcoflowModel.Merge.get (EcoflowModel.Merge.merge s d) q = none",
+      "typeHash": "a1c79c27be9d4838df47d8118c8ba42e600624ff3a395d9386c986dc27e9751e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_idem",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get (EcoflowModel.Merge.merge (EcoflowModel.Merge.merge s d) d) q = EcoflowModel.Merge.get (EcoflowModel.Merge.merge s d) q",
+      "typeHash": "e078b5ce106757d42162a148fb8d01b7c76474e41152a23897c7ca0b51eb1b7b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_not_assoc",
+      "kind": "theorem",
+      "type": "EcoflowModel.Merge.get (EcoflowModel.Merge.merge (EcoflowModel.Merge.merge [([\"x\", \"y\"], 1)] [([\"x\"], 5)]) [([\"x\", \"z\"], 2)]) [\"x\", \"y\"] ≠ EcoflowModel.Merge.get (EcoflowModel.Merge.merge [([\"x\", \"y\"], 1)] (EcoflowModel.Merge.merge [([\"x\"], 5)] [([\"x\", \"z\"], 2)])) [\"x\", \"y\"]",
+      "typeHash": "bbd916536ff098ff370582bbd664a7a3fe19d8e53713070ca813aceed355d881",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_right_bias",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path) (v : α), EcoflowModel.Merge.get d q = some v → EcoflowModel.Merge.get (EcoflowModel.Merge.merge s d) q = some v",
+      "typeHash": "65692a28b4302111cbeea3df129fe1f11ad020f4cda16b02a1bdf5026b733295",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.merge_untouched",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (s d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get d q = none → EcoflowModel.Merge.touches d q = false → EcoflowModel.Merge.get (EcoflowModel.Merge.merge s d) q = EcoflowModel.Merge.get s q",
+      "typeHash": "364de3e2ffb0af10a6bec142c11b4478136225eb642a159c4c99a57fc664130b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.ppre",
+      "kind": "definition",
+      "type": "EcoflowModel.Merge.Path → EcoflowModel.Merge.Path → Bool",
+      "typeHash": "d54477015883ddba81dcd57c89124a8be085124c4b7287c8a6d024ea91e55ddc",
+      "valueHash": "8a38615c627e00e9da8191e93da4608d510a41e122bec1fda78a2beebc96820e"
+    },
+    {
+      "name": "EcoflowModel.Merge.stamp",
+      "kind": "definition",
+      "type": "{α τ : Type} → τ → List (EcoflowModel.Merge.Path × α) → List (EcoflowModel.Merge.Path × α × τ)",
+      "typeHash": "fc6cd6300b0bf0dc27989c7a01400eea03f3b3d01f84b6bc5380fe606c7f5bdc",
+      "valueHash": "20acae203e6703853dc99154e34c7f23edeea6f8e748e1d61837748d362281a4"
+    },
+    {
+      "name": "EcoflowModel.Merge.stamp.eq_1",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (t : τ) (d : List (EcoflowModel.Merge.Path × α)), EcoflowModel.Merge.stamp t d = List.map (fun x => (x.fst, x.snd, t)) d",
+      "typeHash": "97d40a1b1c4bf8103e3e0db966d1369bd1d628d514c729d3359188a7970d1426",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.stamp_merge",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (t : τ) (a b : List (EcoflowModel.Merge.Path × α)), EcoflowModel.Merge.stamp t (EcoflowModel.Merge.merge a b) = EcoflowModel.Merge.merge (EcoflowModel.Merge.stamp t a) (EcoflowModel.Merge.stamp t b)",
+      "typeHash": "b2a3876694ef0b3fd35c16e57519cb5a79febdf51e22a829c3192b859247626b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.touches",
+      "kind": "definition",
+      "type": "{α : Type} → List (EcoflowModel.Merge.Path × α) → EcoflowModel.Merge.Path → Bool",
+      "typeHash": "84fe296fe365daa650736453eae0c6499de37570d28c444b3e9b8936d2d5ebb8",
+      "valueHash": "474bd12aacb33bc1a4ceea3164949bd61ba738a788f352376971d407bae0a40b"
+    },
+    {
+      "name": "EcoflowModel.Merge.touches.eq_1",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.touches d q = d.any fun x => EcoflowModel.Merge.ppre x.fst q || EcoflowModel.Merge.ppre q x.fst",
+      "typeHash": "ca91cc0462d100663dd0ba080b31eeb2046788dcb48b00c7bd230de243880529",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.touches_iff",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.touches d q = true ↔ ∃ x, x ∈ d ∧ (EcoflowModel.Merge.ppre x.fst q || EcoflowModel.Merge.ppre q x.fst) = true",
+      "typeHash": "19094a40a0d8d95cb552ce079b5557fd3f448ee92fa23477be836560fb5458a6",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.touches_merge_of_right",
+      "kind": "theorem",
+      "type": "∀ {α : Type} (a b : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.touches b q = true → EcoflowModel.Merge.touches (EcoflowModel.Merge.merge a b) q = true",
+      "typeHash": "9e872ead513e5f50c3831e7a5af4865fc055b8b98ef778e7631700c528448905",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.touches_stamp",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (t : τ) (d : List (EcoflowModel.Merge.Path × α)) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.touches (EcoflowModel.Merge.stamp t d) q = EcoflowModel.Merge.touches d q",
+      "typeHash": "75f213b8b094b5a8b8a9ff13ad8c74e5de18e20ccb71ebbf27f2e52e9cd83506",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.updated",
+      "kind": "definition",
+      "type": "{α τ : Type} → List (EcoflowModel.Merge.Path × α × τ) → List (EcoflowModel.Merge.Path × α) → τ → List (EcoflowModel.Merge.Path × α × τ)",
+      "typeHash": "cbe557715fb6ddc51ffc6f251a8461d5c2267d58bae00ce4088f5e0088d3fd1d",
+      "valueHash": "893ccebb0ea62020ecbf34d9b6fa75eebd228211edb4158d9df3c8a7429f66f7"
+    },
+    {
+      "name": "EcoflowModel.Merge.updated_assoc",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (s : List (EcoflowModel.Merge.Path × α × τ)) (a b : List (EcoflowModel.Merge.Path × α)) (t : τ) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.Compatible a b → EcoflowModel.Merge.get (EcoflowModel.Merge.updated (EcoflowModel.Merge.updated s a t) b t) q = EcoflowModel.Merge.get (EcoflowModel.Merge.updated s (EcoflowModel.Merge.merge a b) t) q",
+      "typeHash": "30b3aaaebbcaaefcbf8bb9b0bed7342cf928bbe26d39ecab67a4d444e5216f44",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.updated_forgets_replaced",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (s : List (EcoflowModel.Merge.Path × α × τ)) (d : List (EcoflowModel.Merge.Path × α)) (t : τ) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get d q = none → EcoflowModel.Merge.touches d q = true → EcoflowModel.Merge.get (EcoflowModel.Merge.updated s d t) q = none",
+      "typeHash": "c963c5ef9ba7ed7c89c082647acc5964c4d29ab56039bf0abe58f56397c212b2",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.updated_idem_values",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (s : List (EcoflowModel.Merge.Path × α × τ)) (d : List (EcoflowModel.Merge.Path × α)) (t₁ t₂ : τ) (q : EcoflowModel.Merge.Path), Option.map Prod.fst (EcoflowModel.Merge.get (EcoflowModel.Merge.updated (EcoflowModel.Merge.updated s d t₁) d t₂) q) = Option.map Prod.fst (EcoflowModel.Merge.get (EcoflowModel.Merge.updated s d t₁) q)",
+      "typeHash": "38455593bff2e5a9fcd5a62bc82d5676e9d602e0ce35b0889147343e6c23094c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.updated_right_bias",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (s : List (EcoflowModel.Merge.Path × α × τ)) (d : List (EcoflowModel.Merge.Path × α)) (t : τ) (q : EcoflowModel.Merge.Path) (v : α), EcoflowModel.Merge.get d q = some v → EcoflowModel.Merge.get (EcoflowModel.Merge.updated s d t) q = some (v, t)",
+      "typeHash": "71889918e30f9e4e054747981b6b91f9301e6c158365a476ef0c3d309c14a904",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Merge.updated_untouched",
+      "kind": "theorem",
+      "type": "∀ {α τ : Type} (s : List (EcoflowModel.Merge.Path × α × τ)) (d : List (EcoflowModel.Merge.Path × α)) (t : τ) (q : EcoflowModel.Merge.Path), EcoflowModel.Merge.get d q = none → EcoflowModel.Merge.touches d q = false → EcoflowModel.Merge.get (EcoflowModel.Merge.updated s d t) q = EcoflowModel.Merge.get s q",
+      "typeHash": "bf274e622e0bb973444bade9315fceea3c3de252bee191f2af514517123b756b",
+      "valueHash": null
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.Json",
+  "declarations": [
+    {
+      "name": "EcoflowModel.Json",
+      "kind": "inductive",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.arr",
+      "kind": "constructor",
+      "type": "List EcoflowModel.Json → EcoflowModel.Json",
+      "typeHash": "726d0181b29bae7306d4a1b4db7dd307daa7907fa38b3f8231d04a5bc0428c7a",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.arr.elim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → t.ctorIdx = 4 → ((xs : List EcoflowModel.Json) → motive_1 (EcoflowModel.Json.arr xs)) → motive_1 t",
+      "typeHash": "278f091a8953f9fcae79ed68e048d6e9d136881ef88e06cf7101dd91fb796bad",
+      "valueHash": "856e9904b970d608fb725bb4d22573c976609492687f00373d70cf57e54634cf"
+    },
+    {
+      "name": "EcoflowModel.Json.arr.inj",
+      "kind": "theorem",
+      "type": "∀ {xs xs_1 : List EcoflowModel.Json}, EcoflowModel.Json.arr xs = EcoflowModel.Json.arr xs_1 → xs = xs_1",
+      "typeHash": "cbb171c2698c1d88847b5f89a56a6638b357f873089b6d851969cae476e31ab1",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.arr.injEq",
+      "kind": "theorem",
+      "type": "∀ (xs xs_1 : List EcoflowModel.Json), (EcoflowModel.Json.arr xs = EcoflowModel.Json.arr xs_1) = (xs = xs_1)",
+      "typeHash": "3eb875cf5f009f87c70633a56e799e3e5391baa16b944be322ec5ea4fa4d90f4",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.arr.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {xs xs' : List EcoflowModel.Json} → EcoflowModel.Json.arr xs = EcoflowModel.Json.arr xs' → (xs = xs' → P) → P",
+      "typeHash": "64e3daec543cfc2b1a233ea4b105fb29700acddce1b6928ba68a7e7444632bd6",
+      "valueHash": "39346e09e8f4c40190f386a90f25d3c78c5e9c44c0d9b98b16c1681c2e0263b5"
+    },
+    {
+      "name": "EcoflowModel.Json.arr.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (xs : List EcoflowModel.Json), sizeOf (EcoflowModel.Json.arr xs) = 1 + sizeOf xs",
+      "typeHash": "9ee66d9b4b2bc5638dadf98c23e2264936311421a61c319ef50a200a53ca714d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.below",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → EcoflowModel.Json → Sort (max 1 u)",
+      "typeHash": "1d21e6f61c0f2f17509518b8eb03beea83a5e390751519cdbf1d8b79521bbfd9",
+      "valueHash": "dfa82113aab2fe692f14752269143feda93fcd182d20171316fa58bd22954601"
+    },
+    {
+      "name": "EcoflowModel.Json.below_1",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → List EcoflowModel.Json → Sort (max 1 u)",
+      "typeHash": "dae9092932924fa12fa16c205f8b5ddef55c5eba3709735ca15d5cb092fd528e",
+      "valueHash": "9dc1ceadf9db127bdb190ba4632af1835b2b5d126826ad5c1474ab9fcc2c6ff5"
+    },
+    {
+      "name": "EcoflowModel.Json.below_2",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → List (String × EcoflowModel.Json) → Sort (max 1 u)",
+      "typeHash": "cc21763fdc5fd453584c0c37d8db04d82f0393795f6aa11c7564814ec0c92b36",
+      "valueHash": "a5773fc9afb1c45530666054a3a50ce4967151647eb2c1a2a70e01ef79171d28"
+    },
+    {
+      "name": "EcoflowModel.Json.below_3",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → String × EcoflowModel.Json → Sort (max 1 u)",
+      "typeHash": "165bf980425f904f3836c027fa7036e49eae2ee6efeef1e0029e9e1f4fb48628",
+      "valueHash": "1bf7af96408a3abcbc9fc4e90f474b765f86b408476b2384e2f68a93671a35b1"
+    },
+    {
+      "name": "EcoflowModel.Json.bool",
+      "kind": "constructor",
+      "type": "Bool → EcoflowModel.Json",
+      "typeHash": "9cdf9930fe719db26a91b7a20e3850f4eabbf9c871dd5d9390a12a79308f068d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.bool.elim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → t.ctorIdx = 1 → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → motive_1 t",
+      "typeHash": "9806b1123480b25d0c56b009705fddcb203e8977a42e6c488d25d6e53fa2d557",
+      "valueHash": "411e263ad6b3808a70733572781123c60537dce20a02f35407991f90f09058e6"
+    },
+    {
+      "name": "EcoflowModel.Json.bool.inj",
+      "kind": "theorem",
+      "type": "∀ {b b_1 : Bool}, EcoflowModel.Json.bool b = EcoflowModel.Json.bool b_1 → b = b_1",
+      "typeHash": "7471b4b61fa7f4726a33d67f1dafcdcb89ca3c0e39aaa306f4b7c6a92c106dfc",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.bool.injEq",
+      "kind": "theorem",
+      "type": "∀ (b b_1 : Bool), (EcoflowModel.Json.bool b = EcoflowModel.Json.bool b_1) = (b = b_1)",
+      "typeHash": "79fcb76fa6d5cccf72b36c49d17cb7edf115847d96bee66ba55dfcd083f70bec",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.bool.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {b b' : Bool} → EcoflowModel.Json.bool b = EcoflowModel.Json.bool b' → (b = b' → P) → P",
+      "typeHash": "ab7ed735be20ff63fc67a94c81f3f787d153413b16dae582397d32f838ec3b16",
+      "valueHash": "ac8d2d6fb46b8fb83f92f94b45ded5da9c2c2b954fa9008b1a3daa28e311fd91"
+    },
+    {
+      "name": "EcoflowModel.Json.bool.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (b : Bool), sizeOf (EcoflowModel.Json.bool b) = 1 + sizeOf b",
+      "typeHash": "55f60a3431e2f28fc32357476c01e79b8eef852c27746f07c58cfc9b14eb8fab",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_1 t",
+      "typeHash": "e4f1c3a56e75beb34bdff63a5797b438a1deb98db82e4ad460f78e550b0a082f",
+      "valueHash": "ee6d008c387f92c10a936973ff484488f5f674bb0a8a800563863bcdca4bb7f4"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn.eq",
+      "kind": "theorem",
+      "type": "∀ {motive_1 : EcoflowModel.Json → Sort u} {motive_2 : List EcoflowModel.Json → Sort u} {motive_3 : List (String × EcoflowModel.Json) → Sort u} {motive_4 : String × EcoflowModel.Json → Sort u} (t : EcoflowModel.Json) (F_1 : (t : EcoflowModel.Json) → t.below → motive_1 t) (F_2 : (t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) (F_3 : (t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) (F_4 : (t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t), t.brecOn F_1 F_2 F_3 F_4 = F_1 t (EcoflowModel.Json.brecOn.go t F_1 F_2 F_3 F_4).2",
+      "typeHash": "38baf19d807595c33f1f7fa9f44dac9da7f7d766f2125d258a7a4f7d4ee81891",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn.go",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_1 t ×' t.below",
+      "typeHash": "e47036b13f42ac13d1f930551a99459b6fa409d71bd9b9eaeaa338442ce06439",
+      "valueHash": "b47019c01e2913e38cd0878d32cf7335123f9ef43de4242ac2da309a716b7111"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_1",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : List EcoflowModel.Json) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_2 t",
+      "typeHash": "2fca5f818ca86c17bd69a084b5cb0930da795d676d0c22301f1d9085646d4508",
+      "valueHash": "31f9a81ffab5951e0032b8527387f05cfbaec5403438f5dd2ba6e874c1bde514"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_1.eq",
+      "kind": "theorem",
+      "type": "∀ {motive_1 : EcoflowModel.Json → Sort u} {motive_2 : List EcoflowModel.Json → Sort u} {motive_3 : List (String × EcoflowModel.Json) → Sort u} {motive_4 : String × EcoflowModel.Json → Sort u} (t : List EcoflowModel.Json) (F_1 : (t : EcoflowModel.Json) → t.below → motive_1 t) (F_2 : (t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) (F_3 : (t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) (F_4 : (t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t), EcoflowModel.Json.brecOn_1 t F_1 F_2 F_3 F_4 = F_2 t (EcoflowModel.Json.brecOn_1.go t F_1 F_2 F_3 F_4).2",
+      "typeHash": "78b2a6da39e5b6f318933a834578280a97a292b82c47423d60fa4d977ff48216",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_1.go",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : List EcoflowModel.Json) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_2 t ×' EcoflowModel.Json.below_1 t",
+      "typeHash": "5ad2435a8ed0fbdbf6ccb5fd7d3bf0262bb5bd9a0499caf22782c5cc9ecad0e2",
+      "valueHash": "43474fe30ae73cae327491aaf5e5c8f75d907a3c8417bc14dde9aea12a257b33"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_2",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : List (String × EcoflowModel.Json)) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_3 t",
+      "typeHash": "1b65aa60f5ee09a407f635d505d06d3619edbb5fae7250a256bfffcc0cd8e6af",
+      "valueHash": "0b592349b4b5f89d939c4741b903e4660fc6d9597b8256becc518b92a74c60ab"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_2.eq",
+      "kind": "theorem",
+      "type": "∀ {motive_1 : EcoflowModel.Json → Sort u} {motive_2 : List EcoflowModel.Json → Sort u} {motive_3 : List (String × EcoflowModel.Json) → Sort u} {motive_4 : String × EcoflowModel.Json → Sort u} (t : List (String × EcoflowModel.Json)) (F_1 : (t : EcoflowModel.Json) → t.below → motive_1 t) (F_2 : (t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) (F_3 : (t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) (F_4 : (t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t), EcoflowModel.Json.brecOn_2 t F_1 F_2 F_3 F_4 = F_3 t (EcoflowModel.Json.brecOn_2.go t F_1 F_2 F_3 F_4).2",
+      "typeHash": "188f7acbe9ce2b2e80ab3e63ba9cc103d9ba00341aab91c369802eb0b4265c7c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_2.go",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : List (String × EcoflowModel.Json)) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_3 t ×' EcoflowModel.Json.below_2 t",
+      "typeHash": "19a66a70e98fce4fd8aff8a54d286b1489fe0bab9e58575f973060b6b375e8e7",
+      "valueHash": "282161f5ee6519f00f48ea2a21e305e9bbb5194cbe1a19e7b91a70335d0c6d27"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_3",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : String × EcoflowModel.Json) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_4 t",
+      "typeHash": "2f3b0137030e0b3ed2f942ec86109cc82ee4f4667ce0d32e31fcac9af5f37fb9",
+      "valueHash": "3253249bf4e0cc032e894b2f86dd6ab71ae0fffcf2d13bb558d77ae0e9e3d9bc"
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_3.eq",
+      "kind": "theorem",
+      "type": "∀ {motive_1 : EcoflowModel.Json → Sort u} {motive_2 : List EcoflowModel.Json → Sort u} {motive_3 : List (String × EcoflowModel.Json) → Sort u} {motive_4 : String × EcoflowModel.Json → Sort u} (t : String × EcoflowModel.Json) (F_1 : (t : EcoflowModel.Json) → t.below → motive_1 t) (F_2 : (t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) (F_3 : (t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) (F_4 : (t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t), EcoflowModel.Json.brecOn_3 t F_1 F_2 F_3 F_4 = F_4 t (EcoflowModel.Json.brecOn_3.go t F_1 F_2 F_3 F_4).2",
+      "typeHash": "ef2510f257036949ccdc79a8e9c5baaaf262b92c956ffc01836deeefb17950ce",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.brecOn_3.go",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : String × EcoflowModel.Json) → ((t : EcoflowModel.Json) → t.below → motive_1 t) → ((t : List EcoflowModel.Json) → EcoflowModel.Json.below_1 t → motive_2 t) → ((t : List (String × EcoflowModel.Json)) → EcoflowModel.Json.below_2 t → motive_3 t) → ((t : String × EcoflowModel.Json) → EcoflowModel.Json.below_3 t → motive_4 t) → motive_4 t ×' EcoflowModel.Json.below_3 t",
+      "typeHash": "5bf6d6b3c4e86f77801b7207fc431ef3fa0190f9ecbe5a0e9e3395cab3e5e1d9",
+      "valueHash": "e954b4a7557b4b659ec1cf7059d5a0cfb5b6b0dec9889ccfcba9018823f63ac4"
+    },
+    {
+      "name": "EcoflowModel.Json.casesOn",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → motive_1 EcoflowModel.Json.null → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → ((xs : List EcoflowModel.Json) → motive_1 (EcoflowModel.Json.arr xs)) → ((kvs : List (String × EcoflowModel.Json)) → motive_1 (EcoflowModel.Json.obj kvs)) → motive_1 t",
+      "typeHash": "9216422d972f568ebdacd441cfdeccdca0529bd0cf4f2a085bfee4f849869699",
+      "valueHash": "cd2a93908a909c1743a773ef8dc4ffa493a83eab6c36c5893abd86f1b9696713"
+    },
+    {
+      "name": "EcoflowModel.Json.ctorElim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (ctorIdx : Nat) → (t : EcoflowModel.Json) → ctorIdx = t.ctorIdx → EcoflowModel.Json.ctorElimType ctorIdx → motive_1 t",
+      "typeHash": "aba98f1f4d762aa38cdf4b731f06a04fdd2e37d087413bd9b45214935538343f",
+      "valueHash": "b1da0d499ad0394202a539931e1d99076038ce1c3ca1f7531235b75ad526b416"
+    },
+    {
+      "name": "EcoflowModel.Json.ctorElimType",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → Nat → Sort (max 1 u)",
+      "typeHash": "1513e5a1e7dbf0f35e9feeeb3727db69c02f9e93f0a15348fa52d0c4424ef32e",
+      "valueHash": "0c8481675c487aee417010213467bf5a0eb4c5c47ec6b7b24ec2064189c5838f"
+    },
+    {
+      "name": "EcoflowModel.Json.ctorIdx",
+      "kind": "definition",
+      "type": "EcoflowModel.Json → Nat",
+      "typeHash": "49ab7e91447f1c40082b45b86d842a08ce17df144111161f6a1476a3a17b120f",
+      "valueHash": "fc8f9b0bbd168fb84d07f00f89342512a3474ee43f7b6ceea5fa0abcaaac9946"
+    },
+    {
+      "name": "EcoflowModel.Json.escape",
+      "kind": "definition",
+      "type": "String → String",
+      "typeHash": "4bab38ee5b1f7c427ed9a6e971a0ff0db34e7c80211bf1209d563e919cd95c0a",
+      "valueHash": "8486da9fcc918a034b023afcdfc2acb9f7f11104981957ab6d1e1be1dc4e0aee"
+    },
+    {
+      "name": "EcoflowModel.Json.isObj",
+      "kind": "definition",
+      "type": "EcoflowModel.Json → Bool",
+      "typeHash": "cb01f0cf6d74571b054f5a07deb143aa2c995edccf8c656ad9cdd68dd9452657",
+      "valueHash": "8fa11115243e7ee5dd35710089eb26e81230960752b35faf5594688bf018b102"
+    },
+    {
+      "name": "EcoflowModel.Json.isObj.match_1",
+      "kind": "definition",
+      "type": "(motive : EcoflowModel.Json → Sort u_1) → (x : EcoflowModel.Json) → ((kvs : List (String × EcoflowModel.Json)) → motive (EcoflowModel.Json.obj kvs)) → ((x : EcoflowModel.Json) → motive x) → motive x",
+      "typeHash": "3b94d325d63097a96e722c99ab24892e1f914ec9007feaf41170e31a81d85dcf",
+      "valueHash": "7b4f5e7f073418921657cb91da897b4b8bc8e52953d02cc68a5c9c7ed7d704d2"
+    },
+    {
+      "name": "EcoflowModel.Json.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {t t' : EcoflowModel.Json} → t = t' → EcoflowModel.Json.noConfusionType P t t'",
+      "typeHash": "6db0c4b44d274c683670f1af84abea952ec0fb1907d13356ca564836b1e107a4",
+      "valueHash": "da4bd97bdaf5ce285df9497d5f5ae80bba10c3ce3bccaf6d8b977ec01ac10185"
+    },
+    {
+      "name": "EcoflowModel.Json.noConfusionType",
+      "kind": "definition",
+      "type": "Sort u → EcoflowModel.Json → EcoflowModel.Json → Sort u",
+      "typeHash": "78a87e402fe301e2e7332e9e57eca611439c21fef5c933da8e07d63e95980b5c",
+      "valueHash": "df42efd1e97182def2e00d2d8893ad4434bf18d48aa89568b72f62cf9dd798e9"
+    },
+    {
+      "name": "EcoflowModel.Json.null",
+      "kind": "constructor",
+      "type": "EcoflowModel.Json",
+      "typeHash": "04ee67cc735d5b524cf9025bfcbee45dd64f74c3e5c02c00681d2b87c5fd7f2d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.null.elim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → t.ctorIdx = 0 → motive_1 EcoflowModel.Json.null → motive_1 t",
+      "typeHash": "f6ba58dafbeca7b4211f76e6ef09ac969fdd981070733081b320134a01fcf943",
+      "valueHash": "4bc85877a142589323b35cbfd1d588da9f49fd6f95014368a81da29f55fd0559"
+    },
+    {
+      "name": "EcoflowModel.Json.null.sizeOf_spec",
+      "kind": "theorem",
+      "type": "sizeOf EcoflowModel.Json.null = 1",
+      "typeHash": "42bb61e28a2913fbb5541a45c6d33858f5a6b27be226a4be2a582ecacec5bdc4",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.num",
+      "kind": "constructor",
+      "type": "Int → EcoflowModel.Json",
+      "typeHash": "7b8cfacae38cc2e0eaee5ee1144f09dcdf728452b7fd651e599127ac76cf5753",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.num.elim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → t.ctorIdx = 2 → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → motive_1 t",
+      "typeHash": "c3d80c1933bb643ce5dd1583d7d2e3d0b7c7493f3d5f6f69419430b1dc395c23",
+      "valueHash": "d00621d5dcf345f4a9c475bf75d3201cab83ee78030269e536a488a2d4d700d5"
+    },
+    {
+      "name": "EcoflowModel.Json.num.inj",
+      "kind": "theorem",
+      "type": "∀ {n n_1 : Int}, EcoflowModel.Json.num n = EcoflowModel.Json.num n_1 → n = n_1",
+      "typeHash": "d3c49347c71c42cd55519b52c6002201178827ab5f63221b76c3f54882d024f2",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.num.injEq",
+      "kind": "theorem",
+      "type": "∀ (n n_1 : Int), (EcoflowModel.Json.num n = EcoflowModel.Json.num n_1) = (n = n_1)",
+      "typeHash": "b4782ccbadbfcc76747e7f23e829ce6db493a86a11e74c9381fb53a21834a7cc",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.num.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {n n' : Int} → EcoflowModel.Json.num n = EcoflowModel.Json.num n' → (n = n' → P) → P",
+      "typeHash": "6b7a719f5cb4221e3ad280f1e790af5e2503a584bc33afc1a9af7ffc896993c4",
+      "valueHash": "319b14fb8e8734fc0a7e26b0db15dbdce8c2d073b270b33b3f4c5e202b55c5ca"
+    },
+    {
+      "name": "EcoflowModel.Json.num.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (n : Int), sizeOf (EcoflowModel.Json.num n) = 1 + sizeOf n",
+      "typeHash": "9f0057ff3b0b91d95adedd46f8f9ed1ff2537ab807ddc5a46e1f9a6b8dfb3a79",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.obj",
+      "kind": "constructor",
+      "type": "List (String × EcoflowModel.Json) → EcoflowModel.Json",
+      "typeHash": "620d5355441867c05bc5ca955378a3fed5c3d040410622be0201e3fb9e799442",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.obj.elim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → t.ctorIdx = 5 → ((kvs : List (String × EcoflowModel.Json)) → motive_1 (EcoflowModel.Json.obj kvs)) → motive_1 t",
+      "typeHash": "ac7af742c02b1b6ac7c78189ab9b92c13f136b03796bad8ab04f964e578ea08b",
+      "valueHash": "cb2c3ef8e139e870c0ff1f4e015c855302789927216da977bbac021adedd43fb"
+    },
+    {
+      "name": "EcoflowModel.Json.obj.inj",
+      "kind": "theorem",
+      "type": "∀ {kvs kvs_1 : List (String × EcoflowModel.Json)}, EcoflowModel.Json.obj kvs = EcoflowModel.Json.obj kvs_1 → kvs = kvs_1",
+      "typeHash": "82f7d52a5f2c02881641043d8d6730412599a973c47954633a8dabbef82d470c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.obj.injEq",
+      "kind": "theorem",
+      "type": "∀ (kvs kvs_1 : List (String × EcoflowModel.Json)), (EcoflowModel.Json.obj kvs = EcoflowModel.Json.obj kvs_1) = (kvs = kvs_1)",
+      "typeHash": "89d4e5fbdd455eb776478ccf61e5fc77cd34681a100dbe988867ee2eb1448a42",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.obj.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {kvs kvs' : List (String × EcoflowModel.Json)} → EcoflowModel.Json.obj kvs = EcoflowModel.Json.obj kvs' → (kvs = kvs' → P) → P",
+      "typeHash": "5a64e7f92036bd057efd3547ca6357ccaae05e1d9253269f43dd0e7b9f174dc6",
+      "valueHash": "a912f94723a1b53b82a7e21f920470d2ffee992dec9fcee3f34c25ae584aa8c9"
+    },
+    {
+      "name": "EcoflowModel.Json.obj.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (kvs : List (String × EcoflowModel.Json)), sizeOf (EcoflowModel.Json.obj kvs) = 1 + sizeOf kvs",
+      "typeHash": "5aa47ad98c5ef6eb326a59a0c0e1f3370cc3d3ac51203ff177380e499935dccf",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.rec",
+      "kind": "recursor",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → motive_1 EcoflowModel.Json.null → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → ((xs : List EcoflowModel.Json) → motive_2 xs → motive_1 (EcoflowModel.Json.arr xs)) → ((kvs : List (String × EcoflowModel.Json)) → motive_3 kvs → motive_1 (EcoflowModel.Json.obj kvs)) → motive_2 [] → ((head : EcoflowModel.Json) → (tail : List EcoflowModel.Json) → motive_1 head → motive_2 tail → motive_2 (head :: tail)) → motive_3 [] → ((head : String × EcoflowModel.Json) → (tail : List (String × EcoflowModel.Json)) → motive_4 head → motive_3 tail → motive_3 (head :: tail)) → ((fst : String) → (snd : EcoflowModel.Json) → motive_1 snd → motive_4 (fst, snd)) → (t : EcoflowModel.Json) → motive_1 t",
+      "typeHash": "8d5ccace7d9001553e8c2dc45b0f5f4b461d819aecc2cd34eb62d62d1658f3d6",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.recOn",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → motive_1 EcoflowModel.Json.null → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → ((xs : List EcoflowModel.Json) → motive_2 xs → motive_1 (EcoflowModel.Json.arr xs)) → ((kvs : List (String × EcoflowModel.Json)) → motive_3 kvs → motive_1 (EcoflowModel.Json.obj kvs)) → motive_2 [] → ((head : EcoflowModel.Json) → (tail : List EcoflowModel.Json) → motive_1 head → motive_2 tail → motive_2 (head :: tail)) → motive_3 [] → ((head : String × EcoflowModel.Json) → (tail : List (String × EcoflowModel.Json)) → motive_4 head → motive_3 tail → motive_3 (head :: tail)) → ((fst : String) → (snd : EcoflowModel.Json) → motive_1 snd → motive_4 (fst, snd)) → motive_1 t",
+      "typeHash": "8afe1a637e96d3b98b1c9f777d277c7b571b595995c0dc01d8375afce27a8750",
+      "valueHash": "cfe6acff971bb320d40be29829c11b5adabed4a33f5b02d30b1cd983f281c0ee"
+    },
+    {
+      "name": "EcoflowModel.Json.rec_1",
+      "kind": "recursor",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → motive_1 EcoflowModel.Json.null → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → ((xs : List EcoflowModel.Json) → motive_2 xs → motive_1 (EcoflowModel.Json.arr xs)) → ((kvs : List (String × EcoflowModel.Json)) → motive_3 kvs → motive_1 (EcoflowModel.Json.obj kvs)) → motive_2 [] → ((head : EcoflowModel.Json) → (tail : List EcoflowModel.Json) → motive_1 head → motive_2 tail → motive_2 (head :: tail)) → motive_3 [] → ((head : String × EcoflowModel.Json) → (tail : List (String × EcoflowModel.Json)) → motive_4 head → motive_3 tail → motive_3 (head :: tail)) → ((fst : String) → (snd : EcoflowModel.Json) → motive_1 snd → motive_4 (fst, snd)) → (t : List EcoflowModel.Json) → motive_2 t",
+      "typeHash": "034be4ec8961f353bb80b4908683444d3e70592b7e1f532ff6f58bf48d5d5c13",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.rec_2",
+      "kind": "recursor",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → motive_1 EcoflowModel.Json.null → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → ((xs : List EcoflowModel.Json) → motive_2 xs → motive_1 (EcoflowModel.Json.arr xs)) → ((kvs : List (String × EcoflowModel.Json)) → motive_3 kvs → motive_1 (EcoflowModel.Json.obj kvs)) → motive_2 [] → ((head : EcoflowModel.Json) → (tail : List EcoflowModel.Json) → motive_1 head → motive_2 tail → motive_2 (head :: tail)) → motive_3 [] → ((head : String × EcoflowModel.Json) → (tail : List (String × EcoflowModel.Json)) → motive_4 head → motive_3 tail → motive_3 (head :: tail)) → ((fst : String) → (snd : EcoflowModel.Json) → motive_1 snd → motive_4 (fst, snd)) → (t : List (String × EcoflowModel.Json)) → motive_3 t",
+      "typeHash": "aeb4c828b1a843ee54b7d12fcd6d01a5a02f7cb13d3a7dde02968ab48e33755e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.rec_3",
+      "kind": "recursor",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → {motive_2 : List EcoflowModel.Json → Sort u} → {motive_3 : List (String × EcoflowModel.Json) → Sort u} → {motive_4 : String × EcoflowModel.Json → Sort u} → motive_1 EcoflowModel.Json.null → ((b : Bool) → motive_1 (EcoflowModel.Json.bool b)) → ((n : Int) → motive_1 (EcoflowModel.Json.num n)) → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → ((xs : List EcoflowModel.Json) → motive_2 xs → motive_1 (EcoflowModel.Json.arr xs)) → ((kvs : List (String × EcoflowModel.Json)) → motive_3 kvs → motive_1 (EcoflowModel.Json.obj kvs)) → motive_2 [] → ((head : EcoflowModel.Json) → (tail : List EcoflowModel.Json) → motive_1 head → motive_2 tail → motive_2 (head :: tail)) → motive_3 [] → ((head : String × EcoflowModel.Json) → (tail : List (String × EcoflowModel.Json)) → motive_4 head → motive_3 tail → motive_3 (head :: tail)) → ((fst : String) → (snd : EcoflowModel.Json) → motive_1 snd → motive_4 (fst, snd)) → (t : String × EcoflowModel.Json) → motive_4 t",
+      "typeHash": "9a47660dcae1c8ea68b674cb79608ab5b6dbe6ba5a3bd9adff95e62b29c2b813",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.render",
+      "kind": "opaque",
+      "type": "EcoflowModel.Json → String",
+      "typeHash": "f4f18e3a53c83a87d8e5ed3739b151e12315021809c5e36325f8af172909402b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.render.match_1",
+      "kind": "definition",
+      "type": "(motive : String × EcoflowModel.Json → Sort u_1) → (x : String × EcoflowModel.Json) → ((k : String) → (v : EcoflowModel.Json) → motive (k, v)) → motive x",
+      "typeHash": "33253b000f4610f07379d8f8ebacf971adfa00b1b35f78be5d1f7f27758a5542",
+      "valueHash": "6255f44f9319452031e06ed2e4d8ab0197a773a5da9f4859767b435cfdacd6d0"
+    },
+    {
+      "name": "EcoflowModel.Json.str",
+      "kind": "constructor",
+      "type": "String → EcoflowModel.Json",
+      "typeHash": "98cdd3240270f922b202e6525d4b1ba345fd76260f6e1287b6295553728a6726",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.str.elim",
+      "kind": "definition",
+      "type": "{motive_1 : EcoflowModel.Json → Sort u} → (t : EcoflowModel.Json) → t.ctorIdx = 3 → ((s : String) → motive_1 (EcoflowModel.Json.str s)) → motive_1 t",
+      "typeHash": "e3e637e29e8723ebfba8233adaa1381fb4a8e871b673a5362b49b39b85465e41",
+      "valueHash": "fffe195b5b1cb93559ad4ab418d39a5001100c4a53fcd6e9dd47e51515a93aa8"
+    },
+    {
+      "name": "EcoflowModel.Json.str.inj",
+      "kind": "theorem",
+      "type": "∀ {s s_1 : String}, EcoflowModel.Json.str s = EcoflowModel.Json.str s_1 → s = s_1",
+      "typeHash": "59b2d4c8f7eda6468f2107c376cd647205cc401a1e1691116d747db151b86d3e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.str.injEq",
+      "kind": "theorem",
+      "type": "∀ (s s_1 : String), (EcoflowModel.Json.str s = EcoflowModel.Json.str s_1) = (s = s_1)",
+      "typeHash": "fd57a999a39ea8857c01deba99be88f3629a4fa5a0bfce500fd7b1650c33ed91",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Json.str.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {s s' : String} → EcoflowModel.Json.str s = EcoflowModel.Json.str s' → (s = s' → P) → P",
+      "typeHash": "a1ccee9b222e2a464b70db27ebed84b627b0cb1ab3d030da1ee7c26c1dd6bc34",
+      "valueHash": "f40d38f2a3b6a7bbd07da739fa4ca6e26f798c67e4bc80a7dae2d85542fcf634"
+    },
+    {
+      "name": "EcoflowModel.Json.str.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (s : String), sizeOf (EcoflowModel.Json.str s) = 1 + sizeOf s",
+      "typeHash": "4346b15e16c47697cff53f89644511c388901f5bbf6eeeca12135869a2af00fb",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.instInhabitedJson",
+      "kind": "definition",
+      "type": "Inhabited EcoflowModel.Json",
+      "typeHash": "4d80ffb42349a8101c06997caa919db225cb44d36c2978b40d0756ebde819a41",
+      "valueHash": "a6e0812298538399eaf8626fa70af90d87144e18f8e1441b289c1fb88ee18a1e"
+    },
+    {
+      "name": "EcoflowModel.instInhabitedJson.default",
+      "kind": "definition",
+      "type": "EcoflowModel.Json",
+      "typeHash": "04ee67cc735d5b524cf9025bfcbee45dd64f74c3e5c02c00681d2b87c5fd7f2d",
+      "valueHash": "2ec3c3e058513f3f74ca8a086c99c4add5be4ed3b868bb4d6d7da28959aac817"
+    },
+    {
+      "name": "EcoflowModel.instReprJson",
+      "kind": "definition",
+      "type": "Repr EcoflowModel.Json",
+      "typeHash": "11521f7ecc39accdb19f1c035a8cda44b98ca39c79ce3c0000a327c61c8f224a",
+      "valueHash": "d1c76ee11f96edcc7aeba015916cee397b7b8bc29a8fb33c62875a90f5a3de7f"
+    },
+    {
+      "name": "EcoflowModel.instReprJson.repr",
+      "kind": "opaque",
+      "type": "EcoflowModel.Json → Nat → Format",
+      "typeHash": "c696b80a7f0fe512aaa9a69f83e81031edb14839fca9aeaf978c4516a9cd21b1",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.instReprJson.repr.match_1",
+      "kind": "definition",
+      "type": "(motive : EcoflowModel.Json → Sort u_1) → (x : EcoflowModel.Json) → (Unit → motive EcoflowModel.Json.null) → ((a : Bool) → motive (EcoflowModel.Json.bool a)) → ((a : Int) → motive (EcoflowModel.Json.num a)) → ((a : String) → motive (EcoflowModel.Json.str a)) → ((a : List EcoflowModel.Json) → motive (EcoflowModel.Json.arr a)) → ((a : List (String × EcoflowModel.Json)) → motive (EcoflowModel.Json.obj a)) → motive x",
+      "typeHash": "80f6fe9212173e5e36c9a916cc06a6584a70a4e075d39dd31ba932babc6a2ed6",
+      "valueHash": "d1c79fea3b17b518555c6532aa1a1dcd31665c999f7ffdf7addf5e77b7768c58"
+    }
+  ]
+}

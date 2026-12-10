@@ -1,0 +1,406 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.Units",
+  "declarations": [
+    {
+      "name": "EcoflowModel.Units.Layout",
+      "kind": "inductive",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.casesOn",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → (t : EcoflowModel.Units.Layout) → motive EcoflowModel.Units.Layout.rest → motive EcoflowModel.Units.Layout.heartbeat → motive t",
+      "typeHash": "78283cf2292a622703442371a5817098d00ed3cd3f224a6f724e75d6374391e6",
+      "valueHash": "4b4df8c9303c401914695c6a73e472610ec569e3b87d36f3e06435ab2f1d42b2"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.ctorElim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → (ctorIdx : Nat) → (t : EcoflowModel.Units.Layout) → ctorIdx = t.ctorIdx → EcoflowModel.Units.Layout.ctorElimType ctorIdx → motive t",
+      "typeHash": "d88a49c10bdfe93253214ece6aa37f8845e8024300e0dc050851afe063663d27",
+      "valueHash": "799ed0b35ddbabf7391da3551d0c2d42788fead377aedbe19eb3124f4bb3609f"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.ctorElimType",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → Nat → Sort (max 1 u)",
+      "typeHash": "a865c2033b7d399070cf853e14d1bdc7a33b7ea92da1e52248feb44fef69077f",
+      "valueHash": "c1890fd327e7d48ade1263dc09338e5d93b749e77cb56db9a38fee67cacb81d9"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.ctorIdx",
+      "kind": "definition",
+      "type": "EcoflowModel.Units.Layout → Nat",
+      "typeHash": "34b0aa0d7ae998aed8e7dd35e8d58970135a7dd0d3e9c84f15602bd58340980c",
+      "valueHash": "2fe8f82598338586612a7e6c2c0d3fab6417a4928f58dc7182abf7a43ff5768e"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.heartbeat",
+      "kind": "constructor",
+      "type": "EcoflowModel.Units.Layout",
+      "typeHash": "a86c5eaa3c1c3929e5ee6c9db54d3eb3cfcf765ba6d557fcc6ea33c56806eb49",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.heartbeat.elim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → (t : EcoflowModel.Units.Layout) → t.ctorIdx = 1 → motive EcoflowModel.Units.Layout.heartbeat → motive t",
+      "typeHash": "585bfa52c0a73517a715bd1645b8212ef6044ab6d878662de36bc451e91ec84e",
+      "valueHash": "467b92c7347a3f5bb679a0d273994c5f04fec36bdf8af99bc3a1985d8d3be2bf"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.heartbeat.sizeOf_spec",
+      "kind": "theorem",
+      "type": "sizeOf EcoflowModel.Units.Layout.heartbeat = 1",
+      "typeHash": "c0cba611ef4d1675657f888c428401b6e694206e67f8b7f7c75e17d7b3a7885e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort v✝} → {x y : EcoflowModel.Units.Layout} → x = y → EcoflowModel.Units.Layout.noConfusionType P x y",
+      "typeHash": "5b32c037050042987131b4dac36ecf70abd876ef3606e3ca054bbaddd5ae79b0",
+      "valueHash": "e99b5973a433b1672c49713bcb7380d79b4b2e350573f937b63433fac5271cb5"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.noConfusionType",
+      "kind": "definition",
+      "type": "Sort v✝ → EcoflowModel.Units.Layout → EcoflowModel.Units.Layout → Sort v✝",
+      "typeHash": "b0777cd5f55bc24a88d6b2f7ef70f9864d22b96ffaf40116fac2d3db5d47d238",
+      "valueHash": "6c124dfbb78da036192b77e5cb13511634ebab4ab2b34329648dc66d9227d3db"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.ofNat",
+      "kind": "definition",
+      "type": "Nat → EcoflowModel.Units.Layout",
+      "typeHash": "f175af807bfc9cfe0bfe1bbc8426c9133315901cb8042a28006736f75ed1287d",
+      "valueHash": "cbdf0180684a61fa4afbf24003c960c19ae89029ba8ef581a689f52a88f29541"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.ofNat_ctorIdx",
+      "kind": "theorem",
+      "type": "∀ (x : EcoflowModel.Units.Layout), EcoflowModel.Units.Layout.ofNat x.ctorIdx = x",
+      "typeHash": "4bc8a4e09ba87222d9c3e1eacebc8fac995724e90ee294d3bbd248163ef0f97d",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.rec",
+      "kind": "recursor",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → motive EcoflowModel.Units.Layout.rest → motive EcoflowModel.Units.Layout.heartbeat → (t : EcoflowModel.Units.Layout) → motive t",
+      "typeHash": "1d7da6d3a4eaeb2c4541aa19ddd16012e3d5009f5dcae199eef939133f1ce81c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.recOn",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → (t : EcoflowModel.Units.Layout) → motive EcoflowModel.Units.Layout.rest → motive EcoflowModel.Units.Layout.heartbeat → motive t",
+      "typeHash": "78283cf2292a622703442371a5817098d00ed3cd3f224a6f724e75d6374391e6",
+      "valueHash": "4b4df8c9303c401914695c6a73e472610ec569e3b87d36f3e06435ab2f1d42b2"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.rest",
+      "kind": "constructor",
+      "type": "EcoflowModel.Units.Layout",
+      "typeHash": "a86c5eaa3c1c3929e5ee6c9db54d3eb3cfcf765ba6d557fcc6ea33c56806eb49",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.rest.elim",
+      "kind": "definition",
+      "type": "{motive : EcoflowModel.Units.Layout → Sort u} → (t : EcoflowModel.Units.Layout) → t.ctorIdx = 0 → motive EcoflowModel.Units.Layout.rest → motive t",
+      "typeHash": "927167f58422edd7d9e4ca4917a1e39c44536fbd973bda20a961415c4a60fb07",
+      "valueHash": "ddef2e47a16c08d7335cd86e7d158f0eee13fb9f112f74cca43b776e311c4031"
+    },
+    {
+      "name": "EcoflowModel.Units.Layout.rest.sizeOf_spec",
+      "kind": "theorem",
+      "type": "sizeOf EcoflowModel.Units.Layout.rest = 1",
+      "typeHash": "db7b12344c427c65adaff14afd4fcb1085ff5bb28e678d9ca060ba2ccb45ac79",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.brightnessPct",
+      "kind": "definition",
+      "type": "Nat → Nat",
+      "typeHash": "8b799bb1cf7eb05e69e601c775d2a1a85039fed8f85f25a6eb93c62662365674",
+      "valueHash": "0b2947bbc82cb84cc92d96e12366738301998829e4a4bc0e6a51dbc13d96be53"
+    },
+    {
+      "name": "EcoflowModel.Units.brightness_full",
+      "kind": "theorem",
+      "type": "EcoflowModel.Units.brightnessPct 1023 = 100",
+      "typeHash": "43185542817d9ca311e296371255ad653b44c192ce38e4f2b7311b206698bc6b",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.brightness_mono",
+      "kind": "theorem",
+      "type": "∀ (a b : Nat), a ≤ b → EcoflowModel.Units.brightnessPct a ≤ EcoflowModel.Units.brightnessPct b",
+      "typeHash": "d028a48099441459bf54c8af7d2f238ce814012baf351f32d702fc413965e2f3",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.brightness_nearest",
+      "kind": "theorem",
+      "type": "∀ (raw : Nat), 0 < raw → 2 * 100 * raw ≤ 1023 * (2 * EcoflowModel.Units.brightnessPct raw + 1) ∧ 1023 * (2 * EcoflowModel.Units.brightnessPct raw) ≤ 2 * 100 * raw + 1023",
+      "typeHash": "201f5365f055fd932aa478681659426322e48e35668a063cb02431573beda95e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.brightness_range",
+      "kind": "theorem",
+      "type": "∀ (raw : Nat), raw ≤ 1023 → EcoflowModel.Units.brightnessPct raw ≤ 100",
+      "typeHash": "197a5dd60cdbd452f9e53613ec9c41b4e0c1ead4bf5ee68f06e8005983e7062c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.brightness_zero",
+      "kind": "theorem",
+      "type": "EcoflowModel.Units.brightnessPct 0 = 0",
+      "typeHash": "82d9024ef6918a2b58dc77e019c813b200a93002aa9b985b8449b5a4ecd289da",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.instDecidableEqLayout",
+      "kind": "definition",
+      "type": "DecidableEq EcoflowModel.Units.Layout",
+      "typeHash": "0177324fb3f7117d833b6aed69a2dafda17396f60233e18c9f1da93a9f6d6f50",
+      "valueHash": "e77155a013e926ee55865e7f63d4897e5d90c3af148e209401226bdd4d1ea8ec"
+    },
+    {
+      "name": "EcoflowModel.Units.instReprLayout",
+      "kind": "definition",
+      "type": "Repr EcoflowModel.Units.Layout",
+      "typeHash": "e643f72fcdcea66c48a23ddb3c9e91b6688f98bcaaad937604f157de59cc1744",
+      "valueHash": "314a83746d512b6be6e8ffd084a63d98ada243f418e8f8977c94d7dcc6fbf3f6"
+    },
+    {
+      "name": "EcoflowModel.Units.instReprLayout.repr",
+      "kind": "definition",
+      "type": "EcoflowModel.Units.Layout → Nat → Format",
+      "typeHash": "435870facff7cdc42d0b368823a7c05a9d78054831728586c37cc90ddf996933",
+      "valueHash": "ca5ace3a964752cdb923b22dd5510681cfef79bae52074c589925fab882986a4"
+    },
+    {
+      "name": "EcoflowModel.Units.instReprLayout.repr.match_1",
+      "kind": "definition",
+      "type": "(motive : EcoflowModel.Units.Layout → Sort u_1) → (x : EcoflowModel.Units.Layout) → (Unit → motive EcoflowModel.Units.Layout.rest) → (Unit → motive EcoflowModel.Units.Layout.heartbeat) → motive x",
+      "typeHash": "452418e7d92aeb585163c489da969f33c0471f3722a3cb0f01d9239e3d9e2582",
+      "valueHash": "2bd0799fcf59bf0a172533e39153d397949d9891905b8cf8da44555425f350c2"
+    },
+    {
+      "name": "EcoflowModel.Units.plugCurrent",
+      "kind": "definition",
+      "type": "EcoflowModel.Units.Layout → Int → Rat",
+      "typeHash": "bd3e433d2f36fd4b3221bee93c5e8d962c8dd21318751558a34dad56b864c0f0",
+      "valueHash": "aa965fce44581f41e2d6e38dfe7343d418f542872bb2fc0ed34eec8fe2b1b23d"
+    },
+    {
+      "name": "EcoflowModel.Units.plugCurrent.eq_1",
+      "kind": "theorem",
+      "type": "∀ (x : Int), EcoflowModel.Units.plugCurrent EcoflowModel.Units.Layout.rest x = ↑x / 1000",
+      "typeHash": "f6df94c7f27cd41754c0597fe56a85c18cc98fdf02f5db59a7d1fda18c538599",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugCurrent.eq_2",
+      "kind": "theorem",
+      "type": "∀ (x : Int), EcoflowModel.Units.plugCurrent EcoflowModel.Units.Layout.heartbeat x = ↑x / 100",
+      "typeHash": "7c97b48d8aa1efd73c382be5f5ee534a69065b03f7dc037fb5043b6c99936556",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugCurrent_rest_mA",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), EcoflowModel.Units.plugCurrent EcoflowModel.Units.Layout.rest raw * 1000 = ↑raw",
+      "typeHash": "349241f9ee073986694f1d98bfdefa479fef15e64a03d45db956f7e398d10672",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugTemp",
+      "kind": "definition",
+      "type": "EcoflowModel.Units.Layout → Int → Rat",
+      "typeHash": "bd3e433d2f36fd4b3221bee93c5e8d962c8dd21318751558a34dad56b864c0f0",
+      "valueHash": "6f13a8d3cc4bc6353ecb5b4248a2f98467a6b38f910de8bfabab6f30d46caa1b"
+    },
+    {
+      "name": "EcoflowModel.Units.plugTemp.eq_1",
+      "kind": "theorem",
+      "type": "∀ (x : Int), EcoflowModel.Units.plugTemp EcoflowModel.Units.Layout.rest x = ↑x",
+      "typeHash": "b6143eb64eae95cbfb824a54a3d41448bd4349de399d2fc1c51e9bbe385694ff",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugTemp.eq_2",
+      "kind": "theorem",
+      "type": "∀ (x : Int), EcoflowModel.Units.plugTemp EcoflowModel.Units.Layout.heartbeat x = ↑x / 10",
+      "typeHash": "7062f2dd79da4b8b7233d71127cda908cdcbdaf6414be5d0e099be649d06d171",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugTemp_heartbeat_tenths",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), EcoflowModel.Units.plugTemp EcoflowModel.Units.Layout.heartbeat raw * 10 = ↑raw",
+      "typeHash": "c582fb0a787d6d6523d5356aea780b43be3c6aaf4eb4d9a893cd5c938364e3a1",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugTemp_rest_identity",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), EcoflowModel.Units.plugTemp EcoflowModel.Units.Layout.rest raw = ↑raw",
+      "typeHash": "aa4d802ff768dc8ef80bdf92a87bd016a553f72b8a701fce77787c8cc554f7d3",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt",
+      "kind": "definition",
+      "type": "EcoflowModel.Units.Layout → Int → Rat",
+      "typeHash": "bd3e433d2f36fd4b3221bee93c5e8d962c8dd21318751558a34dad56b864c0f0",
+      "valueHash": "5956ac4d61941b83944685aeaf8b83ad8c2a5c78fe8f0e144465c0bc2bfc62b2"
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt.eq_1",
+      "kind": "theorem",
+      "type": "∀ (x : Int), EcoflowModel.Units.plugVolt EcoflowModel.Units.Layout.rest x = ↑x",
+      "typeHash": "197d7a0ec37120610fcd92496d62027e0340eee0438f3fa3a7736f99193d0036",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt.eq_2",
+      "kind": "theorem",
+      "type": "∀ (x : Int), EcoflowModel.Units.plugVolt EcoflowModel.Units.Layout.heartbeat x = ↑x / 10",
+      "typeHash": "42371650234327251ebd53a7bed46bf058cc1890fb7769529e5c071933a0926c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt.match_1",
+      "kind": "definition",
+      "type": "(motive : EcoflowModel.Units.Layout → Int → Sort u_1) → (x : EcoflowModel.Units.Layout) → (x_1 : Int) → ((raw : Int) → motive EcoflowModel.Units.Layout.rest raw) → ((raw : Int) → motive EcoflowModel.Units.Layout.heartbeat raw) → motive x x_1",
+      "typeHash": "dbde8372993750f23ca4c57deefd751ebb11a6170a3ac10faa9ee35c432ec89e",
+      "valueHash": "9c534881e4c9422f61ae7bb4725e4b35a56d9c6e2b45567f1f9c6d1f05ce3433"
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt.match_1.eq_1",
+      "kind": "theorem",
+      "type": "∀ (motive : EcoflowModel.Units.Layout → Int → Sort u_1) (raw : Int) (h_1 : (raw : Int) → motive EcoflowModel.Units.Layout.rest raw) (h_2 : (raw : Int) → motive EcoflowModel.Units.Layout.heartbeat raw), (match EcoflowModel.Units.Layout.rest, raw with | EcoflowModel.Units.Layout.rest, raw => h_1 raw | EcoflowModel.Units.Layout.heartbeat, raw => h_2 raw) = h_1 raw",
+      "typeHash": "3a2732b4c40a5d9bea5a61e8a3132c2e10ed0ac8e71b2d7805860e1828da44d2",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt.match_1.eq_2",
+      "kind": "theorem",
+      "type": "∀ (motive : EcoflowModel.Units.Layout → Int → Sort u_1) (raw : Int) (h_1 : (raw : Int) → motive EcoflowModel.Units.Layout.rest raw) (h_2 : (raw : Int) → motive EcoflowModel.Units.Layout.heartbeat raw), (match EcoflowModel.Units.Layout.heartbeat, raw with | EcoflowModel.Units.Layout.rest, raw => h_1 raw | EcoflowModel.Units.Layout.heartbeat, raw => h_2 raw) = h_2 raw",
+      "typeHash": "a02bc521e4216835eb70f780d684597707d6d30a225e6d0cc2d5e95d5fe60347",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt.match_1.splitter",
+      "kind": "definition",
+      "type": "(motive : EcoflowModel.Units.Layout → Int → Sort u_1) → (x : EcoflowModel.Units.Layout) → (x_1 : Int) → ((raw : Int) → motive EcoflowModel.Units.Layout.rest raw) → ((raw : Int) → motive EcoflowModel.Units.Layout.heartbeat raw) → motive x x_1",
+      "typeHash": "dbde8372993750f23ca4c57deefd751ebb11a6170a3ac10faa9ee35c432ec89e",
+      "valueHash": "25fff6fc79a5cb19b09431690a5f49dc9fe6914fb20fab3d497b29454263b7f3"
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt_heartbeat_tenths",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), EcoflowModel.Units.plugVolt EcoflowModel.Units.Layout.heartbeat raw * 10 = ↑raw",
+      "typeHash": "ea3b70304da030c647f1671d7de2fa87e0c6f3478820b71a1d62db626a4fe4f0",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt_layouts_differ",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), raw ≠ 0 → EcoflowModel.Units.plugVolt EcoflowModel.Units.Layout.rest raw ≠ EcoflowModel.Units.plugVolt EcoflowModel.Units.Layout.heartbeat raw",
+      "typeHash": "b0f59cfa40467f2939dff33252a60176c8aee67185eafc694babbfcab08d5d7c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugVolt_rest_identity",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), EcoflowModel.Units.plugVolt EcoflowModel.Units.Layout.rest raw = ↑raw",
+      "typeHash": "5f90d25e3858651fb2e539a634016bf455709dcc92556ac79bd4af0d31f897a3",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugWatts",
+      "kind": "definition",
+      "type": "EcoflowModel.Units.Layout → Int → Rat",
+      "typeHash": "d595ea3d727833f21e02f8cc3ae8ad1fe9d307dc9a9a9b42fa81b7ef7f78d1c1",
+      "valueHash": "9583a9c9ea70bd27a5b61ff38a62a390523ab35045a6f1c2bb64f41de85f1df7"
+    },
+    {
+      "name": "EcoflowModel.Units.plugWatts_injective",
+      "kind": "theorem",
+      "type": "∀ (l : EcoflowModel.Units.Layout) (a b : Int), EcoflowModel.Units.plugWatts l a = EcoflowModel.Units.plugWatts l b → a = b",
+      "typeHash": "36c34fd2e4d67f6918e2937ddffa4d63bb737cbfd8ac88071705e2eae240f195",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugWatts_layout_agree",
+      "kind": "theorem",
+      "type": "∀ (raw : Int), EcoflowModel.Units.plugWatts EcoflowModel.Units.Layout.rest raw = EcoflowModel.Units.plugWatts EcoflowModel.Units.Layout.heartbeat raw",
+      "typeHash": "84eef757f5e2ab48433c445a8d2ac73d8638e1161fbba227e7a5228c2c3fad24",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugWatts_nonneg",
+      "kind": "theorem",
+      "type": "∀ (l : EcoflowModel.Units.Layout) (raw : Int), 0 ≤ raw → 0 ≤ EcoflowModel.Units.plugWatts l raw",
+      "typeHash": "5bd4bf4d9d78f268080ac51894c2455e9f843da9f222923eb71a13299cf262a6",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.plugWatts_tenths",
+      "kind": "theorem",
+      "type": "∀ (l : EcoflowModel.Units.Layout) (raw : Int), EcoflowModel.Units.plugWatts l raw * 10 = ↑raw",
+      "typeHash": "a6bc30d48e46491af5ca19f51719b8410cd8a5358aa383c9a03ab8ec9f5acd6c",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.streamVolt",
+      "kind": "definition",
+      "type": "Int → Rat",
+      "typeHash": "005b241d2765f37531257df6a9df675eee28bfc6767189574ec99aef6af34d83",
+      "valueHash": "e8c8b79824a66be60dfc44d3a7a17ef2b191471b2aab1a86363daff96ce96b8e"
+    },
+    {
+      "name": "EcoflowModel.Units.streamVolt_mV",
+      "kind": "theorem",
+      "type": "∀ (mv : Int), EcoflowModel.Units.streamVolt mv * 1000 = ↑mv",
+      "typeHash": "abe816f3da3ed9a09aea278099357ee6d454f8328a2ffb14982ab85c5ac17704",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.whOf",
+      "kind": "definition",
+      "type": "Nat → Int → Rat",
+      "typeHash": "e0641905f1d636d34382683ff24b0fe7c6d870a94be177648eb9a35bbe296726",
+      "valueHash": "7ddac5afe4108d2ee2a253d23bcdd0049d1b024eea6614c59886f6e6f1efeccd"
+    },
+    {
+      "name": "EcoflowModel.Units.whOf.eq_1",
+      "kind": "theorem",
+      "type": "∀ (mah : Nat) (mv : Int), EcoflowModel.Units.whOf mah mv = if mv > 0 then ↑mah * ↑mv / 1000000 else 0",
+      "typeHash": "bee1706e5508ccd3ab0bed52013a0496ed979249ba21fc626d525c9ca7422bf9",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.wh_mono",
+      "kind": "theorem",
+      "type": "∀ (remain full : Nat) (mv : Int), remain ≤ full → EcoflowModel.Units.whOf remain mv ≤ EcoflowModel.Units.whOf full mv",
+      "typeHash": "196fe35c32533e91c211d3a19b63f1e8354cf33a4c13a74569cb16d29c149d2e",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Units.wh_zero_volt",
+      "kind": "theorem",
+      "type": "∀ (mah : Nat), EcoflowModel.Units.whOf mah 0 = 0",
+      "typeHash": "1db2a70f913518593a38a06f58c97316083b066fb698c32d9ef53cbcd756d45e",
+      "valueHash": null
+    }
+  ]
+}

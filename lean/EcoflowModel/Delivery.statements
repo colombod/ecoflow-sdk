@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "module": "EcoflowModel.Delivery",
+  "declarations": [
+    {
+      "name": "EcoflowModel.Delivery.deliver",
+      "kind": "definition",
+      "type": "{M : Type} → List (Nat × M) → List M",
+      "typeHash": "2da1ec55c0fa344bde26f2bacc21a2ce393e0e6648ea27aa39ed577b37e734bf",
+      "valueHash": "a49d277456a76c9ebd9a0e1dab6afe70becbd3fef8c6f934463ac2a4ac30b25f"
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliver.eq_1",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (msgs : List (Nat × M)), EcoflowModel.Delivery.deliver msgs = List.map Prod.snd msgs",
+      "typeHash": "995ac0122a74489dc6fce7aa01834f98d9cda78c4d5f0675f8194bebfaeb1454",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded",
+      "kind": "definition",
+      "type": "{M : Type} → Option Nat → List (Nat × M) → List M",
+      "typeHash": "8089f757a3bfcddc9b90b1bb9ac187247ef5db6e23467a15a815e9dcd430654e",
+      "valueHash": "30bc01ab283d72663e72c9d75ac2e0d4154956d11d8d60d3e56b43b1ad27a0c7"
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.eq_1",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (x : Option Nat), EcoflowModel.Delivery.deliverGuarded x [] = []",
+      "typeHash": "80e646e064f3d9a6e9200a9883ad771f95cbde7e882d4fa82523241c9ce05fac",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.eq_2",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (now : Nat) (m : M) (rest : List (Nat × M)), EcoflowModel.Delivery.deliverGuarded none ((now, m) :: rest) = m :: EcoflowModel.Delivery.deliverGuarded (some now) rest",
+      "typeHash": "910574fdd7f889a4ba7bc3dafb99f6153678c034f151f6853c89dac5c5a24093",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.eq_3",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (last now : Nat) (m : M) (rest : List (Nat × M)), EcoflowModel.Delivery.deliverGuarded (some last) ((now, m) :: rest) = if last > now then EcoflowModel.Delivery.deliverGuarded (some last) rest else m :: EcoflowModel.Delivery.deliverGuarded (some now) rest",
+      "typeHash": "2670aa5f8d773c82b74322660920cdfe18ce3463eee773755c745be8fdd571e4",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.eq_def",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (x : Option Nat) (x_1 : List (Nat × M)), EcoflowModel.Delivery.deliverGuarded x x_1 = match x, x_1 with | x, [] => [] | none, (now, m) :: rest => m :: EcoflowModel.Delivery.deliverGuarded (some now) rest | some last, (now, m) :: rest => if last > now then EcoflowModel.Delivery.deliverGuarded (some last) rest else m :: EcoflowModel.Delivery.deliverGuarded (some now) rest",
+      "typeHash": "41bc9208585148b805f905f9cc67d84e86da102fb2660ea80a81a8f7b8f84921",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.match_1",
+      "kind": "definition",
+      "type": "{M : Type} → (motive : Option Nat → List (Nat × M) → Sort u_1) → (x : Option Nat) → (x_1 : List (Nat × M)) → ((x : Option Nat) → motive x []) → ((now : Nat) → (m : M) → (rest : List (Nat × M)) → motive none ((now, m) :: rest)) → ((last now : Nat) → (m : M) → (rest : List (Nat × M)) → motive (some last) ((now, m) :: rest)) → motive x x_1",
+      "typeHash": "a97d9ac33063d467ca48a295325a023a8c3adebce153e49980e0fb195d399a97",
+      "valueHash": "dee1a53682eb6e0425f01069e139abc0aa1855f16edee5aae0a62ad0c0611e3c"
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.match_1.eq_1",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (motive : Option Nat → List (Nat × M) → Sort u_1) (x : Option Nat) (h_1 : (x : Option Nat) → motive x []) (h_2 : (now : Nat) → (m : M) → (rest : List (Nat × M)) → motive none ((now, m) :: rest)) (h_3 : (last now : Nat) → (m : M) → (rest : List (Nat × M)) → motive (some last) ((now, m) :: rest)), (match x, [] with | x, [] => h_1 x | none, (now, m) :: rest => h_2 now m rest | some last, (now, m) :: rest => h_3 last now m rest) = h_1 x",
+      "typeHash": "dffab6476d27a8d5c9c3cbb9cc6e586bb8780eb6f3dd4d2938439e9d69d05487",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.match_1.eq_2",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (motive : Option Nat → List (Nat × M) → Sort u_1) (now : Nat) (m : M) (rest : List (Nat × M)) (h_1 : (x : Option Nat) → motive x []) (h_2 : (now : Nat) → (m : M) → (rest : List (Nat × M)) → motive none ((now, m) :: rest)) (h_3 : (last now : Nat) → (m : M) → (rest : List (Nat × M)) → motive (some last) ((now, m) :: rest)), (match none, (now, m) :: rest with | x, [] => h_1 x | none, (now, m) :: rest => h_2 now m rest | some last, (now, m) :: rest => h_3 last now m rest) = h_2 now m rest",
+      "typeHash": "a9b13a3c1019be722f15d5a62132c2a12d0d305b1c277e83e10cdb864fd7256f",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.match_1.eq_3",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (motive : Option Nat → List (Nat × M) → Sort u_1) (last now : Nat) (m : M) (rest : List (Nat × M)) (h_1 : (x : Option Nat) → motive x []) (h_2 : (now : Nat) → (m : M) → (rest : List (Nat × M)) → motive none ((now, m) :: rest)) (h_3 : (last now : Nat) → (m : M) → (rest : List (Nat × M)) → motive (some last) ((now, m) :: rest)), (match some last, (now, m) :: rest with | x, [] => h_1 x | none, (now, m) :: rest => h_2 now m rest | some last, (now, m) :: rest => h_3 last now m rest) = h_3 last now m rest",
+      "typeHash": "53b73db1ea5128d6b37f8904591149526e0b699f573f2eeee670bbbea43b25dc",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliverGuarded.match_1.splitter",
+      "kind": "definition",
+      "type": "{M : Type} → (motive : Option Nat → List (Nat × M) → Sort u_1) → (x : Option Nat) → (x_1 : List (Nat × M)) → ((x : Option Nat) → motive x []) → ((now : Nat) → (m : M) → (rest : List (Nat × M)) → motive none ((now, m) :: rest)) → ((last now : Nat) → (m : M) → (rest : List (Nat × M)) → motive (some last) ((now, m) :: rest)) → motive x x_1",
+      "typeHash": "a97d9ac33063d467ca48a295325a023a8c3adebce153e49980e0fb195d399a97",
+      "valueHash": "577e066ddd64c92d058cb17ab6f7f4515e8c379b694d6b5b113dc26b34854183"
+    },
+    {
+      "name": "EcoflowModel.Delivery.deliver_all",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (msgs : List (Nat × M)), (EcoflowModel.Delivery.deliver msgs).length = msgs.length ∧ EcoflowModel.Delivery.deliver msgs = List.map Prod.snd msgs",
+      "typeHash": "cf1e811f017e071de5c074cccf7440c760f6358cfb477d1d690c0f3bde8f954a",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.guarded_drops_on_step_back",
+      "kind": "theorem",
+      "type": "EcoflowModel.Delivery.deliverGuarded none [(100, 1), (40, 2), (60, 3), (101, 4)] = [1, 4]",
+      "typeHash": "7bf7382be766fa885e019832d6e301c7ecb9555c5ea7525c413ae66c458cd7b1",
+      "valueHash": null
+    },
+    {
+      "name": "EcoflowModel.Delivery.guarded_monotone",
+      "kind": "theorem",
+      "type": "∀ {M : Type} (msgs : List (Nat × M)) (last : Nat), List.Pairwise (fun x1 x2 => x1 ≤ x2) (last :: List.map Prod.fst msgs) → EcoflowModel.Delivery.deliverGuarded (some last) msgs = EcoflowModel.Delivery.deliver msgs",
+      "typeHash": "9cf4d56ec477633ee39640fc009c437f4cc478752e3babc9d2ea8a4d0bbfeaf4",
+      "valueHash": null
+    }
+  ]
+}
