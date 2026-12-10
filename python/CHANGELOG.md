@@ -27,6 +27,9 @@ This project uses [semantic versioning](https://semver.org/).
   from a second counter, so a STREAM command and a plug/battery command could
   carry the same id. All devices now share one sequence.
 - `region` is case-insensitive: `region="eu"` selected the US REST host.
+- `from ecoflow import *` works without the `wave3` extra. `__all__` listed
+  `Wave3Connection` even when protobuf was missing, which raised
+  `AttributeError`; it is now listed only when it can be imported.
 
 ### Deprecated
 - `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
