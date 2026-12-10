@@ -24,6 +24,14 @@ This project uses [semantic versioning](https://semver.org/).
   an NTP correction). The old receipt-time guard dropped every message until
   the clock caught up.
 
+### Removed
+- The five root investigation scripts `wave3_check_device.py`, `wave3_diag.py`,
+  `wave3_live_test.py`, `wave3_raw_mqtt.py` and `wave3_wildcard.py`. They were
+  not part of the package. `wave3_diag.py` and `wave3_wildcard.py` used random
+  `uuid4()` MQTT client IDs, which burn the daily client-ID quota (Quirk 1);
+  `wave3_raw_mqtt.py` called APIs that do not exist; the others duplicated
+  `ecoflow.private.auth.login` and `tests/e2e/test_private_read.py`.
+
 ### Changed
 - Internal telemetry state now owns raw readings and receipt times together.
   STREAM/meter/plug parse candidate updates before committing; malformed data
