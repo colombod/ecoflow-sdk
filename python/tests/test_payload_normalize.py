@@ -2,6 +2,8 @@
 
 from unittest.mock import MagicMock
 
+import pytest
+
 from ecoflow.devices.battery import BatteryDevice
 from ecoflow.devices.plug import SmartPlugDevice
 from ecoflow.devices.stream_ultra import StreamUltraDevice
@@ -104,3 +106,19 @@ def test_battery_status_parses_flat_rest_quota_keys() -> None:
     assert s.ac_output_enabled is True
     assert s.mppt_input_watts == 90
     assert [m.soc for m in s.bms_modules] == [63]
+
+
+@pytest.mark.parametrize("bad", [None, [1, 2], 5, "s", True])
+def test_non_object_json_normalises_to_empty(bad: object) -> None:
+    assert normalize_quota_payload(bad) == {}  # pyright: ignore[reportArgumentType]
+
+
+@pytest.mark.parametrize("bad", [None, [1, 2], 5, "s"])
+async def test_dispatch_ignores_non_object_json(bad: object) -> None:
+    """One malformed message must not raise out of the read loop, which would
+    drop and reconnect the account's single MQTT session."""
+    t = _transport()
+    calls: list[object] = []
+    t.on_message("SN1", lambda sn, p: calls.append(p))
+    await t.dispatch_message("/open/acct/SN1/quota", bad)  # pyright: ignore[reportArgumentType]
+    assert calls == []

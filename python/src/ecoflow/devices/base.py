@@ -133,17 +133,16 @@ class BaseDevice:
             await updates.aclose()
 
     def _handle_message(self, sn: str, data: dict[str, Any]) -> None:
-        """Route incoming MQTT payload, guarding against local clock rollback.
+        """Route an incoming MQTT payload to the device and record its receipt time.
 
-        Only strictly older messages are dropped: chunks of one state dump can
-        share a timestamp on platforms with a coarse clock.
-        This compares local receipt times, not vendor measurement timestamps.
+        Every message is delivered. An earlier version dropped messages whose
+        local receipt time was older than the previous one, but receipt times
+        only go backwards when the wall clock is stepped back (e.g. an NTP
+        correction), and then it discarded every update for as long as the
+        step lasted. Messages arrive in order on one MQTT session, so arrival
+        order is the only ordering this layer needs.
         """
-        now = datetime.now(tz=UTC)
-        if self._last_updated is not None and self._last_updated > now:
-            _log.debug("Discarding stale message for %s", sn)
-            return
-        self._last_updated = now
+        self._last_updated = datetime.now(tz=UTC)
         self._on_message(sn, data)
 
     def _on_message(self, sn: str, data: dict[str, Any]) -> None:
