@@ -153,7 +153,7 @@ def test_stream_ultra_accumulates_mqtt_chunks() -> None:
     )
     assert device.status is not None
     assert device.status.grid_power_watts == pytest.approx(1200.0)  # pyright: ignore[reportUnknownMemberType]
-    assert device.status.batt_soc == pytest.approx(0.0)  # pyright: ignore[reportUnknownMemberType]  # SOC not arrived yet
+    assert device.status.batt_soc is None  # SOC not arrived yet: unknown, not 0 %
 
     # Chunk 2: battery SOC only — grid power not repeated
     device._handle_message("BK11TEST", {"bmsBattSoc": 47.0, "cascadeSysSoc": 44})  # pyright: ignore[reportPrivateUsage]

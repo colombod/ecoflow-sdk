@@ -17,10 +17,11 @@ battery-pack push (`soc`), then the CMS aggregate (`cmsBattSoc`).
 Quirk (recorded): a cascade *slave* reports `cmsBattSoc = 0` while its pack
 reports the real SOC, so a zero from the CMS aggregate is never trusted.
 
-Desired, where the code differs (review C4): a key that is *absent* is
-unknown, not 0 %. The model returns `Option Rat`; `none` means "unknown".
-Python turns a missing key into `0` and so reports `batt_soc = 0.0` before the
-first SOC arrives, and permanently for a REST-only cascade slave.
+A key that is *absent* is unknown, not 0 % (review C4, fixed). The model returns
+`Option Rat`; `none` means "unknown", and Python's `select_batt_soc` returns
+`None`. Before the fix, Python turned a missing key into `0` and reported
+`batt_soc = 0.0` before the first SOC arrived, and permanently for a REST-only
+cascade slave; `pythonSelect` below models that former code.
 
 Assumption: SOC readings are in [0, 100]; the device sends no negative SOC.
 -/
@@ -47,8 +48,8 @@ def select (bms pack cms : Option Rat) : Option Rat :=
       | some x => some x
       | none => if bms = some 0 ∨ pack = some 0 then some 0 else none
 
-/-- The value the current Python code computes: missing keys read as 0 and
-`or` skips zeros (`stream_ultra.py:208-211`). -/
+/-- The value the Python code computed before the C4 fix: missing keys read as
+0 and `or` skipped zeros. Kept to show where the old and new behaviour agree. -/
 def pythonSelect (bms pack cms : Option Rat) : Rat :=
   let b := bms.getD 0
   let p := pack.getD 0
@@ -133,11 +134,11 @@ theorem select_zero_only_from_unit (bms pack cms : Option Rat)
         · assumption
         · cases h
 
-/-- Nothing known means unknown, not 0 % (desired; the code returns 0.0, C4). -/
+/-- Nothing known means unknown, not 0 % (C4, fixed: `batt_soc` is `None`). -/
 theorem select_unknown : select none none none = none := by decide
 
 /-- A REST-only cascade slave (only `cmsBattSoc = 0`) has unknown SOC
-(desired; the code reports 0 % permanently, C4). -/
+(C4, fixed: `batt_soc` is `None`). -/
 theorem select_rest_only_slave_unknown : select none none (some 0) = none := by decide
 
 /-- The result stays in [0, 100] when every input does. -/
@@ -151,8 +152,8 @@ theorem select_range (bms pack cms : Option Rat) (x : Rat)
   · exact hp x e
   · exact hc x e
 
-/-- Where the desired selection knows a value, the current code agrees with it.
-The two differ only when the desired answer is "unknown" (C4). -/
+/-- Where the selection knows a value, the former code agreed with it. The two
+differed only when the answer is "unknown" (C4, now fixed). -/
 theorem python_agrees_when_known (bms pack cms : Option Rat) (x : Rat)
     (hb : ∀ y, bms = some y → 0 ≤ y) (hp : ∀ y, pack = some y → 0 ≤ y)
     (hc : ∀ y, cms = some y → 0 ≤ y)

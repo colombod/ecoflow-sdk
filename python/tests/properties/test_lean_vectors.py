@@ -73,10 +73,13 @@ def _soc_id(case: dict[str, Any]) -> str:
 
 @pytest.mark.parametrize("case", _cases("soc"), ids=_soc_id)
 def test_soc_vectors(case: dict[str, Any]) -> None:
-    """The SDK computes Lean's `pythonSelect`, which equals `select` whenever
-    `select` knows the SOC.
+    """The SDK computes Lean's `select` exactly, including "unknown" (None).
 
-    Lean: EcoflowModel.Soc.pythonSelect, select, python_agrees_when_known
+    `pythonSelect` models the code before the fix, which read missing keys as
+    0 and reported unknown SOC as 0 %; it still agrees whenever `select` knows
+    the SOC.
+
+    Lean: EcoflowModel.Soc.select, select_unknown, python_agrees_when_known
     """
     payload = {
         key: float(Fraction(case[key]))
@@ -84,9 +87,11 @@ def test_soc_vectors(case: dict[str, Any]) -> None:
         if case[key] is not None
     }
     got = StreamUltraStatus.from_quota_payload("BK1", payload).batt_soc
-    assert got == float(Fraction(case["python_current"]))
-    if case["desired"] is not None:
+    if case["desired"] is None:
+        assert got is None
+    else:
         assert got == float(Fraction(case["desired"]))
+        assert got == float(Fraction(case["python_current"]))
 
 
 @pytest.mark.parametrize(
