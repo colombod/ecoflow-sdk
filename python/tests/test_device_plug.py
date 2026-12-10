@@ -188,3 +188,69 @@ def test_zero_volt_before_any_real_reading_stays_zero() -> None:
     plug = make_plug()
     plug._on_message(plug.sn, {"2_1.volt": 0})  # pyright: ignore[reportPrivateUsage]
     assert plug.data is not None and plug.data.voltage == 0.0
+
+
+async def test_partial_push_after_refresh_keeps_rest_only_fields() -> None:
+    """The plug never pushes ``switchSta``, ``current``, ``brightness`` or
+    ``maxWatts`` over MQTT (live-20260927/28). A push must update only what it
+    carries; it used to reset the rest, reporting a loaded plug as off."""
+    plug = make_plug(is_on=True)
+    await plug.refresh()
+    plug._handle_message(plug.sn, {"2_1.watts": 1030, "2_1.volt": 240})  # pyright: ignore[reportPrivateUsage]
+    assert plug.data is not None
+    assert plug.data.is_on is True
+    assert plug.data.power_watts == pytest.approx(103.0)  # pyright: ignore[reportUnknownMemberType]
+    assert plug.data.voltage == 240.0
+    assert plug.data.current == pytest.approx(0.54)  # pyright: ignore[reportUnknownMemberType]
+    assert plug.data.brightness == 100
+
+
+async def test_toggle_after_partial_push_turns_off_a_plug_that_is_on() -> None:
+    plug = make_plug(is_on=True)
+    await plug.refresh()
+    plug._handle_message(plug.sn, {"2_1.watts": 1030})  # pyright: ignore[reportPrivateUsage]
+    with (
+        patch.object(plug, "turn_off", new=AsyncMock()) as off,
+        patch.object(plug, "turn_on", new=AsyncMock()) as on,
+    ):
+        await plug.toggle()
+    off.assert_awaited_once()
+    on.assert_not_awaited()
+
+
+async def test_first_zero_volt_push_after_refresh_keeps_rest_voltage() -> None:
+    """Quirk 15 also applies to the first push of a session once REST has a
+    real reading: the transient 0 V must not replace it."""
+    plug = make_plug(is_on=True)
+    await plug.refresh()
+    plug._handle_message(plug.sn, {"2_1.volt": 0, "2_1.watts": 1030})  # pyright: ignore[reportPrivateUsage]
+    assert plug.data is not None
+    assert plug.data.voltage == 230.0
+
+
+async def test_recorded_session_keeps_plug_on_while_loaded() -> None:
+    """Replay the real live-20260928 plug traffic through the device."""
+    import json
+    from pathlib import Path
+
+    from ecoflow.transport.payload import normalize_quota_payload
+
+    rec = json.loads(
+        (
+            Path(__file__).parent / "recordings" / "live-20260928" / "recording.json"
+        ).read_text()
+    )
+    sn = next(s for s in rec["rest"]["quota"] if s.startswith("HW52"))
+    rest = MagicMock()
+    rest.get_quota = AsyncMock(return_value=dict(rec["rest"]["quota"][sn]["data"]))
+    plug = SmartPlugDevice(sn=sn, product_name="Smart Plug", rest=rest)
+    first = await plug.refresh()
+    assert first.is_on is True
+    pushes = [m for m in rec["mqtt"] if m["sn"] == sn]
+    assert pushes
+    for m in pushes:
+        plug._handle_message(sn, normalize_quota_payload(m["payload"]))  # pyright: ignore[reportPrivateUsage]
+        assert plug.data is not None
+        assert plug.data.is_on is True
+        assert plug.data.brightness == first.brightness
+        assert plug.data.voltage > 0

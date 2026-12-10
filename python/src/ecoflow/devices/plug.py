@@ -26,6 +26,16 @@ class SmartPlugDevice(BaseDevice):
         data = SmartPlugData.from_quota_payload(self.sn, candidate.values)
         data.product_name = self.product_name
         self._telemetry = candidate
+        # MQTT pushes are partial: the plug never pushes ``switchSta``,
+        # ``current``, ``brightness`` or ``maxWatts`` (live-20260927/28). Seed
+        # the MQTT view with the fields it has never received, so a later push
+        # updates what it carries and keeps the rest, instead of resetting them
+        # to parser defaults (which reported a plug drawing 103 W as off).
+        # Fields MQTT already holds keep their MQTT values and receipt times.
+        known = self._mqtt_telemetry.values
+        missing = {k: v for k, v in raw.items() if k not in known}
+        if missing:
+            self._mqtt_telemetry = self._mqtt_telemetry.updated(missing)
         self.data = data
         return data
 
@@ -40,8 +50,10 @@ class SmartPlugDevice(BaseDevice):
             return
         candidate = self._mqtt_telemetry.updated(data)
         raw = candidate.values
-        # Public-API pushes are normalised to the REST "2_1.*" key layout.
-        if any(k.startswith("2_1.") for k in raw):
+        # Public-API pushes are normalised to the REST "2_1.*" key layout. Pick
+        # the parser from this push's layout: the retained view can also hold
+        # "2_1.*" fields seeded from REST.
+        if "plug_heartbeat" not in data and any(k.startswith("2_1.") for k in raw):
             snapshot = SmartPlugData.from_quota_payload(sn, raw)
         else:
             snapshot = SmartPlugData.from_mqtt_payload(sn, raw)
