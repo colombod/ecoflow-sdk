@@ -2,15 +2,15 @@
 # Smart Plug MQTT view: REST seeding and the transient volt-0 filter (review §4.5, C1, C16)
 
 Model of `SmartPlugDevice.refresh` and `SmartPlugDevice._on_message`
-(`python/src/ecoflow/devices/plug.py:21-64`, after the fix in PR #34).
+(`python/src/ecoflow/devices/plug.py:22-65`, after the fix in PR #34).
 
 * Quirk 15 (recorded live, 4 of 4 cases): the plug pushes `volt: 0` about 2 s
   before the real mains voltage. While a non-zero voltage is known, a pushed
   `2_1.volt = 0` is dropped; every other key in the same push is applied
-  (`plug.py:47-48`).
+  (`plug.py:48-49`).
 * C1 (fixed in PR #34): MQTT pushes are partial (`switchSta`, `current`,
   `brightness`, `maxWatts` are never pushed). `refresh()` seeds the MQTT view
-  with every REST field the view has never received (`plug.py:35-38`), so a
+  with every REST field the view has never received (`plug.py:36-39`), so a
   later push keeps them.
 
 The view is a flat map from REST keys (`2_1.*`) to integer readings; booleans
@@ -30,17 +30,17 @@ def voltKey : String := "2_1.volt"
 /-- Flat right-biased merge (`TelemetryState.updated` on flat payloads). -/
 def put (s d : View) : View := d ++ s.filter fun x => (d.lookup x.1).isNone
 
-/-- Seed the MQTT view with the REST fields it has never received (`plug.py:35-38`). -/
+/-- Seed the MQTT view with the REST fields it has never received (`plug.py:36-39`). -/
 def seed (mqtt rest : View) : View :=
   put mqtt (rest.filter fun x => (mqtt.lookup x.1).isNone)
 
-/-- The volt-0 filter (`plug.py:47-48`). -/
+/-- The volt-0 filter (`plug.py:48-49`). -/
 def filterVolt (mqtt push : View) : View :=
   if push.lookup voltKey = some 0 ∧ (mqtt.lookup voltKey).getD 0 ≠ 0 then
     push.filter fun x => x.1 != voltKey
   else push
 
-/-- One MQTT push (`plug.py:42-64`); an emptied push changes nothing. -/
+/-- One MQTT push (`plug.py:43-65`); an emptied push changes nothing. -/
 def onMessage (mqtt push : View) : View :=
   let p := filterVolt mqtt push
   if p.isEmpty then mqtt else put mqtt p

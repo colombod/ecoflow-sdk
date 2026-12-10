@@ -7,7 +7,7 @@ import functools
 import itertools
 import logging
 from collections.abc import AsyncGenerator, Callable
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from ecoflow.telemetry import TelemetryState
@@ -18,7 +18,15 @@ if TYPE_CHECKING:
 _log = logging.getLogger(__name__)
 
 # Monotonic per-process sequence for the command envelope ``id`` field.
+# The only source of command ids: every device family draws from it, so two
+# commands sent by one process never share an id.
 _command_seq = itertools.count(1)
+
+
+def next_command_id() -> str:
+    """Return the next public-API command envelope ``id``."""
+    return str(next(_command_seq))
+
 
 # Per-subscriber buffer for events(); oldest updates are dropped beyond this.
 _EVENT_BUFFER = 100
@@ -52,7 +60,6 @@ class BaseDevice:
         self._callbacks: list[Callable[[Any], None]] = []
         # Internal sinks feeding events() / wait_for_update() queues.
         self._sinks: list[Callable[[Any], None]] = []
-        self._last_updated: datetime | None = None
         self._telemetry = TelemetryState()
 
     @property
@@ -87,7 +94,7 @@ class BaseDevice:
         topic = TOPIC_OPEN_SET.format(user_id=self._mqtt.creds.user_id, sn=self.sn)
         message: dict[str, Any] = {
             "from": "ecoflow-python",
-            "id": str(next(_command_seq)),
+            "id": next_command_id(),
             "version": "1.0",
             "sn": self.sn,
             **payload,
@@ -133,7 +140,7 @@ class BaseDevice:
             await updates.aclose()
 
     def _handle_message(self, sn: str, data: dict[str, Any]) -> None:
-        """Route an incoming MQTT payload to the device and record its receipt time.
+        """Route an incoming MQTT payload to the device.
 
         Every message is delivered. An earlier version dropped messages whose
         local receipt time was older than the previous one, but receipt times
@@ -142,7 +149,6 @@ class BaseDevice:
         step lasted. Messages arrive in order on one MQTT session, so arrival
         order is the only ordering this layer needs.
         """
-        self._last_updated = datetime.now(tz=UTC)
         self._on_message(sn, data)
 
     def _on_message(self, sn: str, data: dict[str, Any]) -> None:

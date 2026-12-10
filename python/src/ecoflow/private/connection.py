@@ -27,7 +27,14 @@ import ssl
 
 import aiomqtt
 
-from ecoflow.const import TOPIC_DEVICE_SET
+from ecoflow.const import (
+    ECOFLOW_MQTT_HOST,
+    ECOFLOW_MQTT_KEEPALIVE,
+    ECOFLOW_MQTT_PORT_TLS,
+    TOPIC_DEVICE_GET,
+    TOPIC_DEVICE_PROPERTY,
+    TOPIC_DEVICE_SET,
+)
 from ecoflow.devices.wave3 import Wave3Device
 from ecoflow.exceptions import EcoFlowConnectionError
 from ecoflow.models.wave3 import Wave3Mode
@@ -168,23 +175,27 @@ class Wave3Connection:
         while True:
             try:
                 async with aiomqtt.Client(
-                    hostname="mqtt.ecoflow.com",
-                    port=8883,
+                    hostname=ECOFLOW_MQTT_HOST,
+                    port=ECOFLOW_MQTT_PORT_TLS,
                     username=creds.certificate_account,
                     password=creds.certificate_password,
                     identifier=private_client_id(creds.user_id),
-                    keepalive=60,
+                    keepalive=ECOFLOW_MQTT_KEEPALIVE,
                     tls_context=tls_ctx,
                 ) as client:
                     for sn in self.devices:
-                        await client.subscribe(f"/app/device/property/{sn}", qos=1)
+                        await client.subscribe(
+                            TOPIC_DEVICE_PROPERTY.format(sn=sn), qos=1
+                        )
                     # Trigger immediate state dump from each device.
                     # Without this, the Wave 3 is silent until the next heartbeat.
                     # QUIRK: GET published to /app/{user_id}/{sn}/thing/property/get
                     # triggers the device to dump its full state on
                     # /app/device/property/{sn}.
                     for sn in self.devices:
-                        get_topic = f"/app/{creds.user_id}/{sn}/thing/property/get"
+                        get_topic = TOPIC_DEVICE_GET.format(
+                            user_id=creds.user_id, sn=sn
+                        )
                         get_payload = json.dumps(
                             {
                                 "version": "1.0",

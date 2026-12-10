@@ -7,7 +7,6 @@ from ecoflow.const import (
     ENDPOINT_DEVICE_LIST,  # noqa: F401  # pyright: ignore[reportUnusedImport]
     TOPIC_DEVICE_PROPERTY,
     TOPIC_OPEN_QUOTA,
-    TOPIC_OPEN_STATUS,
     DeviceModel,
 )
 
@@ -35,12 +34,6 @@ def test_topic_open_quota_format() -> None:
     assert topic == "/open/user456/BK11DEVICE/quota"
 
 
-def test_topic_open_status_format() -> None:
-    """TOPIC_OPEN_STATUS formats correctly with user_id and sn."""
-    topic = TOPIC_OPEN_STATUS.format(user_id="user456", sn="BK11DEVICE")
-    assert topic == "/open/user456/BK11DEVICE/status"
-
-
 def test_device_model_enum_has_all_devices() -> None:
     assert DeviceModel.DELTA_PRO.value == "DELTA Pro"
     assert DeviceModel.SMART_PLUG.value == "Smart Plug"
@@ -56,12 +49,19 @@ def test_topic_open_set_format() -> None:
     assert topic == "/open/user456/BK11DEVICE/set"
 
 
-def test_topic_open_set_reply_format() -> None:
-    """TOPIC_OPEN_SET_REPLY formats to the correct ACK topic."""
-    from ecoflow.const import TOPIC_OPEN_SET_REPLY
+def test_app_api_topics_format() -> None:
+    """Wave3Connection's app-API topics format to the live-verified strings."""
+    from ecoflow.const import TOPIC_DEVICE_GET, TOPIC_DEVICE_SET
 
-    topic = TOPIC_OPEN_SET_REPLY.format(user_id="user456", sn="BK11DEVICE")
-    assert topic == "/open/user456/BK11DEVICE/set_reply"
+    assert TOPIC_DEVICE_PROPERTY.format(sn="AC71") == "/app/device/property/AC71"
+    assert (
+        TOPIC_DEVICE_GET.format(user_id="u1", sn="AC71")
+        == "/app/u1/AC71/thing/property/get"
+    )
+    assert (
+        TOPIC_DEVICE_SET.format(user_id="u1", sn="AC71")
+        == "/app/u1/AC71/thing/property/set"
+    )
 
 
 def test_sn_prefix_ac71_routes_to_wave3() -> None:

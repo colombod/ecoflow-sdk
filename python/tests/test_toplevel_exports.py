@@ -182,6 +182,37 @@ class TestTopLevelExports:
         assert expected == actual, f"Missing: {missing}, Extra: {extra}"
 
 
+_WITHOUT_PROTOBUF = """
+import sys
+sys.modules["google.protobuf"] = None  # make `import google.protobuf` fail
+ns = {}
+exec("from ecoflow import *", ns)
+import ecoflow
+assert "Wave3Connection" not in ecoflow.__all__, ecoflow.__all__
+assert "Wave3Connection" not in ns
+assert "EcoFlowClient" in ns
+print("ok")
+"""
+
+
+def test_star_import_works_without_protobuf() -> None:
+    """Regression: __all__ listed Wave3Connection even when protobuf was
+    missing, so `from ecoflow import *` raised AttributeError without the
+    wave3 extra. Runs in a fresh interpreter with protobuf made unimportable."""
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [sys.executable, "-c", _WITHOUT_PROTOBUF],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "ok"
+
+
 def _pyproject_version() -> str:
     import tomllib
     from pathlib import Path

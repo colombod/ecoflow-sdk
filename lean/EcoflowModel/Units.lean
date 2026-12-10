@@ -6,11 +6,11 @@ STREAM parsers. Values are exact rationals (`Rat`); Python computes floats,
 so the property tests compare within a relative tolerance of 1e-9.
 
 Sources (paths relative to `python/`):
-* `src/ecoflow/models/plug.py:14`       `WATTS_RAW_FACTOR = 0.1`
-* `src/ecoflow/models/plug.py:19-25`    MQTT heartbeat factors (vol ×0.1, curr ×0.01)
-* `src/ecoflow/models/plug.py:51-77`    `SmartPlugData.from_mqtt_payload` (heartbeat layout)
-* `src/ecoflow/models/plug.py:79-107`   `SmartPlugData.from_quota_payload` (REST `2_1.*` layout)
-* `src/ecoflow/models/stream_ultra.py:216-221,250` STREAM mV→V and mAh·mV→Wh
+* `src/ecoflow/units.py:59`             `PLUG_WATTS_FACTOR = 0.1` (`models/plug.py:22` `WATTS_RAW_FACTOR`)
+* `src/ecoflow/units.py:63-69`          MQTT heartbeat factors (vol ×0.1, curr ×0.01)
+* `src/ecoflow/models/plug.py:48-74`    `SmartPlugData.from_mqtt_payload` (heartbeat layout)
+* `src/ecoflow/models/plug.py:76-108`   `SmartPlugData.from_quota_payload` (REST `2_1.*` layout)
+* `src/ecoflow/models/stream_ultra.py:218-225,254` STREAM mV→V and mAh·mV→Wh
 
 Assumptions:
 * There are two key *layouts*, not two transports. REST `quota/all` and every
@@ -31,39 +31,39 @@ inductive Layout where
 deriving Repr, DecidableEq
 
 /-- Plug power in W from the raw `watts` reading: raw ×0.1 on both layouts
-(`plug.py:14,65,97`). -/
+(`units.py:59`, `plug.py:22,62,94`). -/
 def plugWatts (_ : Layout) (raw : Int) : Rat := (raw : Rat) / 10
 
-/-- Plug voltage in V. REST `2_1.volt` is already in volts (`plug.py:98`);
-the heartbeat `vol` is in 0.1 V (`plug.py:19,66`). -/
+/-- Plug voltage in V. REST `2_1.volt` is already in volts (`plug.py:95`);
+the heartbeat `vol` is in 0.1 V (`units.py:63`, `plug.py:63`). -/
 def plugVolt : Layout → Int → Rat
   | .rest, raw => (raw : Rat)
   | .heartbeat, raw => (raw : Rat) / 10
 
-/-- Plug current in A. REST `2_1.current` is in mA (`plug.py:99`);
-the heartbeat `curr` is in 0.01 A (`plug.py:22,67`). -/
+/-- Plug current in A. REST `2_1.current` is in mA (`plug.py:96`);
+the heartbeat `curr` is in 0.01 A (`units.py:66`, `plug.py:64`). -/
 def plugCurrent : Layout → Int → Rat
   | .rest, raw => (raw : Rat) / 1000
   | .heartbeat, raw => (raw : Rat) / 100
 
-/-- Plug temperature in °C. REST `2_1.temp` is already °C (`plug.py:102`);
-the heartbeat `temp` is in 0.1 °C (`plug.py:74`). -/
+/-- Plug temperature in °C. REST `2_1.temp` is already °C (`plug.py:99`);
+the heartbeat `temp` is in 0.1 °C (`plug.py:71`). -/
 def plugTemp : Layout → Int → Rat
   | .rest, raw => (raw : Rat)
   | .heartbeat, raw => (raw : Rat) / 10
 
 /-- REST brightness percent: `round(raw / 1023 * 100) if raw > 0 else 0`
-(`plug.py:103`). `raw * 100 / 1023` is never exactly `k + 1/2` (1023 is odd),
+(`plug.py:100-104`). `raw * 100 / 1023` is never exactly `k + 1/2` (1023 is odd),
 so Python's round-half-even equals round-half-up here, which is
 `(raw * 200 + 1023) / 2046` in natural-number division. -/
 def brightnessPct (raw : Nat) : Nat :=
   if raw > 0 then (raw * 200 + 1023) / 2046 else 0
 
-/-- STREAM battery voltage in V from `vBat`/pack `vol` in mV (`stream_ultra.py:250`). -/
+/-- STREAM battery voltage in V from `vBat`/pack `vol` in mV (`stream_ultra.py:254`). -/
 def streamVolt (mv : Int) : Rat := (mv : Rat) / 1000
 
 /-- STREAM capacity in Wh: `mAh * mV / 1_000_000` when `mV > 0`, else 0
-(`stream_ultra.py:220-221`). -/
+(`stream_ultra.py:222-225`). -/
 def whOf (mah : Nat) (mv : Int) : Rat :=
   if mv > 0 then ((mah : Rat) * (mv : Rat)) / 1000000 else 0
 

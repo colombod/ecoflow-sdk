@@ -102,6 +102,8 @@ class EcoFlowClient:
         """Create a client.
 
         Args:
+            region: ``"EU"`` selects the EU REST host, any other value the US
+                host. Case-insensitive.
             enable_mqtt: Set False for REST-only use (``refresh()`` reads, no
                 live updates or commands). REST-only never opens an MQTT
                 session, so it cannot displace another integration (e.g. Home
@@ -114,7 +116,6 @@ class EcoFlowClient:
         self._credentials = EcoFlowCredentials(
             access_key=access_key, secret_key=secret_key
         )
-        self._region = region
         self.endpoints = endpoints if endpoints is not None else Endpoints.from_env()
         self._rest: RestTransport = RestTransport(
             self._credentials, region=region, endpoints=self.endpoints

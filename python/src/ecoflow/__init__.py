@@ -38,8 +38,10 @@ from ecoflow.models import (
 # Wave3Connection is an optional import — requires pip install ecoflow-python[wave3]
 try:
     from ecoflow.private import Wave3Connection
-except ImportError:
-    pass  # protobuf not installed — Wave3Connection silently unavailable
+except ImportError:  # protobuf not installed — Wave3Connection unavailable
+    _wave3_available = False
+else:
+    _wave3_available = True
 
 try:
     # Single source of truth: pyproject.toml [project].version.
@@ -47,7 +49,7 @@ try:
 except PackageNotFoundError:  # running from a source tree without installing
     __version__ = "0.0.0+unknown"
 
-__all__ = [
+__all__: list[str] = [
     "EcoFlowClient",
     "EcoFlowCredentials",
     "Endpoints",
@@ -73,5 +75,8 @@ __all__ = [
     "Wave3Device",
     "SmartHomePanelDevice",
     "DiscoveredDevice",
-    "Wave3Connection",  # requires pip install ecoflow-python[wave3]
 ]
+# Listed only when importable, so `from ecoflow import *` works without the
+# wave3 extra.
+if _wave3_available:
+    __all__ += ["Wave3Connection"]  # requires pip install ecoflow-python[wave3]

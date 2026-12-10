@@ -6,23 +6,20 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
-# QUIRK: raw 'watts' field is 10× actual wattage.
-# Confirmed against Smart Plug firmware v1.x, 2024-11.
-# See test test_watts_raw_factor_is_documented and vector
-# tests/vectors/smart_plug/payload_power.json (raw=2640 → actual=264.0 W).
-# If this constant needs updating, the firmware patched the scaling factor.
-WATTS_RAW_FACTOR: float = 0.1
+from ecoflow.units import (
+    DECI_PER_UNIT,
+    MILLI_PER_UNIT,
+    PLUG_BRIGHTNESS_RAW_MAX,
+    PLUG_HEARTBEAT_CURRENT_FACTOR,
+    PLUG_HEARTBEAT_ENERGY_FACTOR,
+    PLUG_HEARTBEAT_VOLT_FACTOR,
+    PLUG_WATTS_FACTOR,
+)
 
-# MQTT-only factors — used by from_mqtt_payload() for the plug_heartbeat format.
-# NOT used by from_quota_payload() — the REST quota/all response has different scaling.
-# raw=2300 → 230.0 V  (MQTT format only)
-_VOL_RAW_FACTOR: float = 0.1
-
-# raw=54 → 0.54 A  (MQTT format only)
-_CURR_RAW_FACTOR: float = 0.01
-
-# raw=456 → 45.6 Wh  (MQTT format only)
-_ENERGY_RAW_FACTOR: float = 0.1
+# QUIRK: raw 'watts' field is 10× actual wattage (see ecoflow.units).
+# Public name kept for compatibility; the value lives in ecoflow.units.
+# See test test_watts_raw_factor_is_documented.
+WATTS_RAW_FACTOR: float = PLUG_WATTS_FACTOR
 
 
 @dataclass
@@ -63,15 +60,15 @@ class SmartPlugData:
             online=True,
             is_on=is_on,
             power_watts=float(hb.get("watts", 0)) * WATTS_RAW_FACTOR,
-            voltage=float(hb.get("vol", 0)) * _VOL_RAW_FACTOR,
-            current=float(hb.get("curr", 0)) * _CURR_RAW_FACTOR,
+            voltage=float(hb.get("vol", 0)) * PLUG_HEARTBEAT_VOLT_FACTOR,
+            current=float(hb.get("curr", 0)) * PLUG_HEARTBEAT_CURRENT_FACTOR,
             daily_energy_wh=(
-                float(hb["watth5"]) * _ENERGY_RAW_FACTOR
+                float(hb["watth5"]) * PLUG_HEARTBEAT_ENERGY_FACTOR
                 if hb.get("watth5") is not None
                 else None
             ),
             on_time_seconds=int(hb.get("onTime", 0)),
-            temp=float(hb.get("temp", 0)) / 10.0,
+            temp=float(hb.get("temp", 0)) / DECI_PER_UNIT,
             brightness=int(hb.get("brightness", 100)),
             updated_at=datetime.now(UTC),
         )
@@ -97,11 +94,15 @@ class SmartPlugData:
             is_on=bool(data.get("2_1.switchSta", False)),
             power_watts=data.get("2_1.watts", 0) * WATTS_RAW_FACTOR,
             voltage=float(data.get("2_1.volt", 0)),  # already Volts — no factor
-            current=data.get("2_1.current", 0) / 1000.0,  # mA → A
+            current=data.get("2_1.current", 0) / MILLI_PER_UNIT,  # mA → A
             daily_energy_wh=None,  # not available in quota/all
             on_time_seconds=data.get("2_1.runTime", 0),
             temp=float(data.get("2_1.temp", 0)),  # already °C — no /10
-            brightness=round(raw_brightness / 1023 * 100) if raw_brightness > 0 else 0,
+            brightness=(
+                round(raw_brightness / PLUG_BRIGHTNESS_RAW_MAX * 100)
+                if raw_brightness > 0
+                else 0
+            ),
             frequency_hz=int(data.get("2_1.freq", 0)),
             max_watts=int(data.get("2_1.maxWatts", 0)),
             updated_at=datetime.now(UTC),

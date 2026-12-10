@@ -1,7 +1,7 @@
 /-!
 # Message delivery under wall-clock steps (review C3)
 
-Model of `BaseDevice._handle_message` (`python/src/ecoflow/devices/base.py:135-146`).
+Model of `BaseDevice._handle_message` (`python/src/ecoflow/devices/base.py:142-152`).
 
 Before PR #34 the method dropped a message when the previous local receipt
 time was later than now, and did not move `_last_updated` back when it did.

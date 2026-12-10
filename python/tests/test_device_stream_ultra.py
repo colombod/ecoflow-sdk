@@ -168,13 +168,23 @@ def test_stream_ultra_accumulates_mqtt_chunks() -> None:
 # ---------------------------------------------------------------------------
 
 
+def _connect(device: Any) -> AsyncMock:
+    """Attach a connected MQTT mock to *device*; return its ``publish`` mock."""
+    mqtt = MagicMock()
+    mqtt.connected = True
+    mqtt.publish = AsyncMock()
+    mqtt.creds.user_id = "user1"
+    device._mqtt = mqtt
+    return mqtt.publish
+
+
 def _assert_stream_envelope(
     mock_pub: AsyncMock,
     *,
     expected_params: dict[str, Any],
     sn: str = "BK11TESTSN000001",
 ) -> None:
-    """Assert that _publish was called once with a complete STREAM envelope.
+    """Assert that one complete STREAM command was published over MQTT.
 
     STREAM devices require dirDest=1, dirSrc=1, dest=2, needAck=True plus a
     from/id/version outer wrapper — without these the device silently ignores
@@ -182,7 +192,8 @@ def _assert_stream_envelope(
     non-empty string rather than a specific value.
     """
     assert mock_pub.call_count == 1
-    cmd: dict[str, Any] = mock_pub.call_args[0][0]
+    topic, cmd = mock_pub.call_args[0]
+    assert topic == f"/open/user1/{sn}/set"
     assert cmd["from"] == "ecoflow-python"
     assert isinstance(cmd["id"], str) and len(cmd["id"]) > 0
     assert cmd["version"] == "1.0"
@@ -200,8 +211,8 @@ def _assert_stream_envelope(
 async def test_stream_ultra_set_relay2_on() -> None:
     """set_relay2(on=True) publishes cfgRelay2Onoff=True with full STREAM envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_relay2(on=True)
+    mock_pub = _connect(device)
+    await device.set_relay2(on=True)
     _assert_stream_envelope(mock_pub, expected_params={"cfgRelay2Onoff": True})
 
 
@@ -209,8 +220,8 @@ async def test_stream_ultra_set_relay2_on() -> None:
 async def test_stream_ultra_set_relay2_off() -> None:
     """set_relay2(on=False) publishes cfgRelay2Onoff=False with full STREAM envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_relay2(on=False)
+    mock_pub = _connect(device)
+    await device.set_relay2(on=False)
     _assert_stream_envelope(mock_pub, expected_params={"cfgRelay2Onoff": False})
 
 
@@ -218,8 +229,8 @@ async def test_stream_ultra_set_relay2_off() -> None:
 async def test_stream_ultra_set_relay3_on() -> None:
     """set_relay3(on=True) publishes cfgRelay3Onoff=True with full STREAM envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_relay3(on=True)
+    mock_pub = _connect(device)
+    await device.set_relay3(on=True)
     _assert_stream_envelope(mock_pub, expected_params={"cfgRelay3Onoff": True})
 
 
@@ -227,8 +238,8 @@ async def test_stream_ultra_set_relay3_on() -> None:
 async def test_stream_ultra_set_grid_export_enabled() -> None:
     """set_grid_export(enabled=True) publishes cfgFeedGridMode=2 in full envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_grid_export(enabled=True)
+    mock_pub = _connect(device)
+    await device.set_grid_export(enabled=True)
     _assert_stream_envelope(mock_pub, expected_params={"cfgFeedGridMode": 2})
 
 
@@ -236,8 +247,8 @@ async def test_stream_ultra_set_grid_export_enabled() -> None:
 async def test_stream_ultra_set_grid_export_disabled() -> None:
     """set_grid_export(enabled=False) publishes cfgFeedGridMode=1 in full envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_grid_export(enabled=False)
+    mock_pub = _connect(device)
+    await device.set_grid_export(enabled=False)
     _assert_stream_envelope(mock_pub, expected_params={"cfgFeedGridMode": 1})
 
 
@@ -248,8 +259,8 @@ async def test_stream_ultra_set_backup_reserve_valid() -> None:
     Validates the complete STREAM command wrapper is present.
     """
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_backup_reserve(soc_pct=20)
+    mock_pub = _connect(device)
+    await device.set_backup_reserve(soc_pct=20)
     _assert_stream_envelope(mock_pub, expected_params={"cfgBackupReverseSoc": 20})
 
 
@@ -273,8 +284,8 @@ async def test_stream_ultra_set_backup_reserve_rejects_above_95() -> None:
 async def test_stream_ultra_set_self_powered_mode_enabled() -> None:
     """set_self_powered_mode(enabled=True) publishes correct params in full envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_self_powered_mode(enabled=True)
+    mock_pub = _connect(device)
+    await device.set_self_powered_mode(enabled=True)
     _assert_stream_envelope(
         mock_pub,
         expected_params={
@@ -287,8 +298,8 @@ async def test_stream_ultra_set_self_powered_mode_enabled() -> None:
 async def test_stream_ultra_set_ai_schedule_mode_enabled() -> None:
     """set_ai_schedule_mode(enabled=True) publishes correct params in full envelope."""
     device = make_stream_ultra()
-    with patch.object(device, "_publish", new_callable=AsyncMock) as mock_pub:
-        await device.set_ai_schedule_mode(enabled=True)
+    mock_pub = _connect(device)
+    await device.set_ai_schedule_mode(enabled=True)
     _assert_stream_envelope(
         mock_pub,
         expected_params={
@@ -319,3 +330,31 @@ async def test_stream_ac_pro_refresh_returns_status() -> None:
     status = await device.refresh()
     assert isinstance(status, StreamUltraStatus)
     assert status.batt_soc == pytest.approx(13.0)  # pyright: ignore[reportUnknownMemberType]
+
+
+async def test_command_ids_are_unique_across_device_families() -> None:
+    """Regression: STREAM and plug/battery commands used two separate id
+    counters, so a STREAM relay command and a plug command could both go out
+    with ``id == "1"``. All envelopes now draw from one sequence."""
+    from ecoflow.devices.plug import SmartPlugDevice
+
+    mqtt = MagicMock()
+    mqtt.connected = True
+    mqtt.publish = AsyncMock()
+    mqtt.creds.user_id = "user1"
+    stream = make_stream_ultra()
+    stream._mqtt = mqtt  # pyright: ignore[reportPrivateUsage]
+    plug = SmartPlugDevice(
+        sn="HW52TESTSN000001", product_name="Smart Plug", rest=MagicMock(), mqtt=mqtt
+    )
+
+    await plug.turn_on()
+    await stream.set_relay2(on=True)
+    await plug.turn_off()
+    await stream.set_charge_limit(soc_pct=90)
+    await stream.set_relay3(on=False)
+
+    ids = [call.args[1]["id"] for call in mqtt.publish.call_args_list]
+    assert len(ids) == 5
+    assert len(set(ids)) == 5, ids
+    assert [int(i) for i in ids] == sorted(int(i) for i in ids)

@@ -28,6 +28,7 @@ src/ecoflow/
 ├── auth.py           — EcoFlowCredentials, HMAC-SHA256 signing (build_auth_headers)
 ├── const.py          — REST hosts, endpoints, SN→model map (SN_PREFIX_TO_MODEL), DeviceModel enum
 ├── exceptions.py     — 7 exception types (EcoFlowError hierarchy)
+├── units.py          — every raw→unit scaling factor, with a field table (one place)
 ├── transport/
 │   ├── rest.py       — RestTransport (httpx, signed REST calls)
 │   └── mqtt.py       — MqttTransport (aiomqtt, TLS, stable client IDs, fail-fast 135 handling)
@@ -422,7 +423,7 @@ not change:
 | `dest` | `2` | destination node identifier |
 | `needAck` | `True` | request device acknowledgement |
 | `from` | `"ecoflow-python"` | client identifier string |
-| `id` | `str(next(_seq))` | monotonic per-command sequence number |
+| `id` | `next_command_id()` | monotonic per-process sequence number, shared by all devices |
 | `version` | `"1.0"` | protocol version |
 
 **Fix (PR #6 commit "fix: STREAM command envelope — add dirDest/dirSrc/dest/needAck/from/id/version", squash-merged as "feat: STREAM relay commands — validated against real BK11/BK31 hardware"):** `_stream_cmd()` in `devices/stream_ultra.py` now builds the
@@ -447,8 +448,12 @@ def _stream_cmd(self, params: dict[str, Any]) -> dict[str, Any]:
 
 **Generalised (2026-09):** `BaseDevice._publish()` now fills in `from`, `id`, `version`
 and `sn` for **every** public-API set command (plugs, batteries, ...), matching the
-tolwi reference's `JSONMessage` envelope. Payload keys override the defaults, so
-`_stream_cmd()` output is sent unchanged.
+tolwi reference's `JSONMessage` envelope. Payload keys override the defaults.
+
+**Streamlined (2026-12):** `_stream_cmd()` now returns only the STREAM routing
+fields (`cmdId/cmdFunc/dirDest/dirSrc/dest/needAck/params`); `_publish()` adds the
+envelope, so there is one envelope builder and one `id` sequence
+(`devices/base.py` `next_command_id()`). The message on the wire is unchanged.
 
 This applies to **ALL STREAM commands**: `set_relay2`, `set_relay3`, `set_grid_export`,
 `set_backup_reserve`, `set_self_powered_mode`, `set_ai_schedule_mode`.

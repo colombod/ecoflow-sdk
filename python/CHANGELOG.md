@@ -23,8 +23,44 @@ This project uses [semantic versioning](https://semver.org/).
 - Devices no longer discard updates when the wall clock steps backwards (e.g.
   an NTP correction). The old receipt-time guard dropped every message until
   the clock caught up.
+- Command envelope ids are unique per process. STREAM commands drew their `id`
+  from a second counter, so a STREAM command and a plug/battery command could
+  carry the same id. All devices now share one sequence.
+- `region` is case-insensitive: `region="eu"` selected the US REST host.
+- `from ecoflow import *` works without the `wave3` extra. `__all__` listed
+  `Wave3Connection` even when protobuf was missing, which raised
+  `AttributeError`; it is now listed only when it can be imported.
+
+### Deprecated
+- `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
+  `DeprecationWarning` and will be removed in a later release. The SDK never
+  calls them, neither endpoint has been exercised against the live API, and
+  every device command goes over MQTT.
+
+### Removed
+- `ecoflow.const.TOPIC_OPEN_STATUS` and `TOPIC_OPEN_SET_REPLY`: unused by the
+  SDK and not part of the documented API (the topics are still described in
+  `docs/api/mqtt-guide.md`). `Wave3Connection` now uses the
+  `ECOFLOW_MQTT_HOST`/`ECOFLOW_MQTT_PORT_TLS`/`ECOFLOW_MQTT_KEEPALIVE` and
+  `TOPIC_DEVICE_PROPERTY`/`TOPIC_DEVICE_GET` constants instead of repeating
+  the same literals; the values are unchanged.
+- The private, never-read attributes `BaseDevice._last_updated` and
+  `EcoFlowClient._region`.
+- The five root investigation scripts `wave3_check_device.py`, `wave3_diag.py`,
+  `wave3_live_test.py`, `wave3_raw_mqtt.py` and `wave3_wildcard.py`. They were
+  not part of the package. `wave3_diag.py` and `wave3_wildcard.py` used random
+  `uuid4()` MQTT client IDs, which burn the daily client-ID quota (Quirk 1);
+  `wave3_raw_mqtt.py` called APIs that do not exist; the others duplicated
+  `ecoflow.private.auth.login` and `tests/e2e/test_private_read.py`.
 
 ### Changed
+- Unit-scaling factors live in one module, `ecoflow.units`, with a table of
+  every raw field, its raw unit and its conversion. The parsers use the named
+  constants instead of inline `/ 1000`, `/ 10`, `× 0.1`, ... Every result is
+  bit-for-bit unchanged (tests compare against the old expressions with `==`).
+  `ecoflow.models.WATTS_RAW_FACTOR` is kept and is the same object as
+  `ecoflow.units.PLUG_WATTS_FACTOR`; the private `_VOL/_CURR/_ENERGY_RAW_FACTOR`
+  in `ecoflow.models.plug` are gone.
 - Internal telemetry state now owns raw readings and receipt times together.
   STREAM/meter/plug parse candidate updates before committing; malformed data
   cannot poison future partial readings. Public model shapes are preserved.

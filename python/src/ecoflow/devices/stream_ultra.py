@@ -2,16 +2,10 @@
 
 from __future__ import annotations
 
-import itertools as _itertools
 from typing import Any
 
 from ecoflow.devices.base import BaseDevice
 from ecoflow.models.stream_ultra import StreamUltraStatus, normalize_stream_payload
-
-# Module-level sequential counter for STREAM command `id` field.
-# Must be module-level (not class-level) to avoid issues with itertools.count
-# used as a class variable descriptor.
-_seq = _itertools.count(1)
 
 
 class StreamUltraDevice(BaseDevice):
@@ -53,19 +47,17 @@ class StreamUltraDevice(BaseDevice):
     # Command helpers
     # ------------------------------------------------------------------
 
-    def _stream_cmd(self, params: dict[str, Any]) -> dict[str, Any]:
-        """Build a complete STREAM set command with all required envelope fields.
+    @staticmethod
+    def _stream_cmd(params: dict[str, Any]) -> dict[str, Any]:
+        """Build the STREAM routing fields of a set command around *params*.
 
         QUIRK: STREAM devices require dirDest=1, dirSrc=1, dest=2, needAck=True
-        plus a from/id/version wrapper — without these, the device silently
-        ignores commands.
+        plus the from/id/version/sn envelope — without these, the device
+        silently ignores commands. ``BaseDevice._publish`` adds the envelope,
+        the same one every other device family uses.
         Source: tolwi/hassio-ecoflow-cloud stream_ac.py switches() implementation.
         """
         return {
-            "from": "ecoflow-python",
-            "id": str(next(_seq)),
-            "version": "1.0",
-            "sn": self.sn,
             "cmdId": 17,
             "cmdFunc": 254,
             "dirDest": 1,

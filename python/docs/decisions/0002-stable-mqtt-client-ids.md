@@ -20,7 +20,7 @@ A reconnect reuses the same ID, so a process uses one slot however often it reco
 ## Consequences
 - Never use `uuid4()`, timestamps, PIDs or any per-run suffix in a client ID.
 - The shape matters as much as the stability. PR #6 "fixed" the app ID to `ecoflow-private-<hash>`: it was stable, but the broker refused it. Every Wave 3 connection then failed with 135 until PR #11 restored the `ANDROID_` shape. Keep both properties.
-- The investigation scripts `wave3_diag.py` and `wave3_wildcard.py` still use random IDs, and are flagged as quota-burning.
+- The investigation scripts `wave3_diag.py` and `wave3_wildcard.py` used random IDs and burned the quota on every run. They were deleted, with the other root `wave3_*.py` scripts (see CHANGELOG `[Unreleased]`).
 
 ## Evidence
 - Live 2026-05-31: quota exhausted by random IDs (AGENTS.md Quirk 1).
