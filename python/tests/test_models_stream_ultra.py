@@ -214,7 +214,9 @@ def test_stream_ultra_charge_discharge_state() -> None:
     assert status.charge_discharge_state == 2
 
 
-# Observed live 2026-09-27/28 on a STREAM Ultra + 4 AC Pro cascade:
+# Observed live 2026-09-27/28 on a STREAM Ultra (BK11…) acting as cascade master
+# (recordings live-20260927 / live-20260928). The grid-charging and
+# covering-load values below were seen live but are not in a committed recording:
 #   idle at reserve:  chgDsgState=0, powGetBpCms ≈ +30 W (noise)
 #   grid charging:    chgDsgState=2, powGetBpCms ≈ +5258 W, SOC rising
 #   covering load:    powGetBpCms = -608 W (grid 695 W + battery 608 W = load 1303 W)

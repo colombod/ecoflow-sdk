@@ -12,8 +12,9 @@ quoted in old commit messages no longer resolve.
 
 ## Who worked on it
 
-The owner has the hardware: a STREAM Ultra with four STREAM AC Pro units, a
-Smart Meter, a Smart Plug and a Wave 3. They also hold the only credentials.
+Live checks run locally, against a production EcoFlow account, with credentials
+that only the owner holds. Which hardware each check ran on is recorded per row in
+[validation-status.md](validation-status.md).
 Most code was written with AI coding assistants, in two kinds of session:
 
 - **Cloud sessions** can't reach EcoFlow. They write code, unit tests, the twin
@@ -102,7 +103,7 @@ timeline
 - **PR #26, Wave 3 reliable reading.**
   - The decoder reads the runtime message (`cmd_id 22`): AC input voltage and battery V/A.
   - Placeholder "0 % / off" statuses are gone.
-  - A 10-minute recording, `live-20260928` (1131 pushes), covers a grid charge.
+  - A 10-minute recording, `live-20260928` (1131 pushes). It does **not** cover a grid charge: the STREAM battery power `powGetBpCms` stays at or below about 40 W throughout, and the 6.9–7.9 kW on the Smart Meter is house load drawn from the grid (`powGetSysLoadFromGrid` on the STREAM Ultra peaks at about 7.9 kW).
   - The Wave 3's full state dump arrives on the device's own 120 s schedule (Quirk 12b).
 - **PR #28, service digital twin (Twin 1a)** ([ADR 0010](decisions/0010-service-digital-twin.md), [digital-twin.md](api/digital-twin.md)):
   - HTTPS REST plus its own MQTT/TLS broker, reproducing EcoFlow's refusals;
