@@ -2,16 +2,10 @@
 
 from __future__ import annotations
 
-import itertools as _itertools
 from typing import Any
 
-from ecoflow.devices.base import BaseDevice
+from ecoflow.devices.base import BaseDevice, next_command_id
 from ecoflow.models.stream_ultra import StreamUltraStatus, normalize_stream_payload
-
-# Module-level sequential counter for STREAM command `id` field.
-# Must be module-level (not class-level) to avoid issues with itertools.count
-# used as a class variable descriptor.
-_seq = _itertools.count(1)
 
 
 class StreamUltraDevice(BaseDevice):
@@ -63,7 +57,7 @@ class StreamUltraDevice(BaseDevice):
         """
         return {
             "from": "ecoflow-python",
-            "id": str(next(_seq)),
+            "id": next_command_id(),
             "version": "1.0",
             "sn": self.sn,
             "cmdId": 17,

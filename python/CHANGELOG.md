@@ -23,6 +23,9 @@ This project uses [semantic versioning](https://semver.org/).
 - Devices no longer discard updates when the wall clock steps backwards (e.g.
   an NTP correction). The old receipt-time guard dropped every message until
   the clock caught up.
+- Command envelope ids are unique per process. STREAM commands drew their `id`
+  from a second counter, so a STREAM command and a plug/battery command could
+  carry the same id. All devices now share one sequence.
 
 ### Deprecated
 - `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a

@@ -319,3 +319,31 @@ async def test_stream_ac_pro_refresh_returns_status() -> None:
     status = await device.refresh()
     assert isinstance(status, StreamUltraStatus)
     assert status.batt_soc == pytest.approx(13.0)  # pyright: ignore[reportUnknownMemberType]
+
+
+async def test_command_ids_are_unique_across_device_families() -> None:
+    """Regression: STREAM and plug/battery commands used two separate id
+    counters, so a STREAM relay command and a plug command could both go out
+    with ``id == "1"``. All envelopes now draw from one sequence."""
+    from ecoflow.devices.plug import SmartPlugDevice
+
+    mqtt = MagicMock()
+    mqtt.connected = True
+    mqtt.publish = AsyncMock()
+    mqtt.creds.user_id = "user1"
+    stream = make_stream_ultra()
+    stream._mqtt = mqtt  # pyright: ignore[reportPrivateUsage]
+    plug = SmartPlugDevice(
+        sn="HW52TESTSN000001", product_name="Smart Plug", rest=MagicMock(), mqtt=mqtt
+    )
+
+    await plug.turn_on()
+    await stream.set_relay2(on=True)
+    await plug.turn_off()
+    await stream.set_charge_limit(soc_pct=90)
+    await stream.set_relay3(on=False)
+
+    ids = [call.args[1]["id"] for call in mqtt.publish.call_args_list]
+    assert len(ids) == 5
+    assert len(set(ids)) == 5, ids
+    assert [int(i) for i in ids] == sorted(int(i) for i in ids)

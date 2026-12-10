@@ -18,7 +18,15 @@ if TYPE_CHECKING:
 _log = logging.getLogger(__name__)
 
 # Monotonic per-process sequence for the command envelope ``id`` field.
+# The only source of command ids: every device family draws from it, so two
+# commands sent by one process never share an id.
 _command_seq = itertools.count(1)
+
+
+def next_command_id() -> str:
+    """Return the next public-API command envelope ``id``."""
+    return str(next(_command_seq))
+
 
 # Per-subscriber buffer for events(); oldest updates are dropped beyond this.
 _EVENT_BUFFER = 100
@@ -86,7 +94,7 @@ class BaseDevice:
         topic = TOPIC_OPEN_SET.format(user_id=self._mqtt.creds.user_id, sn=self.sn)
         message: dict[str, Any] = {
             "from": "ecoflow-python",
-            "id": str(next(_command_seq)),
+            "id": next_command_id(),
             "version": "1.0",
             "sn": self.sn,
             **payload,
