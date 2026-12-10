@@ -2,7 +2,7 @@
 
 Generated trees use keys without dots and contain no empty dicts, the two
 assumptions in the model's header. ``test_dotted_flat_key_keeps_receipt_time``
-shows what happens when a flat key contains a dot.
+checks the case where a flat key contains a dot.
 """
 
 from __future__ import annotations
@@ -10,7 +10,6 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-import pytest
 from hypothesis import assume, given
 from hypothesis import strategies as st
 
@@ -128,12 +127,6 @@ def test_disjoint_chunks_commute(
     assert leaves(ab) == leaves(ba)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Receipt times are keyed by dotted strings, so a scalar or dict at 'a' "
-    "forgets the receipt time of a flat key 'a.b' whose value is kept "
-    "(telemetry.py:47-50). Found by this model; not yet reported upstream.",
-)
 def test_dotted_flat_key_keeps_receipt_time() -> None:
     """An untouched leaf keeps its receipt time, also when its key has a dot.
 

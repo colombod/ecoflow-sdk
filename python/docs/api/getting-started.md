@@ -203,7 +203,7 @@ asyncio.run(main())
 |---|---|---|---|---|---|
 | DELTA Pro, DELTA Pro 3, DELTA 2, DELTA 2 Max, RIVER PRO, RIVER 2, RIVER 2 Max, RIVER 2 Pro | `BatteryDevice` | varies | `BatteryStatus` | `soc`, `total_input_watts`, `total_output_watts`, `ac_input_watts`, `ac_output_watts`, `dc_output_watts`, `mppt_input_watts`, `remaining_charge_time_min`, `remaining_discharge_time_min`, `inverter_temp`, `bms_modules`, `solar_input` | `set_ac_output(enabled)`, `set_dc_output(enabled)`, `set_charge_limit(soc_pct)`, `set_discharge_limit(soc_pct)`, `set_ac_charging_power(watts)` |
 | Smart Plug | `SmartPlugDevice` | `HW52` | `SmartPlugData` | `is_on`, `power_watts`, `voltage`, `current`, `daily_energy_wh`, `on_time_seconds`, `temp`, `brightness` | `turn_on()`, `turn_off()`, `toggle()`, `set_brightness(brightness)`, `set_max_watts(max_watts)` |
-| Smart Meter | `SmartMeterDevice` | `BK21` | `SmartMeterData` | `grid_power_watts`, `grid_status`, `power_factor`, `voltage_l1/l2/l3`, `power_l1/l2/l3`, `current_l1/l2/l3`, `total_active_energy_wh`, `today_active_energy_wh`, `total_exported_energy_wh` | None (read-only) |
+| Smart Meter | `SmartMeterDevice` | `BK21` | `SmartMeterData` | `grid_power_watts`, `grid_status`, `power_factor`, `voltage_l1/l2/l3`, `power_l1/l2/l3`, `current_l1/l2/l3`, `total_active_energy_wh`, `total_exported_energy_wh`, `lifetime_import_export_energy_wh` (from `todayActive`: lifetime import + export, not daily; `today_active_energy_wh` is its deprecated alias) | None (read-only) |
 | PowerStream | `MicroInverterDevice` | — | `SmartMeterData` | same as Smart Meter (temporary model) | `set_feed_in_power(watts)` (0–800 W) |
 | STREAM Ultra | `StreamUltraDevice` | `BK11` | `StreamUltraStatus` | `batt_soc`, `soc_precise`, `grid_power_watts`, `load_power_watts`, `pv_power_watts`, `battery_power_watts`, `relay2_on`, `relay3_on`, `max_charge_soc`, `min_discharge_soc`, `remaining_cap_wh`, `full_cap_wh`, `temp`, `cycles` | `set_charge_limit(soc_pct)`, `set_discharge_limit(soc_pct)`, `set_relay2(on)`, `set_relay3(on)`, `set_grid_export(enabled)`, `set_backup_reserve(soc_pct)`, `set_self_powered_mode(enabled)`, `set_ai_schedule_mode(enabled)` |
 | STREAM AC Pro | `StreamAcProDevice` | `BK31` | `StreamUltraStatus` | same as STREAM Ultra | same as STREAM Ultra |
@@ -366,6 +366,17 @@ async with asyncio.timeout(60):
 `EcoFlowClient(..., enable_mqtt=False)` discovers devices and serves `refresh()`
 over REST without opening MQTT. EcoFlow allows one MQTT session per account, so
 use this when another integration (e.g. Home Assistant) already holds it.
+
+If MQTT is enabled but cannot start, `connect()` does not raise. It logs a
+warning, continues REST-only and keeps the cause in `client.mqtt_error`:
+
+```python
+await client.connect()
+if client.mqtt_error is not None:
+    # e.g. EcoFlowConnectionError for error 135: another session holds the
+    # account (AGENTS.md Quirk 2) or the daily client-ID quota is spent.
+    print(f"No live updates or commands: {client.mqtt_error}")
+```
 
 ### Using `on_update` callbacks
 

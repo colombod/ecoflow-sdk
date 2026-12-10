@@ -15,7 +15,8 @@ about it.
   band), which contradicts the analogous claim for those keys. Settle it with a
   recording that contains a real grid charge and a real discharge.
 * `today_resets_at_midnight` (review C6): the property a field named
-  `today_active_energy_wh` should have. The recordings refute it for
+  `today_active_energy_wh` (now deprecated for
+  `lifetime_import_export_energy_wh`) would need. The recordings refute it for
   `todayActive` (it rises across midnight UTC and equals lifetime import +
   export), so it is stated to name the gap, not because it is expected to hold.
 -/

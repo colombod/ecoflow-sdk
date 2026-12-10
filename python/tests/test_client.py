@@ -331,3 +331,23 @@ async def test_rest_only_mode_never_requests_mqtt_credentials() -> None:
             assert c.mqtt_connected is False
     assert not cert.called
     mqtt_cls.assert_not_called()
+
+
+@respx.mock
+async def test_connect_records_mqtt_error_and_clears_it_on_rest_only() -> None:
+    """A non-135 MQTT failure is kept in mqtt_error with the generic warning;
+    a later connect() that does not try MQTT clears it."""
+    respx.get("https://api-e.ecoflow.com/iot-open/sign/device/list").mock(
+        return_value=Response(200, json={"code": 0, "data": []})
+    )
+    respx.get("https://api-e.ecoflow.com/iot-open/sign/certification").mock(
+        return_value=Response(500)
+    )
+    client = EcoFlowClient(access_key="k", secret_key="s", region="EU")
+    assert client.mqtt_error is None
+    await client.connect()
+    assert client.mqtt_error is not None
+    assert not client.mqtt_connected
+    client._enable_mqtt = False  # pyright: ignore[reportPrivateUsage]
+    await client.connect()
+    assert client.mqtt_error is None

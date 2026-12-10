@@ -20,9 +20,9 @@
     {
       "name": "EcoflowModel.Meter.Parsed.casesOn",
       "kind": "definition",
-      "type": "{motive : EcoflowModel.Meter.Parsed → Sort u} → (t : EcoflowModel.Meter.Parsed) → ((totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh : Nat) → motive { totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh }) → motive t",
-      "typeHash": "e465cd0af12715c198c8dcc6fe551028293def81b05409fcd49ce80679e2a4ae",
-      "valueHash": "fd869dd58ea43628f1a9e1c11df96818cc3e7ead9026d945182d88b2e41849d7"
+      "type": "{motive : EcoflowModel.Meter.Parsed → Sort u} → (t : EcoflowModel.Meter.Parsed) → ((totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh : Nat) → motive { totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh }) → motive t",
+      "typeHash": "e67a154d52434b904d62a31f9baabe506b991f60db58e032c06bc953be641a09",
+      "valueHash": "2e12f613b0e45e007fe5c89e228c7471f0649e60c29d0a5043493999c588a271"
     },
     {
       "name": "EcoflowModel.Meter.Parsed.ctorIdx",
@@ -30,6 +30,13 @@
       "type": "EcoflowModel.Meter.Parsed → Nat",
       "typeHash": "28aaf89dc7054fab8f94a75fd3c17ac986c1366f4a6ceec73660ec11a92cb290",
       "valueHash": "417b50a6b01586c15c83416902b7891abd04b107b13bdba18787e70d0db11f10"
+    },
+    {
+      "name": "EcoflowModel.Meter.Parsed.lifetimeImportExportWh",
+      "kind": "definition",
+      "type": "EcoflowModel.Meter.Parsed → Nat",
+      "typeHash": "df1582572dab58157e809bd5eb55f69929071f110e7d20d41a37ded0f376698e",
+      "valueHash": "0999d9f34f034ee67fff116cf6a5b026976050a55835f9c50364f55bac3ee634"
     },
     {
       "name": "EcoflowModel.Meter.Parsed.lifetimeL1Wh",
@@ -42,35 +49,35 @@
       "name": "EcoflowModel.Meter.Parsed.mk",
       "kind": "constructor",
       "type": "Nat → Nat → Nat → Nat → EcoflowModel.Meter.Parsed",
-      "typeHash": "dbeaf4b2949e7bed0ce6cb5d56f8cb271ec698d5290aa56410fe7873116d5e29",
+      "typeHash": "0ed06990f6d5037b1013bbff010a9adfa1d8883c0c83d7a53ee0f45c975b6463",
       "valueHash": null
     },
     {
       "name": "EcoflowModel.Meter.Parsed.mk.inj",
       "kind": "theorem",
-      "type": "∀ {totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh totalActiveWh_1 todayActiveWh_1 totalExportedWh_1 lifetimeL1Wh_1 : Nat}, { totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = { totalActiveWh := totalActiveWh_1, todayActiveWh := todayActiveWh_1, totalExportedWh := totalExportedWh_1, lifetimeL1Wh := lifetimeL1Wh_1 } → totalActiveWh = totalActiveWh_1 ∧ todayActiveWh = todayActiveWh_1 ∧ totalExportedWh = totalExportedWh_1 ∧ lifetimeL1Wh = lifetimeL1Wh_1",
-      "typeHash": "8fe014b00eec09c5ea666041c8aea34e7a5168e93447bf9d2bd1a0158462a4de",
+      "type": "∀ {totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh totalActiveWh_1 lifetimeImportExportWh_1 totalExportedWh_1 lifetimeL1Wh_1 : Nat}, { totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = { totalActiveWh := totalActiveWh_1, lifetimeImportExportWh := lifetimeImportExportWh_1, totalExportedWh := totalExportedWh_1, lifetimeL1Wh := lifetimeL1Wh_1 } → totalActiveWh = totalActiveWh_1 ∧ lifetimeImportExportWh = lifetimeImportExportWh_1 ∧ totalExportedWh = totalExportedWh_1 ∧ lifetimeL1Wh = lifetimeL1Wh_1",
+      "typeHash": "d79c4723e32086721b147dbb8dd1b4fd8f657ad0bb3f1b43a66bc25186c1984a",
       "valueHash": null
     },
     {
       "name": "EcoflowModel.Meter.Parsed.mk.injEq",
       "kind": "theorem",
-      "type": "∀ (totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh totalActiveWh_1 todayActiveWh_1 totalExportedWh_1 lifetimeL1Wh_1 : Nat), ({ totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = { totalActiveWh := totalActiveWh_1, todayActiveWh := todayActiveWh_1, totalExportedWh := totalExportedWh_1, lifetimeL1Wh := lifetimeL1Wh_1 }) = (totalActiveWh = totalActiveWh_1 ∧ todayActiveWh = todayActiveWh_1 ∧ totalExportedWh = totalExportedWh_1 ∧ lifetimeL1Wh = lifetimeL1Wh_1)",
-      "typeHash": "018e66d4c60da045513c1a88e1c0170fbdc56797845955760b3ea28ce5c61e3f",
+      "type": "∀ (totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh totalActiveWh_1 lifetimeImportExportWh_1 totalExportedWh_1 lifetimeL1Wh_1 : Nat), ({ totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = { totalActiveWh := totalActiveWh_1, lifetimeImportExportWh := lifetimeImportExportWh_1, totalExportedWh := totalExportedWh_1, lifetimeL1Wh := lifetimeL1Wh_1 }) = (totalActiveWh = totalActiveWh_1 ∧ lifetimeImportExportWh = lifetimeImportExportWh_1 ∧ totalExportedWh = totalExportedWh_1 ∧ lifetimeL1Wh = lifetimeL1Wh_1)",
+      "typeHash": "f96c30f80f00d22e244ccb49081de99a83cdc125f6a6b6d9687f23c28f8341ea",
       "valueHash": null
     },
     {
       "name": "EcoflowModel.Meter.Parsed.mk.noConfusion",
       "kind": "definition",
-      "type": "{P : Sort u} → {totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh totalActiveWh' todayActiveWh' totalExportedWh' lifetimeL1Wh' : Nat} → { totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = { totalActiveWh := totalActiveWh', todayActiveWh := todayActiveWh', totalExportedWh := totalExportedWh', lifetimeL1Wh := lifetimeL1Wh' } → (totalActiveWh = totalActiveWh' → todayActiveWh = todayActiveWh' → totalExportedWh = totalExportedWh' → lifetimeL1Wh = lifetimeL1Wh' → P) → P",
-      "typeHash": "5e288922640ab8358b9bd2eb1593cbe7cbd47a38a82a8cdb7b6fc485fcd614b9",
-      "valueHash": "be589b24613600e33eeacbf86b6118ad4c159af067677151d9eaa14f4dda6389"
+      "type": "{P : Sort u} → {totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh totalActiveWh' lifetimeImportExportWh' totalExportedWh' lifetimeL1Wh' : Nat} → { totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = { totalActiveWh := totalActiveWh', lifetimeImportExportWh := lifetimeImportExportWh', totalExportedWh := totalExportedWh', lifetimeL1Wh := lifetimeL1Wh' } → (totalActiveWh = totalActiveWh' → lifetimeImportExportWh = lifetimeImportExportWh' → totalExportedWh = totalExportedWh' → lifetimeL1Wh = lifetimeL1Wh' → P) → P",
+      "typeHash": "60530ee89a4cb16e9511e242ff0dde2b117d492f3fb57356afaa93cb5e275184",
+      "valueHash": "e1ac20f07ac67e81e23aff4eb15ca2149f66a3709f4fb51edcd503c899eca224"
     },
     {
       "name": "EcoflowModel.Meter.Parsed.mk.sizeOf_spec",
       "kind": "theorem",
-      "type": "∀ (totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh : Nat), sizeOf { totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = 1 + sizeOf totalActiveWh + sizeOf todayActiveWh + sizeOf totalExportedWh + sizeOf lifetimeL1Wh",
-      "typeHash": "26768520568b6b9d69b5d2d96868c0fd8424ad8349ecae0beeee07556b0e03c8",
+      "type": "∀ (totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh : Nat), sizeOf { totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh } = 1 + sizeOf totalActiveWh + sizeOf lifetimeImportExportWh + sizeOf totalExportedWh + sizeOf lifetimeL1Wh",
+      "typeHash": "a8efceb565868665bc429d3443d1fdabca56be6e3cceffc91825f5ac10e6e0ca",
       "valueHash": null
     },
     {
@@ -78,35 +85,28 @@
       "kind": "definition",
       "type": "{P : Sort u} → {t t' : EcoflowModel.Meter.Parsed} → t = t' → EcoflowModel.Meter.Parsed.noConfusionType P t t'",
       "typeHash": "135e1610be7bd0c06bc7d90b10fb87d4059f9220762b7dcd00da144e4577c62a",
-      "valueHash": "705f1bbb0c3e89c36ff148c37a35d6f436744872f22eae841ecf399599c7c121"
+      "valueHash": "3a3de9194a765c238b8762dc8c05de39c301ab82dcb16f129b0dc24e8bc1c6b2"
     },
     {
       "name": "EcoflowModel.Meter.Parsed.noConfusionType",
       "kind": "definition",
       "type": "Sort u → EcoflowModel.Meter.Parsed → EcoflowModel.Meter.Parsed → Sort u",
       "typeHash": "c5f01899ce5588242d665d56742ee783157043d0ccf0e779b135b3e33ab870c4",
-      "valueHash": "a100dd8c8c6f5e8cfd89a656fb1be7362bd78c9da9e2e5493f63e4cd34cf88ee"
+      "valueHash": "4917c7368db9fd44edb5c337ede3f08cd1c0b721ebdb77384761b61620eb81a7"
     },
     {
       "name": "EcoflowModel.Meter.Parsed.rec",
       "kind": "recursor",
-      "type": "{motive : EcoflowModel.Meter.Parsed → Sort u} → ((totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh : Nat) → motive { totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh }) → (t : EcoflowModel.Meter.Parsed) → motive t",
-      "typeHash": "40a85702c899b72f65e704ffd76eb849ea8a2e6b34a891c9210219e6a1c13d31",
+      "type": "{motive : EcoflowModel.Meter.Parsed → Sort u} → ((totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh : Nat) → motive { totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh }) → (t : EcoflowModel.Meter.Parsed) → motive t",
+      "typeHash": "09eca34e32b7e9bb8e7c90b81a1c909f3aa16afc506fbf3c548fd9cc9dea9bfe",
       "valueHash": null
     },
     {
       "name": "EcoflowModel.Meter.Parsed.recOn",
       "kind": "definition",
-      "type": "{motive : EcoflowModel.Meter.Parsed → Sort u} → (t : EcoflowModel.Meter.Parsed) → ((totalActiveWh todayActiveWh totalExportedWh lifetimeL1Wh : Nat) → motive { totalActiveWh := totalActiveWh, todayActiveWh := todayActiveWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh }) → motive t",
-      "typeHash": "e465cd0af12715c198c8dcc6fe551028293def81b05409fcd49ce80679e2a4ae",
-      "valueHash": "95ac8eca5750e8414da37077c33faa6d86b3471c468fbbc32b50306898cb3b36"
-    },
-    {
-      "name": "EcoflowModel.Meter.Parsed.todayActiveWh",
-      "kind": "definition",
-      "type": "EcoflowModel.Meter.Parsed → Nat",
-      "typeHash": "df1582572dab58157e809bd5eb55f69929071f110e7d20d41a37ded0f376698e",
-      "valueHash": "0999d9f34f034ee67fff116cf6a5b026976050a55835f9c50364f55bac3ee634"
+      "type": "{motive : EcoflowModel.Meter.Parsed → Sort u} → (t : EcoflowModel.Meter.Parsed) → ((totalActiveWh lifetimeImportExportWh totalExportedWh lifetimeL1Wh : Nat) → motive { totalActiveWh := totalActiveWh, lifetimeImportExportWh := lifetimeImportExportWh, totalExportedWh := totalExportedWh, lifetimeL1Wh := lifetimeL1Wh }) → motive t",
+      "typeHash": "e67a154d52434b904d62a31f9baabe506b991f60db58e032c06bc953be641a09",
+      "valueHash": "db8838805b1da9a5ebcf0b41aa84993deea4770205d9136c9d49fc871fea5e68"
     },
     {
       "name": "EcoflowModel.Meter.Parsed.totalActiveWh",
@@ -342,9 +342,9 @@
     {
       "name": "EcoflowModel.Meter.instDecidableEqParsed.decEq.match_1",
       "kind": "definition",
-      "type": "(motive : EcoflowModel.Meter.Parsed → EcoflowModel.Meter.Parsed → Sort u_1) → (x x_1 : EcoflowModel.Meter.Parsed) → ((a a_1 a_2 a_3 b b_1 b_2 b_3 : Nat) → motive { totalActiveWh := a, todayActiveWh := a_1, totalExportedWh := a_2, lifetimeL1Wh := a_3 } { totalActiveWh := b, todayActiveWh := b_1, totalExportedWh := b_2, lifetimeL1Wh := b_3 }) → motive x x_1",
+      "type": "(motive : EcoflowModel.Meter.Parsed → EcoflowModel.Meter.Parsed → Sort u_1) → (x x_1 : EcoflowModel.Meter.Parsed) → ((a a_1 a_2 a_3 b b_1 b_2 b_3 : Nat) → motive { totalActiveWh := a, lifetimeImportExportWh := a_1, totalExportedWh := a_2, lifetimeL1Wh := a_3 } { totalActiveWh := b, lifetimeImportExportWh := b_1, totalExportedWh := b_2, lifetimeL1Wh := b_3 }) → motive x x_1",
       "typeHash": "1184198b4411b89d68bf0ee4c28e1af00a7162c3ed5890b324f68c27ac0c4e23",
-      "valueHash": "292e8ed47b18073cb0c848e4d05a10c20e42ee729f68c8beea5eb21799e6df80"
+      "valueHash": "066d567ba36c02b049b3a73e1a8f63ea4e63bf35106dac35e87d60190767e0ff"
     },
     {
       "name": "EcoflowModel.Meter.instDecidableEqRecord",
@@ -379,7 +379,7 @@
       "kind": "definition",
       "type": "EcoflowModel.Meter.Parsed → Nat → Format",
       "typeHash": "303bca23bc8814bdfd3e0ee9b3dd2f9b463128c86c93381d635f85c9f4b5e2f2",
-      "valueHash": "523aed628b130e980541c011f7d8d0c969844b9559a7922baa7f5b86a3032b98"
+      "valueHash": "01cf35578599147f1f478355d3c182e33f1714118ada4e7620a130088351fac5"
     },
     {
       "name": "EcoflowModel.Meter.instReprRecord",
@@ -405,22 +405,22 @@
     {
       "name": "EcoflowModel.Meter.parse_projection",
       "kind": "theorem",
-      "type": "∀ (r : EcoflowModel.Meter.Record), (EcoflowModel.Meter.parse r).totalActiveWh = r.totalActive ∧ (EcoflowModel.Meter.parse r).todayActiveWh = r.todayActive ∧ (EcoflowModel.Meter.parse r).totalExportedWh = r.totalReactive ∧ (EcoflowModel.Meter.parse r).lifetimeL1Wh = r.l1",
-      "typeHash": "4cf5defcf141db4f4a145b699dd592ce9605083004bc69a77a77b7d93eb45181",
+      "type": "∀ (r : EcoflowModel.Meter.Record), (EcoflowModel.Meter.parse r).totalActiveWh = r.totalActive ∧ (EcoflowModel.Meter.parse r).lifetimeImportExportWh = r.todayActive ∧ (EcoflowModel.Meter.parse r).totalExportedWh = r.totalReactive ∧ (EcoflowModel.Meter.parse r).lifetimeL1Wh = r.l1",
+      "typeHash": "535feab25e1416a96da650648e3d349e6e85c152268d0623921c8acd309b6640",
       "valueHash": null
     },
     {
       "name": "EcoflowModel.Meter.today_ge_lifetime",
       "kind": "theorem",
-      "type": "∀ (r : EcoflowModel.Meter.Record), EcoflowModel.Meter.Observed r → (EcoflowModel.Meter.parse r).totalActiveWh ≤ (EcoflowModel.Meter.parse r).todayActiveWh",
-      "typeHash": "5d17d3cc05e98409940adbd739a2987f5fe9d4a0dc438f1fa3cc42ea9f42c9de",
+      "type": "∀ (r : EcoflowModel.Meter.Record), EcoflowModel.Meter.Observed r → (EcoflowModel.Meter.parse r).totalActiveWh ≤ (EcoflowModel.Meter.parse r).lifetimeImportExportWh",
+      "typeHash": "7a235931ad2f510644bd8b284d4ab35208960354fb78b9419791eb87bf762d03",
       "valueHash": null
     },
     {
       "name": "EcoflowModel.Meter.today_is_lifetime_sum",
       "kind": "theorem",
-      "type": "∀ (r : EcoflowModel.Meter.Record), EcoflowModel.Meter.Observed r → (EcoflowModel.Meter.parse r).todayActiveWh = (EcoflowModel.Meter.parse r).totalActiveWh + (EcoflowModel.Meter.parse r).totalExportedWh",
-      "typeHash": "64794cc999658721b09e75e21b6c8a56c753b6f113ba4247a34740b92c7491d2",
+      "type": "∀ (r : EcoflowModel.Meter.Record), EcoflowModel.Meter.Observed r → (EcoflowModel.Meter.parse r).lifetimeImportExportWh = (EcoflowModel.Meter.parse r).totalActiveWh + (EcoflowModel.Meter.parse r).totalExportedWh",
+      "typeHash": "859dbdaffb69878aedf4faa9bd0b5daa07ecf7b854c6aa763f0a9ee82c8dba68",
       "valueHash": null
     }
   ]

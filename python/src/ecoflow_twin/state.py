@@ -74,6 +74,13 @@ class DeviceState:
         for key, value in changes.items():
             if key in out:
                 out[key] = value
+                continue
+            # Overrides use the flat REST key ("energyStrategyOperateMode.x");
+            # recorded STREAM pushes carry the same field nested.
+            head, dot, leaf = key.partition(".")
+            nested = out.get(head)
+            if dot and isinstance(nested, dict) and leaf in nested:
+                cast(dict[str, Any], nested)[leaf] = value
         return out
 
     def apply_command(self, sn: str, command: dict[str, Any]) -> dict[str, Any] | None:

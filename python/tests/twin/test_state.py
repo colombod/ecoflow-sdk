@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ecoflow.models.stream_ultra import StreamUltraStatus
 from ecoflow_twin.recording import Recording
 from ecoflow_twin.state import NOT_ALLOWED, DeviceState
 
@@ -98,3 +99,41 @@ def test_unmodelled_command_is_acknowledged_without_effect() -> None:
     state = DeviceState(REC)
     assert state.apply_command(BK, {**ENVELOPE, "params": {"cfgSomethingNew": 1}}) == {}
     assert state.quota_body(BK) == REC.quota[BK]
+
+
+def test_operating_mode_survives_next_recorded_nested_push() -> None:
+    """Recorded STREAM pushes carry the modes nested; the command must win.
+
+    Review C10: the override is stored as the flat REST key
+    ``energyStrategyOperateMode.operateSelfPoweredOpen``, and the next recorded
+    push with a nested ``energyStrategyOperateMode`` dict used to revert it.
+    """
+    state = DeviceState(REC)
+    state.apply_command(
+        BK,
+        {
+            **ENVELOPE,
+            "params": {
+                "cfgEnergyStrategyOperateMode": {"operateSelfPoweredOpen": True}
+            },
+        },
+    )
+    recorded: dict[str, Any] = {
+        "energyStrategyOperateMode": {
+            "operateIntelligentScheduleModeOpen": True,
+            "operateSelfPoweredOpen": False,
+        },
+        "powGetSysGrid": 12.5,
+    }
+    replayed = state.apply_to_push(BK, recorded)
+    assert replayed == {
+        "energyStrategyOperateMode": {
+            "operateIntelligentScheduleModeOpen": True,
+            "operateSelfPoweredOpen": True,
+        },
+        "powGetSysGrid": 12.5,
+    }
+    assert recorded["energyStrategyOperateMode"]["operateSelfPoweredOpen"] is False
+    status = StreamUltraStatus.from_quota_payload(BK, replayed)
+    assert status.self_powered_mode is True
+    assert status.ai_schedule_mode is True

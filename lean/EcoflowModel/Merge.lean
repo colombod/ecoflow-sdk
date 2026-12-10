@@ -1,7 +1,7 @@
 /-!
 # The telemetry merge: `TelemetryState.updated` (review §4.4)
 
-Model of `TelemetryState.updated` (`python/src/ecoflow/telemetry.py:33-74`), used
+Model of `TelemetryState.updated` (`python/src/ecoflow/telemetry.py:50-92`), used
 by STREAM, Smart Meter and Smart Plug devices to accumulate partial pushes.
 
 Python merges nested dicts recursively: an incoming dict is merged into a dict
@@ -20,10 +20,11 @@ Assumptions:
 * Payload trees contain no empty dicts (`{}`): an empty dict has no leaf. The
   property tests generate trees without them. (Python keeps an empty dict as
   a value; the leaf model does not see it.)
-* Paths are key lists. Python records receipt times under dotted strings
-  (`"a.b"`), which cannot tell the nested path `a → b` from a flat key `"a.b"`;
-  the property tests use keys without dots. See `README.md` for the case where
-  this matters.
+* Paths are key lists. Python also keys its receipt times by key tuples, so a
+  flat key `"a.b"` and the nested path `a → b` are different paths. Only the
+  public `field_received_at` view joins paths with dots. The generated property
+  trees use keys without dots; `test_dotted_flat_key_keeps_receipt_time`
+  checks a flat dotted key.
 * Timestamps are opaque values (`τ`); `updated s d t` stamps every incoming
   leaf with `t`, as Python does with `received_at`.
 -/

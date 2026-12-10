@@ -268,6 +268,10 @@ topics will silently discard all Protobuf content — no error, no data, just si
 The error message on first-connect failure explicitly tells the developer what happened and what
 to do. Read it — it contains the diagnosis.
 
+`EcoFlowClient.connect()` does not re-raise it: it logs a WARNING naming the cause (Quirk 2,
+else Quirk 1), continues REST-only, and keeps the exception in `client.mqtt_error`
+(ADR 0003).
+
 ---
 
 ## 🚨 WAVE 3 PRIVATE API QUIRKS
@@ -513,6 +517,17 @@ The service twin found this. The replay test failed about 1 run in 3, whenever i
 fell inside the 0.1 s window (20× replay) between the pair. Live, it would show as a 0 V
 glitch in any app.
 
+### Quirk 16: Smart Meter `todayActive*` Counters Are Lifetime, Not Daily (recorded 2026-09-27/28)
+
+`gridConnectionDataRecord.todayActive` is **not** today's energy. In all 311 recorded
+pushes it equals `totalActiveEnergy + totalReactiveEnergy` exactly (lifetime import +
+export; `totalReactiveEnergy` is exported Wh, not VAr·h), and it keeps rising across
+midnight UTC. `todayActiveL1..3` are likewise lifetime per-phase counters. The SDK maps
+`todayActive` to `SmartMeterData.lifetime_import_export_energy_wh`; the old
+`today_active_energy_wh` carries the same value and is deprecated. Nothing in the payload
+gives a daily figure: compute it as the difference of two readings. Lean:
+`EcoflowModel.Meter.today_is_lifetime_sum`.
+
 ---
 
 ## Public API Device Limitations (Confirmed Live)
@@ -632,7 +647,8 @@ workaround for a burnt quota except waiting for midnight UTC.
 
 On the **first** connect attempt, error 135 raises `EcoFlowConnectionError` immediately with
 a diagnostic message. It does NOT retry. Subsequent disconnects after a working session do retry
-with exponential backoff (the session may have been transiently stolen).
+with exponential backoff (the session may have been transiently stolen). `EcoFlowClient.connect()`
+logs it as a WARNING, continues REST-only and exposes it as `client.mqtt_error`.
 
 ### Device Discovery Pattern
 

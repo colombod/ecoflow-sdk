@@ -47,6 +47,13 @@ class SmartMeterData:
     # Energy totals (units are Wh based on field scale)
     total_active_energy_wh: float = 0.0
     today_active_energy_wh: float = 0.0
+    """Deprecated: use ``lifetime_import_export_energy_wh`` (same value).
+
+    Despite its name this is not a daily figure. It is read from
+    ``todayActive``, which in every recorded push equals
+    ``totalActiveEnergy + totalReactiveEnergy`` (lifetime import + export) and
+    does not reset at midnight. Kept for compatibility; it will be removed in a
+    later release."""
     total_exported_energy_wh: float = 0.0
     """Lifetime energy exported to the grid (Wh).
     QUIRK: EcoFlow names this field 'totalReactiveEnergy' but it measures exported Wh,
@@ -66,6 +73,15 @@ class SmartMeterData:
     See lifetime_energy_l1_wh for naming quirk notes."""
 
     updated_at: datetime | None = None
+
+    lifetime_import_export_energy_wh: float = 0.0
+    """Lifetime energy imported plus exported (Wh). From ``todayActive``.
+
+    QUIRK: EcoFlow names the key 'todayActive', but in all 311 recorded
+    ``gridConnectionDataRecord`` pushes it equals
+    ``totalActiveEnergy + totalReactiveEnergy`` exactly
+    (``total_active_energy_wh + total_exported_energy_wh``) and keeps rising
+    across midnight. Lean: ``EcoflowModel.Meter.today_is_lifetime_sum``."""
 
     @classmethod
     def from_quota_payload(cls, sn: str, data: dict[str, Any]) -> SmartMeterData:
@@ -95,6 +111,7 @@ class SmartMeterData:
             phase_l3_active=bool(data.get("gridConnectionFlagL3", False)),
             total_active_energy_wh=float(record.get("totalActiveEnergy", 0)),
             today_active_energy_wh=float(record.get("todayActive", 0)),
+            lifetime_import_export_energy_wh=float(record.get("todayActive", 0)),
             total_exported_energy_wh=float(record.get("totalReactiveEnergy", 0)),
             lifetime_energy_l1_wh=float(record.get("todayActiveL1", 0)),
             lifetime_energy_l2_wh=float(record.get("todayActiveL2", 0)),

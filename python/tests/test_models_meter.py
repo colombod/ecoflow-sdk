@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -238,3 +238,52 @@ def test_smart_meter_lifetime_energy_defaults_zero() -> None:
     assert meter.lifetime_energy_l2_wh == 0.0
     assert meter.lifetime_energy_l3_wh == 0.0
     assert meter.total_exported_energy_wh == 0.0
+
+
+# ---------------------------------------------------------------------------
+# C6: 'todayActive' is lifetime import + export, not a daily figure
+# ---------------------------------------------------------------------------
+
+
+def test_smart_meter_lifetime_import_export_from_today_active() -> None:
+    """todayActive maps to lifetime_import_export_energy_wh; the misnamed
+    today_active_energy_wh keeps the same value while it is deprecated."""
+    payload = {
+        "gridConnectionDataRecord": {
+            "totalActiveEnergy": 9068059.0,
+            "todayActive": 9076453.0,
+            "totalReactiveEnergy": 8394.0,
+        }
+    }
+    meter = SmartMeterData.from_quota_payload("BK21", payload)
+    assert meter.lifetime_import_export_energy_wh == 9076453.0
+    assert meter.today_active_energy_wh == meter.lifetime_import_export_energy_wh
+    assert SmartMeterData().lifetime_import_export_energy_wh == 0.0
+
+
+def test_lifetime_import_export_is_import_plus_export_in_recordings() -> None:
+    """In all recorded pushes the new field equals import + export.
+
+    Lean: EcoflowModel.Meter.today_is_lifetime_sum
+    """
+    recordings = Path(__file__).parent / "recordings"
+    checked = 0
+    for path in sorted(recordings.glob("live-*/recording.json")):
+        for message in json.loads(path.read_text())["mqtt"]:
+            payload: Any = message.get("payload")
+            if not isinstance(payload, dict):
+                continue
+            record: Any = cast(dict[str, Any], payload).get("gridConnectionDataRecord")
+            if not isinstance(record, dict):
+                continue
+            record = cast(dict[str, Any], record)
+            if "todayActive" not in record:
+                continue
+            data = SmartMeterData.from_quota_payload(
+                "BK21", {"gridConnectionDataRecord": record}
+            )
+            assert data.lifetime_import_export_energy_wh == (
+                data.total_active_energy_wh + data.total_exported_energy_wh
+            )
+            checked += 1
+    assert checked == 311

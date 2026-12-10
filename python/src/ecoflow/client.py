@@ -43,6 +43,11 @@ async def _cleanup_after_error(
         error.add_note(f"Client cleanup also failed ({type(secondary).__name__}).")
 
 
+def _is_first_connect_135(mqtt: MqttTransport | None, error: Exception) -> bool:
+    """Whether ``error`` is the transport's first-connect 135 (ADR 0003)."""
+    return mqtt is not None and error is mqtt._fatal_error  # pyright: ignore[reportPrivateUsage]
+
+
 def _forward(
     queue: asyncio.Queue[dict[str, Any]],
     device: BaseDevice,
@@ -121,6 +126,7 @@ class EcoFlowClient:
             self._credentials, region=region, endpoints=self.endpoints
         )
         self._mqtt: MqttTransport | None = None
+        self._mqtt_error: Exception | None = None
 
         # Typed device collections — populated on connect()
         self.batteries: list[BatteryDevice] = []
@@ -144,6 +150,19 @@ class EcoFlowClient:
         return self._mqtt is not None and self._mqtt.connected
 
     @property
+    def mqtt_error(self) -> Exception | None:
+        """Why the last ``connect()`` fell back to REST-only, or ``None``.
+
+        ``connect()`` does not raise when MQTT cannot start; it logs a warning
+        and keeps the REST devices usable. This holds the exception it caught,
+        such as the first-connect error 135 (ADR 0003): another MQTT session
+        holds the account (AGENTS.md Quirk 2) or the daily client-ID quota is
+        spent (Quirk 1). ``None`` when MQTT connected, when ``enable_mqtt`` is
+        False, and before ``connect()``.
+        """
+        return self._mqtt_error
+
+    @property
     def mqtt_subscriptions(self) -> frozenset[str]:
         """Return the set of device SNs with active MQTT subscriptions."""
         if self._mqtt is None:
@@ -157,8 +176,11 @@ class EcoFlowClient:
     async def connect(self) -> None:
         """Discover all devices, then fetch MQTT credentials and connect.
 
-        With ``enable_mqtt=False`` only discovery runs.
+        With ``enable_mqtt=False`` only discovery runs. If MQTT cannot start,
+        this does not raise: it logs a warning, continues REST-only and keeps
+        the cause in :attr:`mqtt_error`.
         """
+        self._mqtt_error = None
         await self._discover()
         if not self._enable_mqtt:
             _log.info("REST-only mode — MQTT disabled")
@@ -200,7 +222,18 @@ class EcoFlowClient:
                 self._mqtt.on_message(device.sn, device._handle_message)  # pyright: ignore[reportPrivateUsage]
             await self._mqtt.connect()
         except Exception as exc:
-            _log.warning("MQTT unavailable — REST-only mode: %s", exc)
+            self._mqtt_error = exc
+            if _is_first_connect_135(self._mqtt, exc):
+                _log.warning(
+                    "MQTT refused with error 135 on first connect; continuing "
+                    "REST-only (see client.mqtt_error). Most likely another MQTT "
+                    "session holds this account, e.g. Home Assistant or another "
+                    "script using the same keys (AGENTS.md Quirk 2); otherwise "
+                    "the daily client-ID quota is spent (Quirk 1). %s",
+                    exc,
+                )
+            else:
+                _log.warning("MQTT unavailable — REST-only mode: %s", exc)
 
     async def disconnect(self) -> None:
         """Close MQTT and REST connections."""

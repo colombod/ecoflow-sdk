@@ -137,7 +137,9 @@ For STREAM (including AC Pro), Smart Meter and Smart Plug, use
 parser defaults. This returns a copy of UTC receipt times keyed by normalised
 payload name: for example `powGetSysGrid`, `soc`, `2_1.watts`, or
 `gridConnectionDataRecord.todayActive`. An absent key is unknown; a received
-zero is a real observation. Apply a freshness threshold appropriate to your
+zero is a real observation. (Despite its name, `todayActive` is lifetime
+import + export, not a daily figure: read it as
+`SmartMeterData.lifetime_import_export_energy_wh`; AGENTS.md Quirk 16.) Apply a freshness threshold appropriate to your
 monitoring use case before acting on a cached value.
 
 These times record local receipt, **not** when EcoFlow measured the value.

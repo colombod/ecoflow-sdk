@@ -40,8 +40,35 @@ This project uses [semantic versioning](https://semver.org/).
 - `from ecoflow import *` works without the `wave3` extra. `__all__` listed
   `Wave3Connection` even when protobuf was missing, which raised
   `AttributeError`; it is now listed only when it can be imported.
+- Telemetry receipt times are keyed by key path, not by a dotted string. A
+  flat key containing a dot (`"a.b"`) and the nested path `a` → `b` used to
+  share one receipt time, and replacing `a` deleted the time of the flat key
+  while its value stayed. `field_received_at` keeps its shape (dotted
+  strings); if both forms render as the same string it shows the later time.
+- Service twin: a STREAM strategy-mode command (`cfgEnergyStrategyOperateMode`)
+  now survives replay. The twin stored the effect as the flat REST key
+  `energyStrategyOperateMode.<mode>`, but recorded pushes carry the modes in a
+  nested `energyStrategyOperateMode` object, so the next recorded push reverted
+  `self_powered_mode` / `ai_schedule_mode`. Overrides now also apply to the
+  nested form.
+
+### Added
+- `EcoFlowClient.mqtt_error`: the exception that made the last `connect()`
+  fall back to REST-only, or `None`. `connect()` still does not raise, but it
+  used to log only a generic warning, which hid the first-connect error 135
+  diagnosis required by ADR 0003. It now also logs a WARNING that names the
+  cause (another MQTT session holds the account, AGENTS.md Quirk 2; otherwise
+  the daily client-ID quota, Quirk 1).
+- `SmartMeterData.lifetime_import_export_energy_wh`: lifetime energy imported
+  plus exported (Wh), read from `gridConnectionDataRecord.todayActive`. In all
+  311 recorded pushes `todayActive` equals `totalActiveEnergy +
+  totalReactiveEnergy` and never resets at midnight (AGENTS.md Quirk 16).
 
 ### Deprecated
+- `SmartMeterData.today_active_energy_wh`: use
+  `lifetime_import_export_energy_wh`, which has the same value. The old name
+  suggests a daily figure, but the value is lifetime import + export. The
+  field still works and will be removed in a later release.
 - `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
   `DeprecationWarning` and will be removed in a later release. The SDK never
   calls them, neither endpoint has been exercised against the live API, and

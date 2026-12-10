@@ -50,3 +50,18 @@ def test_schema_replacements_remove_obsolete_receipt_paths() -> None:
     restored = scalar.updated({"record": {"today": 0}}, received_at=LATER)
     assert restored.field_received_at == {"record.today": LATER}
     assert nested.field_received_at == {"record.today": FIRST}
+
+
+def test_flat_dotted_key_and_nested_path_keep_separate_receipt_times() -> None:
+    """A flat key ``"a.b"`` and the nested path a -> b never share a receipt time.
+
+    Replacing ``a`` must not drop the time of the flat key whose value stays.
+    """
+    third = LATER + timedelta(minutes=5)
+    state = TelemetryState().updated({"a.b": 1}, received_at=FIRST)
+    nested = state.updated({"a": {"b": 2}}, received_at=LATER)
+    assert nested.values == {"a.b": 1, "a": {"b": 2}}
+    assert nested.field_received_at == {"a.b": LATER}
+    flattened = nested.updated({"a": 3}, received_at=third)
+    assert flattened.values == {"a.b": 1, "a": 3}
+    assert flattened.field_received_at == {"a.b": FIRST, "a": third}
