@@ -31,8 +31,8 @@ async def test_multiple_callbacks_all_called() -> None:
     assert calls == ["a", "b"]
 
 
-async def test_stale_message_is_discarded() -> None:
-    """Messages arriving before the cached timestamp are silently dropped."""
+async def test_consecutive_messages_are_all_delivered() -> None:
+    """Back-to-back messages are both delivered."""
     plug = SmartPlugDevice(sn="SP1", product_name="Smart Plug", rest=AsyncMock())
     received: list[Any] = []
     plug.on_update(received.append)
@@ -44,6 +44,23 @@ async def test_stale_message_is_discarded() -> None:
     # Second message immediately after — accepted (same timestamp bucket)
     plug._handle_message("SP1", {"plug_heartbeat": {"plugState": 0, "watts": 0}})  # pyright: ignore[reportPrivateUsage]
     assert len(received) == 2
+
+
+async def test_wall_clock_stepping_back_does_not_drop_messages() -> None:
+    """An NTP correction can move the wall clock backwards. Updates must keep
+    flowing; an earlier guard discarded them until the clock caught up."""
+    plug = SmartPlugDevice(sn="SP1", product_name="Smart Plug", rest=AsyncMock())
+    received: list[Any] = []
+    plug.on_update(received.append)
+    later = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
+    earlier = datetime(2026, 1, 1, 11, 0, tzinfo=UTC)
+    with patch.object(base_module, "datetime") as dt:
+        dt.now.return_value = later
+        plug._handle_message("SP1", {"plug_heartbeat": {"plugState": 1, "watts": 100}})  # pyright: ignore[reportPrivateUsage]
+        dt.now.return_value = earlier
+        plug._handle_message("SP1", {"plug_heartbeat": {"plugState": 1, "watts": 200}})  # pyright: ignore[reportPrivateUsage]
+    assert len(received) == 2
+    assert received[1].power_watts == pytest.approx(20.0)  # pyright: ignore[reportUnknownMemberType]
 
 
 # ---------------------------------------------------------------------------

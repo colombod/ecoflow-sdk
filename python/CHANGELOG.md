@@ -9,6 +9,21 @@ This project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- Smart Plug: an MQTT push no longer resets the fields it does not carry. The
+  plug never pushes `switchSta`, `current`, `brightness` or `maxWatts`, so the
+  first push after a REST refresh reported a plug drawing 103 W as off, with
+  brightness 0, and `toggle()` sent "on" to a plug that was on. A REST refresh
+  now seeds the fields MQTT has never received; MQTT-held fields keep their
+  values and receipt times. Quirk 15 (transient `volt: 0`) now also holds for
+  the first push of a session. Replayed against live-20260928.
+- MQTT: a JSON message that is not an object (`null`, a number, a list, a
+  string) is ignored. It used to raise out of the read loop, which dropped and
+  reconnected the account's single MQTT session.
+- Devices no longer discard updates when the wall clock steps backwards (e.g.
+  an NTP correction). The old receipt-time guard dropped every message until
+  the clock caught up.
+
 ### Changed
 - Internal telemetry state now owns raw readings and receipt times together.
   STREAM/meter/plug parse candidate updates before committing; malformed data

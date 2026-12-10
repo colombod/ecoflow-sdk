@@ -38,7 +38,11 @@ def normalize_quota_payload(payload: dict[str, Any]) -> dict[str, Any]:
 
     Payloads without a ``params``/``param`` envelope are returned unchanged.
     Envelope metadata (``id``, ``version``, ``timestamp``, ...) is dropped.
+    A JSON value that is not an object (``null``, a number, a list, a string)
+    carries no readings and normalises to ``{}``.
     """
+    if not isinstance(payload, dict):  # pyright: ignore[reportUnnecessaryIsInstance]
+        return {}
     inner = payload.get("params", payload.get("param"))
     if not isinstance(inner, dict):
         return payload

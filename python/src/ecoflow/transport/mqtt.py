@@ -174,6 +174,9 @@ class MqttTransport:
         ``quota/all`` key layout first (see ``normalize_quota_payload``).
         """
         payload = normalize_quota_payload(payload)
+        if not payload:
+            _log.debug("MQTT payload on %s carries no readings", topic)
+            return
         parts = topic.split("/")
         # Try second-to-last first — covers /open/{user_id}/{sn}/quota
         sn = parts[-2] if len(parts) >= 2 else parts[-1]
