@@ -6,10 +6,10 @@ STREAM parsers. Values are exact rationals (`Rat`); Python computes floats,
 so the property tests compare within a relative tolerance of 1e-9.
 
 Sources (paths relative to `python/`):
-* `src/ecoflow/models/plug.py:253`      `WATTS_RAW_FACTOR = 0.1`
-* `src/ecoflow/models/plug.py:258-264`  MQTT heartbeat factors (vol ×0.1, curr ×0.01)
-* `src/ecoflow/models/plug.py:290-316`  `SmartPlugData.from_mqtt_payload` (heartbeat layout)
-* `src/ecoflow/models/plug.py:318-346`  `SmartPlugData.from_quota_payload` (REST `2_1.*` layout)
+* `src/ecoflow/models/plug.py:14`       `WATTS_RAW_FACTOR = 0.1`
+* `src/ecoflow/models/plug.py:19-25`    MQTT heartbeat factors (vol ×0.1, curr ×0.01)
+* `src/ecoflow/models/plug.py:51-77`    `SmartPlugData.from_mqtt_payload` (heartbeat layout)
+* `src/ecoflow/models/plug.py:79-107`   `SmartPlugData.from_quota_payload` (REST `2_1.*` layout)
 * `src/ecoflow/models/stream_ultra.py:216-221,250` STREAM mV→V and mAh·mV→Wh
 
 Assumptions:
@@ -31,29 +31,29 @@ inductive Layout where
 deriving Repr, DecidableEq
 
 /-- Plug power in W from the raw `watts` reading: raw ×0.1 on both layouts
-(`plug.py:253,304,336`). -/
+(`plug.py:14,65,97`). -/
 def plugWatts (_ : Layout) (raw : Int) : Rat := (raw : Rat) / 10
 
-/-- Plug voltage in V. REST `2_1.volt` is already in volts (`plug.py:337`);
-the heartbeat `vol` is in 0.1 V (`plug.py:258,305`). -/
+/-- Plug voltage in V. REST `2_1.volt` is already in volts (`plug.py:98`);
+the heartbeat `vol` is in 0.1 V (`plug.py:19,66`). -/
 def plugVolt : Layout → Int → Rat
   | .rest, raw => (raw : Rat)
   | .heartbeat, raw => (raw : Rat) / 10
 
-/-- Plug current in A. REST `2_1.current` is in mA (`plug.py:338`);
-the heartbeat `curr` is in 0.01 A (`plug.py:261,306`). -/
+/-- Plug current in A. REST `2_1.current` is in mA (`plug.py:99`);
+the heartbeat `curr` is in 0.01 A (`plug.py:22,67`). -/
 def plugCurrent : Layout → Int → Rat
   | .rest, raw => (raw : Rat) / 1000
   | .heartbeat, raw => (raw : Rat) / 100
 
-/-- Plug temperature in °C. REST `2_1.temp` is already °C (`plug.py:341`);
-the heartbeat `temp` is in 0.1 °C (`plug.py:313`). -/
+/-- Plug temperature in °C. REST `2_1.temp` is already °C (`plug.py:102`);
+the heartbeat `temp` is in 0.1 °C (`plug.py:74`). -/
 def plugTemp : Layout → Int → Rat
   | .rest, raw => (raw : Rat)
   | .heartbeat, raw => (raw : Rat) / 10
 
 /-- REST brightness percent: `round(raw / 1023 * 100) if raw > 0 else 0`
-(`plug.py:342`). `raw * 100 / 1023` is never exactly `k + 1/2` (1023 is odd),
+(`plug.py:103`). `raw * 100 / 1023` is never exactly `k + 1/2` (1023 is odd),
 so Python's round-half-even equals round-half-up here, which is
 `(raw * 200 + 1023) / 2046` in natural-number division. -/
 def brightnessPct (raw : Nat) : Nat :=

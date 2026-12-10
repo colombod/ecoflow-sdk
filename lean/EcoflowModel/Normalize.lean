@@ -41,7 +41,7 @@ namespace EcoflowModel.Normalize
 
 open EcoflowModel
 
-/-- `TYPE_CODE_PREFIX` (`payload.py:22-32`). -/
+/-- `TYPE_CODE_PREFIX` (`payload.py:23-33`). -/
 def typeCodePrefix : List (String × String) :=
   [("pdStatus", "pd"), ("mpptStatus", "mppt"), ("invStatus", "inv"),
    ("emsStatus", "bms_emsStatus"), ("bmsStatus", "bms_bmsStatus"),
@@ -66,7 +66,7 @@ def envelopeInner (kvs : List (String × Json)) : Option Json :=
   | some v => some v
   | none => kvs.lookup "param"
 
-/-- The REST key prefix of an envelope (`payload.py:46-51`). -/
+/-- The REST key prefix of an envelope (`payload.py:50-55`). -/
 def prefixOf (kvs : List (String × Json)) : String :=
   match kvs.lookup "typeCode" with
   | some (.str t) => tcPrefix t ++ "."
