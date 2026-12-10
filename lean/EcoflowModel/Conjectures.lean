@@ -4,9 +4,9 @@ import EcoflowModel.ChgDsg
 # Open conjectures
 
 Statements that are claimed in docs or code but neither proved here nor backed
-by a committed recording. Each is a `def … : Prop`, not a theorem and not an
-axiom: nothing in the build depends on them, and `lake build` proves nothing
-about them.
+by a committed recording. Each is a `def … : Prop`: it is neither proved nor
+assumed, nothing in the build depends on it, and `lake build` proves nothing
+about it.
 
 * `code2_means_charging` (review C7): the pack code `chgDsgState = 2` occurs
   only while `powGetBpCms` exceeds the noise band. `docs/history.md:94` says

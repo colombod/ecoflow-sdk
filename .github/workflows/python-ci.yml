@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "python/**"
+      - "lean/**"
       - ".github/workflows/python-ci.yml"
   pull_request:
     branches: [main]
@@ -68,6 +69,53 @@ jobs:
 
       - name: curl + mosquitto_sub against the service twin
         run: bash scripts/twin_smoke.sh
+
+  # Lean 4 models of the SDK's desired behaviour (lean/README.md). The build
+  # fails on any error; the grep steps also reject unfinished proofs (sorry),
+  # added axioms and native_decide, and a stale lean_vectors.json.
+  lean-models:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lean toolchain and .lake
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            lean/.lake
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ hashFiles('lean/**/*.lean') }}
+          restore-keys: |
+            lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+
+      - name: lake build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -E "declaration uses .sorry." build.log; then
+            echo "::error::unfinished proof (sorry) in the Lean models"; exit 1
+          fi
+
+      - name: Reject sorry, axioms and native_decide in the sources
+        run: |
+          if grep -rnwE "sorry|axiom|native_decide|admit" --include='*.lean' EcoflowModel; then
+            echo "::error::the Lean models must not use sorry, axiom, admit or native_decide"
+            exit 1
+          fi
+
+      - name: Test vectors are up to date
+        run: |
+          lake exe export-vectors > /tmp/lean_vectors.json
+          diff -u ../python/tests/properties/lean_vectors.json /tmp/lean_vectors.json
 
   # Real live tests are deliberately NOT run in CI: they would share the
   # account's single MQTT session with the owner's live system (AGENTS.md
