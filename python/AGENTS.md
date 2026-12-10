@@ -481,8 +481,10 @@ showed they are flat. Flat pushes pass through the normaliser unchanged.
 
 STREAM pushes are partial and topic-specific: power flows arrive every few
 seconds, and each unit's battery pack arrives as its own flat push carrying
-`soc`, `vol` (mV), `cycles`, `designCap`, `fullCap`, `remainCap`, `packSn`
-(never `bmsBattSoc`/`vBat`). REST `/quota/all` for STREAM has only ~15 system
+`soc`, `vol` (mV), `cycles`, `designCap`, `fullCap`, `remainCap`, `packSn`.
+Flat `bmsBattSoc`/`vBat` are rare rather than absent: `live-20260927` (60 s) has
+none, but in `live-20260928` (600 s) every STREAM unit sends `bmsBattSoc` 4–5
+times and `vBat` 2–3 times. REST `/quota/all` for STREAM has only ~15 system
 keys (`cmsBattSoc`, `powGet*`, relays, limits) — cascade-slave AC Pros report
 `cmsBattSoc = 0`, so their real SOC is only visible via the pack push. The Smart
 Meter's REST `quota/all` data is **empty** even when online; it reports only
@@ -687,8 +689,8 @@ alongside Home Assistant without taking the account's single session (Quirk 2).
 - PRs only into `main`
 - CI runs: `ruff format --check`, `ruff check`, `pyright`, `pytest` (unit tests), then
   `pytest tests/e2e --live=replay` (recorded sessions, offline — no secrets)
-- Live tests (read and write) are never run in CI — they would share the owner's MQTT
-  session. Run them ad hoc: `docs/api/live-testing.md`
+- Live tests (read and write) are never run in CI — they would share the account's single MQTT
+  session with a production installation. Run them ad hoc: `docs/api/live-testing.md`
 
 ---
 

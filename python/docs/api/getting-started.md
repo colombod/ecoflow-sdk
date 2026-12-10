@@ -222,7 +222,7 @@ asyncio.run(main())
 
 ## Controlling STREAM Devices
 
-> ✅ Validated against real STREAM Ultra (BK11) and STREAM AC Pro (BK31) hardware.
+> ✅ `set_relay2()` was verified on a STREAM Ultra (`BK11…`) on 2026-06-01. The other commands below have no hardware check yet; see [validation-status.md](../validation-status.md#developer-api-writes).
 
 Both STREAM Ultra (`BK11`) and STREAM AC Pro (`BK31`) support the following write commands:
 

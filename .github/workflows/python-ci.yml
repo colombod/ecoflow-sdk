@@ -70,6 +70,6 @@ jobs:
         run: bash scripts/twin_smoke.sh
 
   # Real live tests are deliberately NOT run in CI: they would share the
-  # account's single MQTT session with the owner's live system (AGENTS.md
+  # account's single MQTT session with a production installation (AGENTS.md
   # Quirk 2), and write tests move real hardware. Run them ad hoc on a trusted
   # machine instead — see python/docs/api/live-testing.md.

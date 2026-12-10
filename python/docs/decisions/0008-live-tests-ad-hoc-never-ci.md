@@ -5,7 +5,7 @@
 - **Related:** PR #10; `docs/api/live-testing.md`; `tests/conftest.py`
 
 ## Context
-- The live account is the owner's home installation.
+- The live account is a production installation.
 - An MQTT test takes the account's **only** session (ADR [0003](0003-fail-fast-on-first-connect-135.md)), which disconnects Home Assistant.
 - Write tests switch real outlets.
 - Secrets in CI could leak and would reach a live system on every push.
