@@ -106,12 +106,12 @@ Status values:
 
 | Theorem | Python | Test | Status |
 |---|---|---|---|
-| `get_merge` (leaf-by-leaf definition) | `telemetry.py:33-74` | `test_merge_properties.py::test_updated_matches_model` | proved |
+| `get_merge` (leaf-by-leaf definition) | `telemetry.py:50-92` | `test_merge_properties.py::test_updated_matches_model` | proved |
 | `updated_right_bias` (last writer wins, receipt time = now) | same | `::test_merge_right_bias_and_no_loss` | proved |
-| `updated_untouched` (value and receipt time kept) | same | `::test_merge_right_bias_and_no_loss` | proved for keys without dots |
-| `updated_untouched` with a flat key that contains a dot | `telemetry.py:47-50` | `::test_dotted_flat_key_keeps_receipt_time` | **desired, code differs**: newly found; see below |
-| `updated_forgets_replaced` (no stale receipt time) | `telemetry.py:47-50,60,69` | `::test_merge_right_bias_and_no_loss` | proved |
-| `merge_idem`, `updated_idem_values` | `telemetry.py:33` | `::test_merge_idempotent` | proved |
+| `updated_untouched` (value and receipt time kept) | same | `::test_merge_right_bias_and_no_loss` | proved |
+| `updated_untouched` with a flat key that contains a dot | `telemetry.py:64-68` | `::test_dotted_flat_key_keeps_receipt_time` | **proved; code matches** (receipt times are keyed by key tuples) |
+| `updated_forgets_replaced` (no stale receipt time) | `telemetry.py:64-68,78,87` | `::test_merge_right_bias_and_no_loss` | proved |
+| `merge_idem`, `updated_idem_values` | `telemetry.py:50` | `::test_merge_idempotent` | proved |
 | `merge_assoc`, `updated_assoc` (for shape-compatible pushes) | same | `::test_merge_assoc_when_compatible` | proved |
 | `merge_not_assoc` (the condition is needed) | same | `::test_merge_not_assoc_without_compatibility` | proved |
 | `merge_disjoint_comm` (chunk order does not matter) | same | `::test_disjoint_chunks_commute` | proved |
@@ -159,5 +159,5 @@ objects and non-objects, the plug view traces, and merges.
 ## Known differences between the model and the code
 
 - **C4: SOC unknown reported as 0 %.** Fixed: `select_batt_soc` in `models/stream_ultra.py` implements `select`, and `batt_soc` is `None` while unknown.
-- **Receipt-time key collision.** This was found while writing `Merge.lean` and is not in the review. `TelemetryState` records receipt times under dotted strings such as `"a.b"`, so it cannot tell a flat key `"a.b"` from the nested path `a → b`. When a later push sets `a` to a scalar or to a dict, `forget("a")` removes the receipt time of the flat key `"a.b"`, but its value is kept (`telemetry.py:47-50`). A collision also overwrites one receipt time with another. The STREAM parser does produce flat keys `energyStrategyOperateMode.*` (`models/stream_ultra.py:22-25`). So a STREAM push that carries a non-dict `energyStrategyOperateMode`, such as `null`, would drop those receipt times. No recording contains such a push. Keying the times by key tuples would fix it.
+- **Receipt-time key collision.** Fixed: `TelemetryState` keys receipt times by key tuples, so a flat key `"a.b"` and the nested path `a → b` no longer share or erase each other's receipt time. Only the public `field_received_at` view joins paths with dots; when both render as `"a.b"` it shows the later time.
 - **Legacy heartbeat brightness is unscaled.** This is not modelled. `from_mqtt_payload` passes `brightness` through as-is (`models/plug.py:72`), while REST maps 0–1023 to 0–100 %. No recording contains a heartbeat push, so it is unclear whether the heartbeat value is already a percentage.

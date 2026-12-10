@@ -40,6 +40,11 @@ This project uses [semantic versioning](https://semver.org/).
 - `from ecoflow import *` works without the `wave3` extra. `__all__` listed
   `Wave3Connection` even when protobuf was missing, which raised
   `AttributeError`; it is now listed only when it can be imported.
+- Telemetry receipt times are keyed by key path, not by a dotted string. A
+  flat key containing a dot (`"a.b"`) and the nested path `a` → `b` used to
+  share one receipt time, and replacing `a` deleted the time of the flat key
+  while its value stayed. `field_received_at` keeps its shape (dotted
+  strings); if both forms render as the same string it shows the later time.
 
 ### Deprecated
 - `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
