@@ -46,7 +46,17 @@ This project uses [semantic versioning](https://semver.org/).
   while its value stayed. `field_received_at` keeps its shape (dotted
   strings); if both forms render as the same string it shows the later time.
 
+### Added
+- `SmartMeterData.lifetime_import_export_energy_wh`: lifetime energy imported
+  plus exported (Wh), read from `gridConnectionDataRecord.todayActive`. In all
+  311 recorded pushes `todayActive` equals `totalActiveEnergy +
+  totalReactiveEnergy` and never resets at midnight (AGENTS.md Quirk 16).
+
 ### Deprecated
+- `SmartMeterData.today_active_energy_wh`: use
+  `lifetime_import_export_energy_wh`, which has the same value. The old name
+  suggests a daily figure, but the value is lifetime import + export. The
+  field still works and will be removed in a later release.
 - `RestTransport.get_device()` and `RestTransport.set_quota()` now emit a
   `DeprecationWarning` and will be removed in a later release. The SDK never
   calls them, neither endpoint has been exercised against the live API, and

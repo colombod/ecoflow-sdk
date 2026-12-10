@@ -143,9 +143,9 @@ Status values:
 | `is_charging_iff`, `missing_code_not_charging` | `models/stream_ultra.py:183-185,250` | `test_meter_chgdsg_properties.py::test_is_charging_iff_code_2` | proved, but the mapping itself is unvalidated (C7) |
 | `classify_charging`, `classify_discharging`, `classify_idle`, `classify_sign` | none | none | spec only |
 | `code2_means_charging` | `models/stream_ultra.py:185` | none | **open** (`Conjectures.lean`) |
-| `parse_projection` | `models/meter.py:96-101` | `::test_meter_parse_is_projection` | proved |
-| `today_is_lifetime_sum`, `today_ge_lifetime` (`todayActive` = import + export) | `models/meter.py:97` | `::test_meter_today_is_lifetime_sum_in_recordings` (311 recorded pushes) | quirk: C6. The field name says "today" but the value is lifetime |
-| `today_resets_at_midnight` | `models/meter.py:49` | none | **open**, and refuted by the recordings (C6) |
+| `parse_projection` | `models/meter.py:112-118` | `::test_meter_parse_is_projection` | proved |
+| `today_is_lifetime_sum`, `today_ge_lifetime` (`todayActive` = import + export) | `models/meter.py:113-114` | `::test_meter_today_is_lifetime_sum_in_recordings` (311 recorded pushes); `test_models_meter.py::test_lifetime_import_export_is_import_plus_export_in_recordings` | quirk: C6. Read as `lifetime_import_export_energy_wh` (`Parsed.lifetimeImportExportWh`); `today_active_energy_wh` is a deprecated alias |
+| `today_resets_at_midnight` | `models/meter.py:49` (deprecated name) | none | **open**, and refuted by the recordings (C6) |
 | `delta_no_reset`, `delta_le_cur`, `deltaSum_telescopes` | none (`energyDelta` is proposed) | none | spec only |
 
 ### Differential vectors
